@@ -26,4 +26,18 @@ body
 	background-color:grey;
 	width:500px;
 	height:800px;
+	display:flex;
+	flex-direction:column;
+}
+.screen
+{
+	height:30%;
+	width:100%;
+	background-color:blue;
+}
+.buttns
+{
+	height:70%;
+	width:100%;
+	background-color:green;
 }
