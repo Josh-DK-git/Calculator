@@ -34,10 +34,29 @@ body
 	height:30%;
 	width:100%;
 	background-color:blue;
+	display:flex;
+	justify-content:center;
+	align-items:center;
 }
 .buttns
 {
 	height:70%;
 	width:100%;
 	background-color:green;
+}
+.output
+{
+	width:85%;
+	height:90%;
+	background-color:orange;
+	display:flex;
+	flex-direction:column;
+	justify-content:flex-end;
+}
+.history
+{
+	width:100%;
+	height:30%;
+	background-color:white;
+	
 }
