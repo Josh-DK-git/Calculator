@@ -77,6 +77,8 @@ body
 	display:flex;
 	justify-content:space-between;
 	align-items:center;
+	padding:0;
+	margin:0;
 }
 .subs button
 {
@@ -114,8 +116,12 @@ body
 button
 {
 	border-radius:20px;
+	background-color:#D9CFD1;
+	box-shadow:2px 2px;
+	font-size:20px;
 }
 button:hover
 {
-	
+	background-color:#B9AFB1;
+	cursor:pointer;
 }
