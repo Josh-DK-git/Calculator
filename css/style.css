@@ -29,8 +29,11 @@ body
 	display:flex;
 	flex-direction:column;
 	border-radius:8px;
-	border-right:2px solid black;
-	border-bottom:2px solid black;
+	border-top-right-radius:20px;
+	border-bottom-left-radius:18px;
+	border-right:10px solid #94384A;
+	border-bottom:10px solid #94384A;
+	border-bottom-right-radius:10px;
 }
 .screen
 {
@@ -50,6 +53,8 @@ body
 	width:100%;
 	background-color:#B9465D;
 	display:flex;
+	border-bottom-right-radius:8px;
+	border-bottom-left-radius:8px;
 }
 .output
 {
