@@ -18,6 +18,22 @@ button
 {
 	font-family:"custom";
 }
+.stickers
+{
+	display:flex;
+	justify-content:center;
+}
+.image1
+{
+}
+.image2
+{
+	margin-top:10px;
+}
+.image3
+{
+	margin-right:-30px;
+}
 .calcBackground
 {
 	background-color:white;
@@ -44,6 +60,8 @@ button
 	border-bottom-left-radius:20px;
 	border-right:12px solid #5c232e;
 	border-bottom:10px solid #94384A;
+	border-left:1px solid black;
+	border-top:1px solid black;
 }
 .screen
 {
