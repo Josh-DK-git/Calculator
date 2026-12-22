@@ -171,6 +171,11 @@ button:hover
 	background-color:#B9AFB1;
 	cursor:pointer;
 }
+button:active
+{
+	transform:translate(2px,2px);
+	
+}
 .moveLine button
 {
 	font-size:18px;
