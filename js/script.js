@@ -7,8 +7,13 @@ let doubleClicked=false;
 let stored=new String();
 for(let bttn of buttons)
 {
+	
 	bttn.addEventListener("click",(e)=>
 	{
+		if(!Number.isNaN(Number(bttn.textContent)))
+		{
+			doubleClicked=false;
+		}
 		if(doubleClicked!=true)
 		{
 			if(!Number.isNaN(Number(bttn.textContent)))
@@ -17,9 +22,12 @@ for(let bttn of buttons)
 				console.log(history[arrLen]);
 				arrLen++;
 			}
+			else
+			{
+				doubleClicked=true;
+			}
 			output.textContent+=`${bttn.textContent}`;
 			output.setAttribute("class","outPut");
-			doubleClicked=true;
 		}
 	});
 }
