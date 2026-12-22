@@ -104,6 +104,7 @@ button
 	background-color:white;
 	border-bottom-left-radius:8px;
 	border-bottom-right-radius:8px;
+	display:flex;
 	
 }
 .numbers

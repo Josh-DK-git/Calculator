@@ -1,6 +1,6 @@
 console.log("Testing");
 let buttons =document.querySelectorAll("button");
-let output=document.querySelector(".output");
+let output=document.querySelector(".outPut");
 let history=new Array();
 let arrLen=0;
 for(let bttn of buttons)
