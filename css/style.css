@@ -77,13 +77,18 @@ body
 	width:100%;
 	height:100%;
 	display:flex;
-	justify-content:space-evenly;
+	justify-content:space-between;
 	align-items:center;
 }
 .subs button
 {
 	width:30%;
 	height:80%;
+	margin-left:8px;
+}
+.subs .equal
+{
+	width:60%;
 }
 .operators
 {
@@ -92,4 +97,11 @@ body
 	justify-content:space-evenly;
 	width:30%;
 	height:100%;
+	flex-direction:column;
+	align-items:center;
+}
+.operators button
+{
+	width:85%;
+	height:30%;
 }
