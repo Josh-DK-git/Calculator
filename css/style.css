@@ -29,11 +29,10 @@ body
 	display:flex;
 	flex-direction:column;
 	border-radius:8px;
-	border-top-right-radius:20px;
-	border-bottom-left-radius:18px;
-	border-right:10px solid #94384A;
+	border-top-right-radius:18px;
+	border-bottom-left-radius:20px;
+	border-right:11px solid #6f2a38;
 	border-bottom:10px solid #94384A;
-	border-bottom-right-radius:10px;
 }
 .screen
 {
