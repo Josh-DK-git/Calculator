@@ -33,7 +33,7 @@ body
 {
 	height:30%;
 	width:100%;
-	background-color:blue;
+	background-color:#99001F;
 	display:flex;
 	justify-content:center;
 	align-items:center;
@@ -42,14 +42,14 @@ body
 {
 	height:70%;
 	width:100%;
-	background-color:green;
+	background-color:#B9465D;
 	display:flex;
 }
 .output
 {
 	width:85%;
 	height:90%;
-	background-color:orange;
+	background-color:#E48195;
 	display:flex;
 	flex-direction:column;
 	justify-content:flex-end;
@@ -90,7 +90,7 @@ body
 }
 .operators
 {
-	background-color:red;
+	background-color:#B9465D;
 	display:flex;
 	justify-content:space-evenly;
 	width:30%;
@@ -109,5 +109,13 @@ body
 	display:flex;
 	width:30%;
 	justify-content:space-evenly;
+	
+}
+button
+{
+	border-radius:20px;
+}
+button:hover
+{
 	
 }
