@@ -1,11 +1,22 @@
+@font-face
+{
+	font-family:"custom";
+	src:url("./font/font.otf");
+	font-style:normal;
+	font-display:swap;
+}
 body
 {
 	background-color:black;
 	margin:0;
 	padding:0;
 	display:flex;
-	
+	font-family:"custom";
 	height:100vh;
+}
+button
+{
+	font-family:"custom";
 }
 .calcBackground
 {
@@ -31,7 +42,7 @@ body
 	border-radius:8px;
 	border-top-right-radius:18px;
 	border-bottom-left-radius:20px;
-	border-right:12px solid #6f2a38;
+	border-right:12px solid #5c232e;
 	border-bottom:10px solid #94384A;
 }
 .screen
@@ -45,6 +56,8 @@ body
 	border-bottom:1px solid black;
 	border-top-right-radius:8px;
 	border-top-left-radius:8px;
+	flex-direction:column;
+	padding-bottom:10px;
 }
 .buttns
 {
@@ -58,18 +71,21 @@ body
 .output
 {
 	width:90%;
-	height:90%;
+	height:70%;
 	background-color:#FBECEF;
 	display:flex;
 	flex-direction:column;
 	justify-content:flex-end;
-	border:2px solid black;
+	border:1px solid black;
+	border-radius:8px solid black;
 }
 .history
 {
 	width:100%;
 	height:30%;
 	background-color:white;
+	border-bottom-left-radius:8px;
+	border-bottom-right-radius:8px;
 	
 }
 .numbers
@@ -140,4 +156,22 @@ button:hover
 .moveLine button
 {
 	font-size:18px;
+}
+.info
+{
+	display:flex;
+	justify-content:space-between;
+	margin:0;
+	padding:0;
+	font-family:"custom"
+	margin-top:0;
+	width:100%;
+}
+.model
+{
+	margin-right:10px;
+}
+.name
+{
+	margin-left:10px;
 }
