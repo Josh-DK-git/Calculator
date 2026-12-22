@@ -28,6 +28,9 @@ body
 	height:800px;
 	display:flex;
 	flex-direction:column;
+	border-radius:8px;
+	border-right:2px solid black;
+	border-bottom:2px solid black;
 }
 .screen
 {
@@ -37,6 +40,9 @@ body
 	display:flex;
 	justify-content:center;
 	align-items:center;
+	border-bottom:1px solid black;
+	border-top-right-radius:8px;
+	border-top-left-radius:8px;
 }
 .buttns
 {
@@ -47,12 +53,13 @@ body
 }
 .output
 {
-	width:85%;
+	width:90%;
 	height:90%;
-	background-color:#E48195;
+	background-color:#FBECEF;
 	display:flex;
 	flex-direction:column;
 	justify-content:flex-end;
+	border:3px solid black;
 }
 .history
 {
