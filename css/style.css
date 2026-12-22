@@ -118,10 +118,15 @@ button
 	border-radius:20px;
 	background-color:#D9CFD1;
 	box-shadow:2px 2px;
-	font-size:20px;
+	font-size:33px;
+	font-weight:400;
 }
 button:hover
 {
 	background-color:#B9AFB1;
 	cursor:pointer;
+}
+.moveLine button
+{
+	font-size:18px;
 }
