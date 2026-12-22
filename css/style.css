@@ -105,7 +105,8 @@ button
 	border-bottom-left-radius:8px;
 	border-bottom-right-radius:8px;
 	display:flex;
-	
+	justify-content:space-between;
+	align-items:center;
 }
 .numbers
 {
@@ -198,4 +199,9 @@ button:active
 .name
 {
 	margin-left:10px;
+}
+.outPut
+{
+	font-size:25px;
+	margin-right:10px;
 }

@@ -9,6 +9,7 @@ for(let bttn of buttons)
 	{
 		history[arrLen]=bttn.textContent;
 		output.textContent=output.textContent+" "+bttn.textContent;
+		output.setAttribute("class","outPut");
 		arrLen++;
 	});
 
