@@ -7,10 +7,13 @@ for(let bttn of buttons)
 {
 	bttn.addEventListener("click",(e)=>
 	{
-		history[arrLen]=bttn.textContent;
-		output.textContent=output.textContent+" "+bttn.textContent;
+		if(Number.isNaN(bttn.textContent))
+		{
+			history[arrLen]=bttn.textContent;
+			console.log(history[arrLen]);
+			arrLen++;
+		}
+		output.textContent+=`${bttn.textContent}`;
 		output.setAttribute("class","outPut");
-		arrLen++;
 	});
-
 }
