@@ -5,6 +5,8 @@ let history=new Array();
 let arrLen=0;
 let doubleClicked=false;
 let stored=new String();
+let calcBackground=document.querySelectorAll(".calcBackground");
+let sheet=document.styleSheets[0];
 for(let bttn of buttons)
 {
 	
@@ -32,4 +34,9 @@ for(let bttn of buttons)
 				output.setAttribute("class","outPut");
 			}
 	});
+}
+
+for(let cls of sheet.cssRules)
+{
+	console.log(cls);
 }
