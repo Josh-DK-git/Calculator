@@ -3,18 +3,15 @@ function leftMenu()
 {
 	arguments[0].addEventListener("click",(e)=>
 	{
-		//e.target
 		let name=document.getElementById("input").value;
-		let nameArr=name.split();
+		let nameArr=name.split("");
 		let digits=arguments[1];
-		//console.log(nameArr.filter((val)=>{return val=="H"}));
-		console.log(name);
-		console.log(nameArr.filter((val)=>{return !val.includes(digits)}));
+
 		if(!name)
 		{
 			console.log("Please enter a value");
 		}
-		else if(nameArr.filter((val)=>{return !val.includes(digits)}))
+		else if(nameArr.filter((val)=>{return digits.includes(val)}).length>0)
 		{
 			console.log("You can not use numbers in your name");
 		}
