@@ -38,13 +38,13 @@ for(let bttn of buttons)
 function rainbow()
 {
 	//console.log("Testing");
-	let rA=185;
-	let gA=70;
-	let bA=93;
+	let rA=130;
+	let gA=49;
+	let bA=65;
 	let rB=166;
 	let gB=70;
 	let bB=185;
-	let percent=60;
+	let percent=0;
 	let switch1=true;
 	function set()
 	{
@@ -56,16 +56,16 @@ function rainbow()
 		//rB=(rB+5)%256;
 		//gB=(gB+5)%256;
 		//bB=(bB+5)%256
-		if(percent<=100 && switch1==true)
+		if(percent<=20 && switch1==true)
 		{
 			console.log("testing");
-			if(percent>=100)
+			if(percent>=20)
 			{
 				switch1=false;
 			}
 			else
 			{
-				percent+=2;
+				percent+=0.5;
 			}
 		}
 		if(percent>=0 && switch1==false)
@@ -77,11 +77,11 @@ function rainbow()
 			}
 			else
 			{
-				percent-=2;
+				percent-=0.5;
 			}
 		}
 		//console.log(percent);
-		let backgroundSet=`radial-gradient(circle,rgb(${rA},${gA},${bA}) ${percent}%,rgb(${rB},${gB},${bB}) 100%)`;
+		let backgroundSet=`radial-gradient(circle,rgb(${rA},${gA},${bA}) ${percent}%,white 80%)`;
 		//console.log(background);
 		for(let cls of sheet.cssRules)
 		{

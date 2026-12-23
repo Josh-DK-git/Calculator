@@ -51,8 +51,9 @@ button
 }
 .backDrop
 {
-	width:60%;
+	width:30%;
 	height:100vh;
+	background-color:white;
 }
 .calculator
 {
