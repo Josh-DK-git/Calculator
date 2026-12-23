@@ -123,9 +123,10 @@ function leftMenu()
 							label.htmlFor=`option${id}`;
 							let divs=document.createElement("div");
 							divs.setAttribute("class","radios");
+							//console.log(arguments[3]+" "+arguments[4]);
 							if(arguments[3]==arguments[4] && enteredPos==false)
 							{
-								//label.textContent=arguments[1];
+								label.textContent=arguments[1];
 								//console.log("Equaled");
 								//enteredPos=true;
 								//divs.appendChild(input);
@@ -135,14 +136,14 @@ function leftMenu()
 							}
 							else
 							{
-							//	label.textContent=arguments[2];
+								label.textContent=arguments[2];
 							//	console.log("Didnt equal");
 							//	divs.appendChild(input);
 						//		divs.appendChild(label);
 						//		temp.appendChild(divs);
 						//		intro.appendChild(temp);
 							}
-							label.textContent="Testing";
+							//label.textContent="Testing";
 							divs.appendChild(input);
 							divs.appendChild(label);
 							temp.appendChild(divs);
@@ -152,27 +153,41 @@ function leftMenu()
 						let ans;
 						let pos;
 						let inc;
-						let enteredPos=false
+						let inc1;
+						let enteredPos=false;
+						let counter=0;
+						let storedArr=new Array();
 						for(let i=0;i<10;i++)
 						{
 							let num1=Math.floor(Math.random()*10);
 							let num2=Math.floor(Math.random()*10);
 							let id=(i+1).toString();
-						
+
 							if(genPos==false)
 							{
 								pos=Math.floor(Math.random()*10);
 								ans=num1+num2;
 								genPos=true;
+								storedArr[i]=ans;
+								//console.log(pos);
+								//console.log(ans);
 							}
-							else
+							inc=Math.floor(Math.random()*20);
+							for(let a=0;;a++)
 							{
-								inc=Math.floor(Math.random()*20)
-								console.log(inc);
+								if(storedArr.includes(inc) || inc==ans)
+								{
+									inc=Math.floor(Math.random()*20);
+								}
+								else
+								{
+									storedArr[i]=inc;
+									break;
+								}
+								
 							}
 							createInputs(id,ans,inc,i,pos,genPos,enteredPos);
 						}
-						//
 					}
 				}
 				let del=setInterval(deleteMove,10);
