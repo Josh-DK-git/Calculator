@@ -25,6 +25,27 @@
 	overflow:hidden;
 	height:250px;
 }
+.math
+{
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	width:100%;
+}
+.radios
+{
+	
+	width:100%;
+	display:flex;
+	font-size:30px;
+	justify-content:flex-start;
+	margin-left:20px;
+}
+.radioBttn
+{
+	width:30px;
+	height:30px;
+}
 .section1 button
 {
 	margin-top:10px;

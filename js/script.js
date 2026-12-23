@@ -113,11 +113,15 @@ function leftMenu()
 						input.type="radio";
 						input.id="option1";
 						input.name="choices";
+						input.setAttribute("class","radioBttn");
 						let label=document.createElement("label");
 						label.textContent="4";
 						label.htmlFor="option1";
-						temp.appendChild(input);
-						temp.appendChild(label);	
+						let divs=document.createElement("div");
+						divs.setAttribute("class","radios");
+						divs.appendChild(input);
+						divs.appendChild(label);
+						temp.appendChild(divs);
 						intro.appendChild(temp);
 					}
 				}
