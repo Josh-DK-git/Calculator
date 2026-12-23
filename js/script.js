@@ -111,6 +111,7 @@ function leftMenu()
 						{
 							let ans=arguments[1];
 							let id=arguments[0];
+
 							let temp=document.createElement("div");
 							temp.setAttribute("class","math");
 							let input=document.createElement("input");
@@ -119,8 +120,17 @@ function leftMenu()
 							input.name="choices";
 							input.setAttribute("class","radioBttn");
 							let label=document.createElement("label");
-							label.textContent=`${ans}`;
 							label.htmlFor=`option${id}`;
+							if(arguments[3]==arguments[4])
+							{
+								label.textContent=arguments[1];
+								console.log("Equaled");
+							}
+							else
+							{
+								label.textContent=arguments[2];
+								console.log("Didnt equal");
+							}
 							let divs=document.createElement("div");
 							divs.setAttribute("class","radios");
 							divs.appendChild(input);
@@ -128,15 +138,30 @@ function leftMenu()
 							temp.appendChild(divs);
 							intro.appendChild(temp);
 						}
+						let genPos=false;
+						let ans;
+						let pos;
+						let inc;
 						for(let i=0;i<10;i++)
 						{
 							let num1=Math.floor(Math.random()*10);
 							let num2=Math.floor(Math.random()*10);
 							let id=(i+1).toString();
-							createInputs(id,ans);
+						
+							if(genPos==false)
+							{
+								pos=Math.floor(Math.random()*10);
+								ans=num1+num2;
+								genPos=true;
+							}
+							else
+							{
+								inc=Math.floor(Math.random()*20)
+								console.log(inc);
+							}
+							createInputs(id,ans,inc,i,pos,genPos);
 						}
 						//
-						}
 					}
 				}
 				let del=setInterval(deleteMove,10);
