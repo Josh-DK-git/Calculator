@@ -5,18 +5,22 @@ function leftMenu()
 	let robotDiv=document.querySelector(".robotDiv");
 	let waveGif=arguments[4];
 	let h1=arguments[5];
+	let faded=arguments[6];
+	let image="./img/robotDown2.jpg";
+	let faded2=false;
 	arguments[0].addEventListener("click",(e)=>
 	{
-		let name=document.getElementById("input").value;
+		let nameOrgin=document.getElementById("input");
+		let name=nameOrgin.value
+		let nameCopy=name;
 		let nameArr=name.split("");
 		let digits=arguments[1];
 		let letters=arguments[2];
 		let lowerVar;
 		name.toLowerCase();
-		
-		function set()
+		function set(image)
 		{
-			robot.src="./img/robotDown.jpg";
+			robot.src=image;
 			clearInterval(waveGif);
 			robot.style.height="300px";
 			robot.style.width="300px";
@@ -29,7 +33,7 @@ function leftMenu()
 			console.log(opacity);
 			if(opacity<=0)
 			{
-				set();
+				set(image);
 				clearInterval(lowerVar);
 				increase();
 			}
@@ -51,15 +55,34 @@ function leftMenu()
 
 		if(!name)
 		{
-			lowerVar=setInterval(lower,10);
+			if(faded==false)
+			{
+				lowerVar=setInterval(lower,10);
+				faded=true;
+			}
 			h1.textContent="OOPS you forgot to add your name";
 			h1.style.textDecoration="none";
+			nameOrgin.placeholder="Write your name here"
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
-			lowerVar=setInterval(lower,10);
+			if(faded==false)
+			{
+				lowerVar=setInterval(lower,10);
+				faded=true;
+			}
 			h1.textContent="OOPS you made a mistake";
 			h1.style.textDecoration="none";
+		}
+		else
+		{
+			image="./img/robotDown.jpg";
+			if(faded2==false)
+			{
+				lowerVar=setInterval(lower,10);
+				faded2=true;
+				h1.textContent=`Hello ${nameCopy}`; 
+			}
 		}
 	});
 }
@@ -67,10 +90,8 @@ function calculatorButtons()
 {
 	for(let bttn of calcbuttons)
 	{
-		
 		bttn.addEventListener("click",(e)=>
 		{
-			
 				if(!Number.isNaN(Number(bttn.textContent)))
 				{
 					doubleClicked=false;
@@ -176,6 +197,7 @@ function imageLoop()
 
 function loader()
 {
+	let faded=false;
 	let h1=document.querySelector("h1");
 	let img=document.querySelector(".robot");
 	let input=document.getElementById("input");
@@ -193,6 +215,6 @@ function loader()
 	alphabet.split("");
 	let imageGif=setInterval(imageLoop,500);
 	rainbow(sheet);
-	leftMenu(enter,numbers,alphabet,img,imageGif,h1);
+	leftMenu(enter,numbers,alphabet,img,imageGif,h1,faded);
 }
 loader();
