@@ -9,6 +9,10 @@ function leftMenu()
 		{
 			console.log("Please enter a value");
 		}
+		else if(!arguments[1].filter((val)=>arguments.include(["1","2","3","4","5","6","7","8","9","0"]))
+		{
+			console.log("You cane not use numbers in your name");
+		}
 	});
 }
 function calculatorButtons()
