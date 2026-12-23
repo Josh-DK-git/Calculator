@@ -6,8 +6,41 @@
 	border:4px dashed black;
 	height:90%;
 	background-color:white;
+	align-items:center;	
 }
+.section1 button
+{
+	margin-top:10px;
+	width:60%;
+}
+h1
+{
+	text-decoration:underline;
+	font-size:35px;
+}
+h3
+{
+	text-decoration:none;
 
+	font-size:20px;
+}
+input
+{
+	box-sizing:border-box;
+	min-width:0;
+	width:80%;
+	height:50px;
+	font-size:20px;
+}
+.hidden
+{
+	height:500px;
+	width:90%;
+	border:1px solid black;
+	background:linear-gradient(45deg ,grey,white);
+	border-radius:12px;
+	margin:auto;
+}
 :root
 {
 	--glow1:rgb(33,67,120);
