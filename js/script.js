@@ -107,22 +107,36 @@ function leftMenu()
 					{
 						clearInterval(del);
 						tempDiv.remove();
-						let temp=document.createElement("div");
-						temp.setAttribute("class","math");
-						let input=document.createElement("input");
-						input.type="radio";
-						input.id="option1";
-						input.name="choices";
-						input.setAttribute("class","radioBttn");
-						let label=document.createElement("label");
-						label.textContent="4";
-						label.htmlFor="option1";
-						let divs=document.createElement("div");
-						divs.setAttribute("class","radios");
-						divs.appendChild(input);
-						divs.appendChild(label);
-						temp.appendChild(divs);
-						intro.appendChild(temp);
+						function createInputs()
+						{
+							let ans=arguments[1];
+							let id=arguments[0];
+							let temp=document.createElement("div");
+							temp.setAttribute("class","math");
+							let input=document.createElement("input");
+							input.type="radio";
+							input.id=`option${id}`;
+							input.name="choices";
+							input.setAttribute("class","radioBttn");
+							let label=document.createElement("label");
+							label.textContent=`${ans}`;
+							label.htmlFor=`option${id}`;
+							let divs=document.createElement("div");
+							divs.setAttribute("class","radios");
+							divs.appendChild(input);
+							divs.appendChild(label);
+							temp.appendChild(divs);
+							intro.appendChild(temp);
+						}
+						for(let i=0;i<10;i++)
+						{
+							let num1=Math.floor(Math.random()*10);
+							let num2=Math.floor(Math.random()*10);
+							let id=(i+1).toString();
+							createInputs(id,ans);
+						}
+						//
+						}
 					}
 				}
 				let del=setInterval(deleteMove,10);
