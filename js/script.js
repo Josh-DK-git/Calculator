@@ -68,7 +68,7 @@ function rainbow()
 				percent+=2;
 			}
 		}
-		if(percent>=100 && switch1==false)
+		if(percent>=0 && switch1==false)
 		{
 			switch1=false;
 			if(percent<=0)
@@ -80,7 +80,7 @@ function rainbow()
 				percent-=2;
 			}
 		}
-		console.log(percent);
+		//console.log(percent);
 		let backgroundSet=`radial-gradient(circle,rgb(${rA},${gA},${bA}) ${percent}%,rgb(${rB},${gB},${bB}) 100%)`;
 		//console.log(background);
 		for(let cls of sheet.cssRules)
