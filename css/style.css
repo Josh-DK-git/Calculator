@@ -3,7 +3,9 @@
 	width:90%;
 	display:flex;
 	flex-direction:column;
-	border:1px solid black;
+	border:4px dashed black;
+	height:90%;
+	background-color:white;
 }
 
 :root
@@ -59,13 +61,15 @@ button
 }
 .backDrop
 {
-	width:30%;
+	width:50%;
 	height:100vh;
 	background-color:white;
 	display:flex;
 	flex-direction:column;
 	align-items:center;
-	background-color:rgba(0,0,0,0)
+	background-color:rgba(0,0,0,0);
+	justify-content:center;
+
 }
 
 .calculator
@@ -114,7 +118,7 @@ button
 	display:flex;
 	flex-direction:column;
 	justify-content:flex-end;
-	border:1px solid black;
+	border:1px inset #333333;
 	border-radius:8px solid black;
 }
 .history
@@ -184,10 +188,11 @@ button
 {
 	border-radius:20px;
 	background-color:#D9CFD1;
-	box-shadow:2px 2px;
+	box-shadow:3px 3px;
 	font-size:33px;
 	font-weight:400;
 	transition:0.2s
+;
 }
 button:hover
 {
@@ -198,8 +203,9 @@ button:hover
 }
 button:active
 {
-	transform:translate(2px,3px);
+	transform:translate(3px,4px);
 	box-shadow:0 0;
+	border:3px inset black;
 }
 .moveLine button
 {
