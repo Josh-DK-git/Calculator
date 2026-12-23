@@ -1,6 +1,8 @@
 console.log("Testing");
 function leftMenu()
 {
+	let robot=arguments[3];
+	
 	arguments[0].addEventListener("click",(e)=>
 	{
 		let name=document.getElementById("input").value;
@@ -10,11 +12,14 @@ function leftMenu()
 		name.toLowerCase();
 		if(!name)
 		{
-			console.log("Please enter a value");
+			robot.src="./img/robotDown.jpg";
+			clearInterval(arguments[4]);
+		
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
-			console.log("You can not use numbers or special characters in your name");
+			robot.src="./img/robotDown.jpg";
+			clearInterval(arguments[4]);
 		}
 	});
 }
@@ -131,6 +136,7 @@ function imageLoop()
 
 function loader()
 {
+	let img=document.querySelector(".robot");
 	let input=document.getElementById("input");
 	let calcButtons =document.querySelectorAll(".calcbuttons");
 	let output=document.querySelector(".outPut");
@@ -144,9 +150,9 @@ function loader()
 	let numbers=["1","2","3","4","5","6","7","8","9","0"];
 	let alphabet="abcdefghijklmnopqrstuvwxyz";
 	alphabet.split("");
-	setInterval(imageLoop,500);
+	let imageGif=setInterval(imageLoop,500);
 	rainbow(sheet);
-	leftMenu(enter,numbers,alphabet);	
+	leftMenu(enter,numbers,alphabet,img,imageGif);	
 	
 }
 loader();
