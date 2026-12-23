@@ -35,8 +35,63 @@ for(let bttn of buttons)
 			}
 	});
 }
-
-for(let cls of sheet.cssRules)
+function rainbow()
 {
-	console.log(cls);
+	//console.log("Testing");
+	let rA=185;
+	let gA=70;
+	let bA=93;
+	let rB=166;
+	let gB=70;
+	let bB=185;
+	let percent=60;
+	let switch1=true;
+	function set()
+	{
+
+		//rA=(rA+5)%256
+		//gA=(gA+5)%256;
+		//bA=(bA+5)%256;
+
+		//rB=(rB+5)%256;
+		//gB=(gB+5)%256;
+		//bB=(bB+5)%256
+		if(percent<=100 && switch1==true)
+		{
+			console.log("testing");
+			if(percent>=100)
+			{
+				switch1=false;
+			}
+			else
+			{
+				percent+=2;
+			}
+		}
+		if(percent>=100 && switch1==false)
+		{
+			switch1=false;
+			if(percent<=0)
+			{
+				switch1=true;
+			}
+			else
+			{
+				percent-=2;
+			}
+		}
+		console.log(percent);
+		let backgroundSet=`radial-gradient(circle,rgb(${rA},${gA},${bA}) ${percent}%,rgb(${rB},${gB},${bB}) 100%)`;
+		//console.log(background);
+		for(let cls of sheet.cssRules)
+		{
+			if(cls.selectorText==".calcBackground")
+			{
+				cls.style.background=backgroundSet;
+				//console.log(cls.style.background);
+			}
+		}
+	}
+	setInterval(set,50);
 }
+rainbow()
