@@ -8,6 +8,12 @@
 	background-color:white;
 	align-items:center;	
 }
+.instructions
+{
+	margin-top:0;
+	font-size:30px;
+	margin-left:10px;
+}
 .intro
 {
 	display:flex;

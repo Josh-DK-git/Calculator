@@ -107,6 +107,10 @@ function leftMenu()
 					{
 						clearInterval(del);
 						tempDiv.remove();
+						let p=document.createElement("p");
+						p.textContent=`${nameCopy} select the correct one, use the calculator to help you`;
+						intro.appendChild(p);
+						p.setAttribute("class","instructions")
 						function createInputs()
 						{
 							let ans=arguments[1];
@@ -127,6 +131,7 @@ function leftMenu()
 							if(arguments[3]==arguments[4] && enteredPos==false)
 							{
 								label.textContent=`${arguments[8]} + ${arguments[7]} = ${arguments[1]}`;
+								input.value=arguments[1];
 								//console.log("Equaled");
 								//enteredPos=true;
 								//divs.appendChild(input);
@@ -137,6 +142,7 @@ function leftMenu()
 							else
 							{
 								label.textContent=`${arguments[9]} + ${arguments[10]} = ${arguments[2]}`;
+								input.value=arguments[2];
 							//	console.log("Didnt equal");
 							//	divs.appendChild(input);
 						//		divs.appendChild(label);
