@@ -123,8 +123,8 @@ function leftMenu()
 							label.htmlFor=`option${id}`;
 							if(arguments[3]==arguments[4])
 							{
-								label.textContent=arguments[1];
-								console.log("Equaled");
+								//label.textContent=arguments[1];
+								//console.log("Equaled");
 							}
 							else
 							{
