@@ -121,18 +121,28 @@ function leftMenu()
 							input.setAttribute("class","radioBttn");
 							let label=document.createElement("label");
 							label.htmlFor=`option${id}`;
-							if(arguments[3]==arguments[4])
+							let divs=document.createElement("div");
+							divs.setAttribute("class","radios");
+							if(arguments[3]==arguments[4] && enteredPos==false)
 							{
 								//label.textContent=arguments[1];
 								//console.log("Equaled");
+								//enteredPos=true;
+								//divs.appendChild(input);
+								//divs.appendChild(label);
+							//	temp.appendChild(divs);
+							//	intro.appendChild(temp)
 							}
 							else
 							{
-								label.textContent=arguments[2];
-								console.log("Didnt equal");
+							//	label.textContent=arguments[2];
+							//	console.log("Didnt equal");
+							//	divs.appendChild(input);
+						//		divs.appendChild(label);
+						//		temp.appendChild(divs);
+						//		intro.appendChild(temp);
 							}
-							let divs=document.createElement("div");
-							divs.setAttribute("class","radios");
+							label.textContent="Testing";
 							divs.appendChild(input);
 							divs.appendChild(label);
 							temp.appendChild(divs);
@@ -142,6 +152,7 @@ function leftMenu()
 						let ans;
 						let pos;
 						let inc;
+						let enteredPos=false
 						for(let i=0;i<10;i++)
 						{
 							let num1=Math.floor(Math.random()*10);
@@ -159,7 +170,7 @@ function leftMenu()
 								inc=Math.floor(Math.random()*20)
 								console.log(inc);
 							}
-							createInputs(id,ans,inc,i,pos,genPos);
+							createInputs(id,ans,inc,i,pos,genPos,enteredPos);
 						}
 						//
 					}
