@@ -3,59 +3,63 @@ function leftMenu()
 {
 	let robot=arguments[3];
 	let robotDiv=document.querySelector(".robotDiv");
+	let waveGif=arguments[4];
+	let h1=arguments[5];
 	arguments[0].addEventListener("click",(e)=>
 	{
 		let name=document.getElementById("input").value;
 		let nameArr=name.split("");
 		let digits=arguments[1];
 		let letters=arguments[2];
+		let lowerVar;
 		name.toLowerCase();
+		
+		function set()
+		{
+			robot.src="./img/robotDown.jpg";
+			clearInterval(waveGif);
+			robot.style.height="300px";
+			robot.style.width="300px";
+		}
+		let opacity=1;
+		function lower()
+		{
+			opacity-=0.1;
+			robotDiv.style.opacity=opacity;
+			console.log(opacity);
+			if(opacity<=0)
+			{
+				set();
+				clearInterval(lowerVar);
+				increase();
+			}
+		}
+		//let raiseVar=setInterval(500,increase);
+		function increase()
+		{
+			let raiseVar=setInterval(below,10);
+			function below()
+			{
+				opacity+=0.1;
+				robotDiv.style.opacity=opacity;
+				if(opacity==1)
+				{
+					clearInterval(raiseVar);
+				}
+			}
+		}
+
 		if(!name)
 		{
-			function set()
-			{
-				robot.src="./img/robotDown.jpg";
-				clearInterval(arguments[4]);
-				robot.style.height="300px";
-				robot.style.width="300px";
-			}
-			let opacity=1;
-			function lower()
-			{
-				opacity-=0.1;
-				robotDiv.style.opacity=opacity;
-				console.log(opacity);
-				if(opacity<=0)
-				{
-					set();
-					clearInterval(lowerVar);
-					increase();
-				}
-			}
-			let lowerVar=setInterval(lower,10);
-			//let raiseVar=setInterval(500,increase);
-			function increase()
-			{
-				let raiseVar=setInterval(below,10);
-				console.log("Poes");
-				function below()
-				{
-					opacity+=0.1;
-					robotDiv.style.opacity=opacity;
-					if(opacity==1)
-					{
-						clearInterval(raiseVar);
-					}
-				}
-			}
-			
+			lowerVar=setInterval(lower,10);
+			h1.textContent="OOPS you forgot to add your name";
+			h1.style.textDecoration="none";
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
-			robot.src="./img/robotDown.jpg";
-			robot.style.height="300px;";
-			robot.style.height="300px;";
-			clearInterval(arguments[4]);
+			lowerVar=setInterval(lower,10);
+			h1.textContent="OOPS you made a mistake";
+			h1.style.textDecoration="none";
 		}
 	});
 }
@@ -172,6 +176,7 @@ function imageLoop()
 
 function loader()
 {
+	let h1=document.querySelector("h1");
 	let img=document.querySelector(".robot");
 	let input=document.getElementById("input");
 	let calcButtons =document.querySelectorAll(".calcbuttons");
@@ -188,7 +193,6 @@ function loader()
 	alphabet.split("");
 	let imageGif=setInterval(imageLoop,500);
 	rainbow(sheet);
-	leftMenu(enter,numbers,alphabet,img,imageGif);	
-	
+	leftMenu(enter,numbers,alphabet,img,imageGif,h1);
 }
 loader();
