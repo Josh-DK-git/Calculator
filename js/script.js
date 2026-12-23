@@ -2,6 +2,7 @@ console.log("Testing");
 function leftMenu()
 {
 	let robot=arguments[3];
+	let intro=document.querySelector(".intro");
 	let robotDiv=document.querySelector(".robotDiv");
 	let waveGif=arguments[4];
 	let h1=arguments[5];
@@ -106,6 +107,18 @@ function leftMenu()
 					{
 						clearInterval(del);
 						tempDiv.remove();
+						let temp=document.createElement("div");
+						temp.setAttribute("class","math");
+						let input=document.createElement("input");
+						input.type="radio";
+						input.id="option1";
+						input.name="choices";
+						let label=document.createElement("label");
+						label.textContent="4";
+						label.htmlFor="option1";
+						temp.appendChild(input);
+						temp.appendChild(label);	
+						intro.appendChild(temp);
 					}
 				}
 				let del=setInterval(deleteMove,10);
