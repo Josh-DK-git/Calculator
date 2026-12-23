@@ -1,3 +1,8 @@
+:root
+{
+	--glow1:rgb(33,67,120);
+	--glow2:rgb(45,70.100);
+}
 @font-face
 {
 	font-family:"custom";
@@ -36,12 +41,13 @@ button
 }
 .calcBackground
 {
-	background-color:white;
+	background:radial-gradient(circle,white 30%,red 100%);
 	width:100%;
 	height:100vh;
 	display:flex;
 	justify-content:center;
 	align-items:center;
+	
 }
 .backDrop
 {
@@ -167,16 +173,19 @@ button
 	box-shadow:2px 2px;
 	font-size:33px;
 	font-weight:400;
+	transition:0.2s
 }
 button:hover
 {
 	background-color:#B9AFB1;
 	cursor:pointer;
+	
+	transition:0.2s;
 }
 button:active
 {
-	transform:translate(2px,2px);
-	
+	transform:translate(2px,3px);
+	box-shadow:0 0;
 }
 .moveLine button
 {
