@@ -6,14 +6,15 @@ function leftMenu()
 		let name=document.getElementById("input").value;
 		let nameArr=name.split("");
 		let digits=arguments[1];
-
+		let letters=arguments[2];
+		name.toLowerCase();
 		if(!name)
 		{
 			console.log("Please enter a value");
 		}
-		else if(nameArr.filter((val)=>{return digits.includes(val)}).length>0)
+		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
-			console.log("You can not use numbers in your name");
+			console.log("You can not use numbers or special characters in your name");
 		}
 	});
 }
@@ -141,9 +142,11 @@ function loader()
 	let sheet=document.styleSheets[0];
 	let enter=document.querySelector(".enter");
 	let numbers=["1","2","3","4","5","6","7","8","9","0"];
+	let alphabet="abcdefghijklmnopqrstuvwxyz";
+	alphabet.split("");
 	setInterval(imageLoop,500);
 	rainbow(sheet);
-	leftMenu(enter,numbers);	
+	leftMenu(enter,numbers,alphabet);	
 	
 }
 loader();
