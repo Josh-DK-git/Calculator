@@ -4,7 +4,11 @@ function leftMenu()
 	arguments[0].addEventListener("click",(e)=>
 	{
 		//e.target
-		console.log(arguments[1].textContent);
+		console.log(arguments[1].value);
+		if(!arguments[1].value)
+		{
+			console.log("Please enter a value");
+		}
 	});
 }
 function calculatorButtons()
