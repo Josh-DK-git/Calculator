@@ -86,7 +86,7 @@ function rainbow()
 		//console.log(background);
 		for(let cls of sheet.cssRules)
 		{
-			if(cls.selectorText==".calcBackground")
+			if(cls.selectorText=="body")
 			{
 				cls.style.background=backgroundSet;
 				//console.log(cls.style.background);
