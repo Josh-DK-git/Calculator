@@ -126,7 +126,7 @@ function leftMenu()
 							//console.log(arguments[3]+" "+arguments[4]);
 							if(arguments[3]==arguments[4] && enteredPos==false)
 							{
-								label.textContent=arguments[1];
+								label.textContent=`${arguments[8]} + ${arguments[7]} = ${arguments[1]}`;
 								//console.log("Equaled");
 								//enteredPos=true;
 								//divs.appendChild(input);
@@ -136,7 +136,7 @@ function leftMenu()
 							}
 							else
 							{
-								label.textContent=arguments[2];
+								label.textContent=`${arguments[9]} + ${arguments[10]} = ${arguments[2]}`;
 							//	console.log("Didnt equal");
 							//	divs.appendChild(input);
 						//		divs.appendChild(label);
@@ -157,18 +157,21 @@ function leftMenu()
 						let enteredPos=false;
 						let counter=0;
 						let storedArr=new Array();
+						let num1;
+						let num2;
 						for(let i=0;i<10;i++)
 						{
-							let num1=Math.floor(Math.random()*10);
-							let num2=Math.floor(Math.random()*10);
+						
 							let numA=Math.floor(Math.random()*10);
 							let numB=Math.floor(Math.random()*10);
 
-							inc=numA+numB
+							inc=Math.floor(Math.random()*15);
 							let id=(i+1).toString();
 
 							if(genPos==false)
 							{
+								num1=Math.floor(Math.random()*10);
+								num2=Math.floor(Math.random()*10);
 								pos=Math.floor(Math.random()*10);
 								ans=num1+num2;
 								genPos=true;
@@ -179,11 +182,11 @@ function leftMenu()
 							//inc=Math.floor(Math.random()*20);
 							for(let a=0;;a++)
 							{
-								if(storedArr.includes(inc) || inc==ans)
+								if(storedArr.includes(inc) || inc==ans || inc==numA+numB)
 								{
 									numA=Math.floor(Math.random()*10);
 									numB=Math.floor(Math.random()*10);
-									inc=numA+numB;
+									inc=Math.floor(Math.random()*15);;
 								}
 								else
 								{
