@@ -8,6 +8,12 @@ let doubleClicked=false;
 let stored=new String();
 let calcBackground=document.querySelectorAll(".calcBackground");
 let sheet=document.styleSheets[0];
+let enter=document.querySelector(".enter");
+enter.addEventListener((e)=>
+{
+	//e.target
+	
+});
 for(let bttn of buttons)
 {
 	
