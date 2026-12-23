@@ -1,10 +1,10 @@
 console.log("Testing");
 function leftMenu()
 {
-	enter.addEventListener("click",(e)=>
+	arguments[0].addEventListener("click",(e)=>
 	{
 		//e.target
-		console.log("leftMenu");
+		console.log(arguments[1].textContent);
 	});
 }
 function calculatorButtons()
@@ -120,7 +120,7 @@ function imageLoop()
 
 function loader()
 {
-	
+	let input=document.getElementById("input");
 	let calcButtons =document.querySelectorAll(".calcbuttons");
 	let output=document.querySelector(".outPut");
 	let history=new Array();
@@ -132,7 +132,7 @@ function loader()
 	let enter=document.querySelector(".enter");
 	setInterval(imageLoop,500);
 	rainbow(sheet);
-	leftMenu();	
+	leftMenu(enter,input);	
 	
 }
 loader();
