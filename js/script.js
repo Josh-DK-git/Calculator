@@ -2,7 +2,7 @@ console.log("Testing");
 function leftMenu()
 {
 	let robot=arguments[3];
-	
+	let robotDiv=document.querySelector(".robotDiv");
 	arguments[0].addEventListener("click",(e)=>
 	{
 		let name=document.getElementById("input").value;
@@ -12,11 +12,36 @@ function leftMenu()
 		name.toLowerCase();
 		if(!name)
 		{
-			robot.src="./img/robotDown.jpg";
-			clearInterval(arguments[4]);
-			robot.style.height="300px";
-			robot.style.width="300px";
-		
+			function set()
+			{
+				robot.src="./img/robotDown.jpg";
+				clearInterval(arguments[4]);
+				robot.style.height="300px";
+				robot.style.width="300px";
+			}
+			let opacity=1;
+			function lower()
+			{
+				opacity-=0.1;
+				robotDiv.style.opacity=opacity;
+				if(opacity<=0)
+				{
+					set();
+					clearInterval(lowerVar);
+				}
+			}
+			let lowerVar=setInterval(500,lower);
+			let raiseVar=setInterval(500,increase);
+			function increase()
+			{
+				opacity+=0.1;
+				robotDiv.style.opacity=opacity;
+				if(opacity>=1)
+				{
+					clearInterval(increase);
+				}
+			}
+			lower();
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
