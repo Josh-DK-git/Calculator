@@ -103,10 +103,17 @@ function imageLoop()
 	switch(robot)
 	{
 		case false:
-		img.src="./img/robot2.png";
+		{
+			img.src="./img/robotA.jpg";
+			robot=true;
+		}
 		break;
 		case true:
-		img.src="./img/robot1.png"
+		{
+			img.src="./img/robotB.jpg"
+			robot=false;
+		}
 		break;
+	}
 }		
-setInterval(imageLoop,100);
+setInterval(imageLoop,500);
