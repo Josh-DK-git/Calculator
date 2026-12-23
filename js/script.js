@@ -1,50 +1,47 @@
 console.log("Testing");
-
-let buttons =document.querySelectorAll("button");
-let output=document.querySelector(".outPut");
-let history=new Array();
-let arrLen=0;
-let doubleClicked=false;
-let stored=new String();
-let calcBackground=document.querySelectorAll(".calcBackground");
-let sheet=document.styleSheets[0];
-let enter=document.querySelector(".enter");
-enter.addEventListener((e)=>
+function leftMenu()
 {
-	//e.target
-	
-});
-for(let bttn of buttons)
+	enter.addEventListener("click",(e)=>
+	{
+		//e.target
+		console.log("leftMenu");
+	});
+}
+function calculatorButtons()
 {
-	
-	bttn.addEventListener("click",(e)=>
+	for(let bttn of calcbuttons)
 	{
 		
-			if(!Number.isNaN(Number(bttn.textContent)))
-			{
-				doubleClicked=false;
-			}
-			if(doubleClicked!=true)
-			{
+		bttn.addEventListener("click",(e)=>
+		{
+			
 				if(!Number.isNaN(Number(bttn.textContent)))
 				{
-					history[arrLen]=bttn.textContent;
-					console.log(history[arrLen]);
-					arrLen++;
+					doubleClicked=false;
 				}
-				else
+				if(doubleClicked!=true)
 				{
-					doubleClicked=true;
-					history[arrLen]=bttn.textContent;
+					if(!Number.isNaN(Number(bttn.textContent)))
+					{
+						history[arrLen]=bttn.textContent;
+						console.log(history[arrLen]);
+						arrLen++;
+					}
+					else
+					{
+						doubleClicked=true;
+						history[arrLen]=bttn.textContent;
+					}
+					output.textContent+=`${bttn.textContent}`;
+					output.setAttribute("class","outPut");
 				}
-				output.textContent+=`${bttn.textContent}`;
-				output.setAttribute("class","outPut");
-			}
-	});
+		});
+}
 }
 function rainbow()
 {
 	//console.log("Testing");
+	let sheet=arguments[0];
 	let rA=130;
 	let gA=49;
 	let bA=65;
@@ -65,7 +62,6 @@ function rainbow()
 		//bB=(bB+5)%256
 		if(percent<=20 && switch1==true)
 		{
-			console.log("testing");
 			if(percent>=20)
 			{
 				switch1=false;
@@ -101,7 +97,6 @@ function rainbow()
 	}
 	setInterval(set,50);
 }
-rainbow()
 let robot=false;
 function imageLoop()
 {
@@ -122,4 +117,22 @@ function imageLoop()
 		break;
 	}
 }		
-setInterval(imageLoop,500);
+
+function loader()
+{
+	
+	let calcButtons =document.querySelectorAll(".calcbuttons");
+	let output=document.querySelector(".outPut");
+	let history=new Array();
+	let arrLen=0;
+	let doubleClicked=false;
+	let stored=new String();
+	let calcBackground=document.querySelectorAll(".calcBackground");
+	let sheet=document.styleSheets[0];
+	let enter=document.querySelector(".enter");
+	setInterval(imageLoop,500);
+	rainbow(sheet);
+	leftMenu();	
+	
+}
+loader();
