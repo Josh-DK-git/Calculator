@@ -108,14 +108,13 @@ function leftMenu()
 						clearInterval(del);
 						tempDiv.remove();
 						let p=document.createElement("p");
-						p.textContent=`${nameCopy} select the correct one, use the calculator to help you`;
+						p.textContent=`${nameCopy} I have created ten math problems. One of them is correct. I want you to check them all using the calculator on the right. When you find the correct one scroll to the bottom and send it to me. I will check it and tell you if its correct.`;
 						intro.appendChild(p);
 						p.setAttribute("class","instructions")
 						function createInputs()
 						{
 							let ans=arguments[1];
 							let id=arguments[0];
-
 							let temp=document.createElement("div");
 							temp.setAttribute("class","math");
 							let input=document.createElement("input");
@@ -153,6 +152,25 @@ function leftMenu()
 							divs.appendChild(input);
 							divs.appendChild(label);
 							temp.appendChild(divs);
+							if(arguments[3]==9)
+							{
+								let btn=document.createElement("button");
+								btn.textContent="Send Answer"
+								btn.addEventListener("click",()=>
+								{
+									console.log("Testing");
+									let radioBttn=document.querySelectorAll(".radioBttn");
+									for(let choice of radioBttn)
+									{
+										//console.log(choice);
+										if(choice.checked)
+										{
+											console.log(choice.checked);
+										}
+									}
+								});
+								temp.append(btn);
+							}
 							intro.appendChild(temp);
 						}
 						let genPos=false;

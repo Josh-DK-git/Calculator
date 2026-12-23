@@ -20,7 +20,9 @@
 	flex-direction:column;
 	align-items:center;
 	width:100%;
-	margin-top:-80px
+	margin-top:-80px;
+	padding-bottom:20px;
+	overflow-y:auto;
 }
 .temp
 {
@@ -41,16 +43,17 @@
 .radios
 {
 	
-	width:100%;
+	width:70%;
 	display:flex;
-	font-size:30px;
+	font-size:35px;
 	justify-content:flex-start;
-	margin-left:20px;
+	gap:50px;
+	align-items:center;
 }
 .radioBttn
 {
-	width:20px;
-	height:20px;
+	width:25px;
+	height:25px;
 }
 .section1 button
 {
