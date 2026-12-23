@@ -184,55 +184,58 @@ function leftMenu()
 							}
 							intro.appendChild(temp);
 						}
-						let genPos=false;
-						let ans;
-						let pos;
-						let inc;
-						let inc1;
-						let enteredPos=false;
-						let counter=0;
-						let storedArr=new Array();
-						let num1;
-						let num2;
-						let times=false;
-						for(let i=0;i<10;i++)
+						function createVars()
 						{
-						
-							let numA=Math.floor(Math.random()*10);
-							let numB=Math.floor(Math.random()*10);
-
-							inc=Math.floor(Math.random()*15);
-							let id=(i+1).toString();
-
-							if(genPos==false)
+							let genPos=false;
+							let ans;
+							let pos;
+							let inc;
+							let inc1;
+							let enteredPos=false;
+							let counter=0;
+							let storedArr=new Array();
+							let num1;
+							let num2;
+							let times=false;
+							for(let i=0;i<10;i++)
 							{
-								num1=Math.floor(Math.random()*10);
-								num2=Math.floor(Math.random()*10);
-								pos=Math.floor(Math.random()*10);
-								ans=num1+num2;
-								genPos=true;
-								storedArr[i]=ans;
-								//console.log(pos);
-								//console.log(ans);
-							}
-							//inc=Math.floor(Math.random()*20);
-							for(let a=0;;a++)
-							{
-								if(storedArr.includes(inc) || inc==ans || inc==numA+numB)
+							
+								let numA=Math.floor(Math.random()*10);
+								let numB=Math.floor(Math.random()*10);
+
+								inc=Math.floor(Math.random()*15);
+								let id=(i+1).toString();
+
+								if(genPos==false)
 								{
-									numA=Math.floor(Math.random()*10);
-									numB=Math.floor(Math.random()*10);
-									inc=Math.floor(Math.random()*15);;
+									num1=Math.floor(Math.random()*10);
+									num2=Math.floor(Math.random()*10);
+									pos=Math.floor(Math.random()*10);
+									ans=num1+num2;
+									genPos=true;
+									storedArr[i]=ans;
+									//console.log(pos);
+									//console.log(ans);
 								}
-								else
+								//inc=Math.floor(Math.random()*20);
+								for(let a=0;;a++)
 								{
-									storedArr[i]=inc;
-									break;
+									if(storedArr.includes(inc) || inc==ans || inc==numA+numB)
+									{
+										numA=Math.floor(Math.random()*10);
+										numB=Math.floor(Math.random()*10);
+										inc=Math.floor(Math.random()*15);;
+									}
+									else
+									{
+										storedArr[i]=inc;
+										break;
+									}
+							///////////////////////////////////////////////////////////////////		
 								}
-								
+								createInputs(id,ans,inc,i,pos,genPos,enteredPos,num1,num2,numA,numB);
 							}
-							createInputs(id,ans,inc,i,pos,genPos,enteredPos,num1,num2,numA,numB);
-						}
+						}createVars();
 					}
 				}
 				let del=setInterval(deleteMove,10);
