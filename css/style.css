@@ -53,6 +53,15 @@ input
 	font-style:normal;
 	font-display:swap;
 }
+.robot
+{
+	width:230px;
+	height:230px;
+}
+.robotDiv
+{
+	height:300px;
+}
 body
 {
 	background:radial-gradient(circle,white 30%,red 100%);

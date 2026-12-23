@@ -14,11 +14,15 @@ function leftMenu()
 		{
 			robot.src="./img/robotDown.jpg";
 			clearInterval(arguments[4]);
+			robot.style.height="300px";
+			robot.style.width="300px";
 		
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
 			robot.src="./img/robotDown.jpg";
+			robot.style.height="300px;";
+			robot.style.height="300px;";
 			clearInterval(arguments[4]);
 		}
 	});
