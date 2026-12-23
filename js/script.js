@@ -1,5 +1,5 @@
 console.log("Testing");
-let name=prompt("Hello, what is your name");
+
 let buttons =document.querySelectorAll("button");
 let output=document.querySelector(".outPut");
 let history=new Array();
