@@ -161,6 +161,10 @@ function leftMenu()
 						{
 							let num1=Math.floor(Math.random()*10);
 							let num2=Math.floor(Math.random()*10);
+							let numA=Math.floor(Math.random()*10);
+							let numB=Math.floor(Math.random()*10);
+
+							inc=numA+numB
 							let id=(i+1).toString();
 
 							if(genPos==false)
@@ -172,12 +176,14 @@ function leftMenu()
 								//console.log(pos);
 								//console.log(ans);
 							}
-							inc=Math.floor(Math.random()*20);
+							//inc=Math.floor(Math.random()*20);
 							for(let a=0;;a++)
 							{
 								if(storedArr.includes(inc) || inc==ans)
 								{
-									inc=Math.floor(Math.random()*20);
+									numA=Math.floor(Math.random()*10);
+									numB=Math.floor(Math.random()*10);
+									inc=numA+numB;
 								}
 								else
 								{
@@ -186,7 +192,7 @@ function leftMenu()
 								}
 								
 							}
-							createInputs(id,ans,inc,i,pos,genPos,enteredPos);
+							createInputs(id,ans,inc,i,pos,genPos,enteredPos,num1,num2,numA,numB);
 						}
 					}
 				}
