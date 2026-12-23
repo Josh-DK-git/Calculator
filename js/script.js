@@ -10,14 +10,16 @@ function leftMenu()
 	let faded2=false;
 	arguments[0].addEventListener("click",(e)=>
 	{
+		let sheet=arguments[7];
 		let nameOrgin=document.getElementById("input");
 		let name=nameOrgin.value
 		let nameCopy=name;
+		name=name.toLowerCase();
 		let nameArr=name.split("");
 		let digits=arguments[1];
 		let letters=arguments[2];
 		let lowerVar;
-		name.toLowerCase();
+		console.log(name);
 		function set(image)
 		{
 			robot.src=image;
@@ -81,7 +83,34 @@ function leftMenu()
 			{
 				lowerVar=setInterval(lower,10);
 				faded2=true;
-				h1.textContent=`Hello ${nameCopy}`; 
+				h1.textContent=`Hello ${nameCopy}`;
+				let a=0;
+				let o=1;
+				let tempDiv=document.querySelector(".temp");
+				function deleteMove()
+				{
+					a+=3;
+					o-=0.1;
+					//for(let items of sheet.cssRules)
+					//{
+					//	if(items.selectorText==".temp")
+					//	{
+					//		items.style.transform=`translateY(${a}px)`;
+					//		items.style.width="100%";
+					//	}
+					//}
+					tempDiv.style.transform=`translateY(${a}px)`;
+					tempDiv.style.width="100%";
+					tempDiv.style.opacity=`${o}`;
+					if(o<=0)
+					{
+						clearInterval(del);
+						tempDiv.remove();
+					}
+				}
+				let del=setInterval(deleteMove,10);
+				//tempDiv.style.transform="translateY(20px)";
+				//tempDiv.style.width="100%";
 			}
 		}
 	});
@@ -215,6 +244,6 @@ function loader()
 	alphabet.split("");
 	let imageGif=setInterval(imageLoop,500);
 	rainbow(sheet);
-	leftMenu(enter,numbers,alphabet,img,imageGif,h1,faded);
+	leftMenu(enter,numbers,alphabet,img,imageGif,h1,faded,sheet);
 }
 loader();

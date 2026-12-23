@@ -13,7 +13,17 @@
 	display:flex;
 	flex-direction:column;
 	align-items:center;
-	margin-top:-80px;
+	width:100%;
+	margin-top:-80px
+}
+.temp
+{
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	width:100%;
+	border:1px solid black;
+	overflow:hidden;
 }
 .section1 button
 {
@@ -37,6 +47,7 @@ input
 	width:80%;
 	height:50px;
 	font-size:20px;
+	text-align:center;
 }
 .hidden
 {
