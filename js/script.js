@@ -96,3 +96,17 @@ function rainbow()
 	setInterval(set,50);
 }
 rainbow()
+let robot=false;
+function imageLoop()
+{
+	let img=document.querySelector(".robot");
+	switch(robot)
+	{
+		case false:
+		img.src="./img/robot2.png";
+		break;
+		case true:
+		img.src="./img/robot1.png"
+		break;
+}		
+setInterval(imageLoop,100);
