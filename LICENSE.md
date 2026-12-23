@@ -12,3 +12,4 @@ The intelectual works remain mine (The code written with applicable assests).
 
 By downloading or viewing the source code you agree to my terms and conditions 
 
+All versions from this publication and before are subjected to the mentioned agreement above
