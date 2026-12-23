@@ -156,19 +156,30 @@ function leftMenu()
 							{
 								let btn=document.createElement("button");
 								btn.textContent="Send Answer"
-								btn.addEventListener("click",()=>
+								if(times==false)
 								{
-									console.log("Testing");
-									let radioBttn=document.querySelectorAll(".radioBttn");
-									for(let choice of radioBttn)
+									
+									times=true;
+									btn.addEventListener("click",()=>
 									{
-										//console.log(choice);
-										if(choice.checked)
+										
+										console.log("Testing");
+										let radioBttn=document.querySelectorAll(".radioBttn");
+										for(let choice of radioBttn)
 										{
-											console.log(choice.checked);
+											//console.log(choice.checked);
+											if(choice.checked==true && choice.value==arguments[1])
+											{
+												console.log("Correct");
+												break;
+											}
+											else
+											{
+												console.log("Incorrect");
+											}
 										}
-									}
-								});
+									});
+								}
 								temp.append(btn);
 							}
 							intro.appendChild(temp);
@@ -183,6 +194,7 @@ function leftMenu()
 						let storedArr=new Array();
 						let num1;
 						let num2;
+						let times=false;
 						for(let i=0;i<10;i++)
 						{
 						
