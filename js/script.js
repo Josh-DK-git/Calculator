@@ -24,24 +24,31 @@ function leftMenu()
 			{
 				opacity-=0.1;
 				robotDiv.style.opacity=opacity;
+				console.log(opacity);
 				if(opacity<=0)
 				{
 					set();
 					clearInterval(lowerVar);
+					increase();
 				}
 			}
-			let lowerVar=setInterval(500,lower);
-			let raiseVar=setInterval(500,increase);
+			let lowerVar=setInterval(lower,10);
+			//let raiseVar=setInterval(500,increase);
 			function increase()
 			{
-				opacity+=0.1;
-				robotDiv.style.opacity=opacity;
-				if(opacity>=1)
+				let raiseVar=setInterval(below,10);
+				console.log("Poes");
+				function below()
 				{
-					clearInterval(increase);
+					opacity+=0.1;
+					robotDiv.style.opacity=opacity;
+					if(opacity==1)
+					{
+						clearInterval(raiseVar);
+					}
 				}
 			}
-			lower();
+			
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
