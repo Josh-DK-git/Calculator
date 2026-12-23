@@ -4,14 +4,17 @@ function leftMenu()
 	arguments[0].addEventListener("click",(e)=>
 	{
 		//e.target
-		let data=document.getElementById("input").value;
-		data.split("");
-		console.log(data);
-		if(!arguments[1].value)
+		let name=document.getElementById("input").value;
+		let nameArr=name.split();
+		let digits=arguments[1];
+		//console.log(nameArr.filter((val)=>{return val=="H"}));
+		console.log(name);
+		console.log(nameArr.filter((val)=>{return !val.includes(digits)}));
+		if(!name)
 		{
 			console.log("Please enter a value");
 		}
-		else if(!data.filter((val)=>val.include(["1","2","3","4","5","6","7","8","9","0"])))
+		else if(nameArr.filter((val)=>{return !val.includes(digits)}))
 		{
 			console.log("You can not use numbers in your name");
 		}
@@ -140,9 +143,10 @@ function loader()
 	let calcBackground=document.querySelectorAll(".calcBackground");
 	let sheet=document.styleSheets[0];
 	let enter=document.querySelector(".enter");
+	let numbers=["1","2","3","4","5","6","7","8","9","0"];
 	setInterval(imageLoop,500);
 	rainbow(sheet);
-	leftMenu(enter,input);	
+	leftMenu(enter,numbers);	
 	
 }
 loader();
