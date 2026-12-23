@@ -4,14 +4,16 @@ function leftMenu()
 	arguments[0].addEventListener("click",(e)=>
 	{
 		//e.target
-		console.log(arguments[1].value);
+		let data=document.getElementById("input").value;
+		data.split("");
+		console.log(data);
 		if(!arguments[1].value)
 		{
 			console.log("Please enter a value");
 		}
-		else if(!arguments[1].filter((val)=>arguments.include(["1","2","3","4","5","6","7","8","9","0"]))
+		else if(!data.filter((val)=>val.include(["1","2","3","4","5","6","7","8","9","0"])))
 		{
-			console.log("You cane not use numbers in your name");
+			console.log("You can not use numbers in your name");
 		}
 	});
 }
