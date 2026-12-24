@@ -13,8 +13,6 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 		{
 			clearInterval(interval);
 			image.src=arguments[3];
-			console.log(image);
-			console.log(arguments[3]);
 			increaseOpacity(image,time,amount);
 		}
 		else
@@ -53,7 +51,9 @@ function moveDownDelete()
 	let speed=arguments[3];
 	let amount=arguments[4];
 	let ruleBefore=arguments[5];
+	let imageTo=arguments[6];
 	let imageDiv=document.querySelector(`.${rule}`);
+	let imageFrom=imageDiv.querySelector(`img`);
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
 	let divReplace=document.createElement("Div");
 	let posTop=imageDiv.offsetTop;
@@ -64,10 +64,15 @@ function moveDownDelete()
 	parentDiv.prepend(divReplace);
 	//console.log(rule);
 	let number=amount;
+	//let image=arguments[0];
+	//let time=arguments[1];
+	//let amount=arguments[2]
+	//arguments[3]==image;
+	changeRobot(imageFrom,50,0.1,imageTo);
 	let interval=setInterval(()=>
 	{
 		imageDiv.style.transform=`translateY(${number}px)`;
-		
+
 		number+=amount
 		console.log(number);
 		if(number>=y)
@@ -377,6 +382,6 @@ function loader()
 	
 	let interval=imageLoop(img,500,img,["./img/robotA.jpg","./img/robotB.jpg"])
 	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
-	moveDownDelete(200,sheet,"robotDiv",1,1,"section1");
+	moveDownDelete(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
 }
 loader();
