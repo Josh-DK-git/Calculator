@@ -25,11 +25,12 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 			if(options==false)
 			{
 				image.src=arguments[3];
-				increaseOpacity(image,time,amount);
+				increaseOpacity(image,time,amount,options);
 			}
 			else
 			{
-				increaseOpacity(image,time,amount);
+				console.log("MADE IT HERE");
+				increaseOpacity(image,time,amount,options);
 				image.remove();
 			}
 		}
@@ -48,7 +49,6 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 					if(items.selectorText==`.${arguments[0]}`)
 					{
 						items.style.opacity=`${opacity}`;
-						
 					}
 				}
 			}
@@ -58,25 +58,49 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 }
 function increaseOpacity()
 {
-	let opacity=0;
+	let opacity1=0;
+	let opacity2=0;
 	console.log(opacity);
 	let image=arguments[0];
 	let time=arguments[1];
 	let amount=arguments[2];
-	let interval=setInterval(()=>
+	switch(arguments[3])
 	{
-		console.log("Interval2");
-		if(opacity>=1)
+		case false:
 		{
-			clearInterval(interval);
-			image.style.opacity=1;
-		}
-		else
+			let interval1=setInterval(()=>
+			{
+				console.log("Interval1 working");
+				if(opacity>=1)
+				{
+					clearInterval(interval1);
+					image.style.opacity=1;
+				}
+				else
+				{
+					opacity+=amount;
+					image.style.opacity=`${opacity}`;
+				}
+			},time);
+		}break;
+		case true:
 		{
-			opacity+=amount;
-			image.style.opacity=`${opacity}`;
-		}
-	},time);
+			let interval2=setInterval(()=>
+			{
+				console.log("Interval2 working");
+				if(opacity>=1)
+				{
+					clearInterval(interval2);
+					image.style.opacity=1;
+				}
+				else
+				{
+					opacity+=amount;
+					image.style.opacity=`${opacity}`;
+				}
+			},time);
+		}break;
+	}
 }
 function moveDownDelete()
 {
