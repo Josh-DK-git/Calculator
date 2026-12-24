@@ -50,8 +50,7 @@ function leftMenu()
 	let robot=arguments[3];
 	let intro=document.querySelector(".intro");
 	let robotDiv=document.querySelector(".robotDiv");
-	let waveGif=arguments[4];
-	let h1=arguments[5];
+	let h1=arguments[4];
 	let image="./img/robotDown2.jpg";
 	let sheet=arguments[7];
 	arguments[0].addEventListener("click",(e)=>
@@ -69,13 +68,15 @@ function leftMenu()
 			h1.textContent="OOPS you forgot to add your name";
 			h1.style.textDecoration="none";
 			nameOrgin.placeholder="Write your name here"
-			changeRobot(robot,50,0.1,image);
+			clearInterval(arguments[6]);
+			changeRobot(robot,10,0.1,image);
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
 			h1.textContent="OOPS you made a mistake";
 			h1.style.textDecoration="none";
-			changeRobot(robot,50,0.1,image);
+			clearInterval(arguments[6]);
+			changeRobot(robot,10,0.1,image);
 		}
 		else
 		{
