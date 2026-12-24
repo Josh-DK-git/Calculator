@@ -80,170 +80,131 @@ function leftMenu()
 		}
 		else
 		{
-			//correct function here
 			image="./img/robotDown.jpg";
-			if(faded2==false)
+			h1.textContent=`Hello ${nameCopy}`;
+			let a=0;
+			let o=1;
+			let tempDiv=document.querySelector(".temp");
+			function deleteMove()
 			{
-				lowerVar=setInterval(lower,10);
-				faded2=true;
-				h1.textContent=`Hello ${nameCopy}`;
-				let a=0;
-				let o=1;
-				let tempDiv=document.querySelector(".temp");
-				function deleteMove()
+				a+=3;
+				o-=0.1;
+				tempDiv.style.transform=`translateY(${a}px)`;
+				tempDiv.style.width="100%";
+				tempDiv.style.opacity=`${o}`;
+				if(o<=0)
 				{
-					a+=3;
-					o-=0.1;
-					//for(let items of sheet.cssRules)
-					//{
-					//	if(items.selectorText==".temp")
-					//	{
-					//		items.style.transform=`translateY(${a}px)`;
-					//		items.style.width="100%";
-					//	}
-					//}
-					tempDiv.style.transform=`translateY(${a}px)`;
-					tempDiv.style.width="100%";
-					tempDiv.style.opacity=`${o}`;
-					if(o<=0)
+					clearInterval(del);
+					tempDiv.remove();
+					let p=document.createElement("p");
+					p.textContent=`${nameCopy} I have created ten math problems. One of them is correct. I want you to check them all using the calculator on the right. When you find the correct one scroll to the bottom and send it to me. I will check it and tell you if its correct.`;
+					intro.appendChild(p);
+					p.setAttribute("class","instructions")
+					function createInputs()
 					{
-						clearInterval(del);
-						tempDiv.remove();
-						let p=document.createElement("p");
-						p.textContent=`${nameCopy} I have created ten math problems. One of them is correct. I want you to check them all using the calculator on the right. When you find the correct one scroll to the bottom and send it to me. I will check it and tell you if its correct.`;
-						intro.appendChild(p);
-						p.setAttribute("class","instructions")
-						function createInputs()
+						let ans=arguments[1];
+						let id=arguments[0];
+						let temp=document.createElement("div");
+						temp.setAttribute("class","math");
+						let input=document.createElement("input");
+						input.type="radio";
+						input.id=`option${id}`;
+						input.name="choices";
+						input.setAttribute("class","radioBttn");
+						let label=document.createElement("label");
+						label.htmlFor=`option${id}`;
+						let divs=document.createElement("div");
+						divs.setAttribute("class","radios");
+						if(arguments[3]==arguments[4])
 						{
-							let ans=arguments[1];
-							let id=arguments[0];
-							let temp=document.createElement("div");
-							temp.setAttribute("class","math");
-							let input=document.createElement("input");
-							input.type="radio";
-							input.id=`option${id}`;
-							input.name="choices";
-							input.setAttribute("class","radioBttn");
-							let label=document.createElement("label");
-							label.htmlFor=`option${id}`;
-							let divs=document.createElement("div");
-							divs.setAttribute("class","radios");
-							//console.log(arguments[3]+" "+arguments[4]);
-							if(arguments[3]==arguments[4])
-							{
-								label.textContent=`${arguments[8]} + ${arguments[7]} = ${arguments[1]}`;
-								input.value=arguments[1];
-								//console.log("Equaled");
-								//enteredPos=true;
-								//divs.appendChild(input);
-								//divs.appendChild(label);
-							//	temp.appendChild(divs);
-							//	intro.appendChild(temp)
-							}
-							else
-							{
-								label.textContent=`${arguments[9]} + ${arguments[10]} = ${arguments[2]}`;
-								input.value=arguments[2];
-							//	console.log("Didnt equal");
-							//	divs.appendChild(input);
-						//		divs.appendChild(label);
-						//		temp.appendChild(divs);
-						//		intro.appendChild(temp);
-							}
-							//label.textContent="Testing";
-							divs.appendChild(input);
-							divs.appendChild(label);
-							temp.appendChild(divs);
-							if(arguments[3]==9)
-							{
-								let btn=document.createElement("button");
-								btn.textContent="Send Answer"
-								if(times==false)
-								{
-									
-									times=true;
-									btn.addEventListener("click",()=>
-									{
-										
-										console.log("Testing");
-										let radioBttn=document.querySelectorAll(".radioBttn");
-										for(let choice of radioBttn)
-										{
-											//console.log(choice.checked);
-											if(choice.checked==true && choice.value==arguments[1])
-											{
-												console.log("Correct");
-												break;
-											}
-											else
-											{
-												console.log("Incorrect");
-											}
-										}
-									});
-								}
-								temp.append(btn);
-							}
-							intro.appendChild(temp);
+							label.textContent=`${arguments[8]} + ${arguments[7]} = ${arguments[1]}`;
+							input.value=arguments[1];
 						}
-						function createVars()
+						else
 						{
-							let genPos=false;
-							let ans;
-							let pos;
-							let inc;
-							let inc1;
-							let enteredPos=false;
-							let counter=0;
-							let storedArr=new Array();
-							let num1;
-							let num2;
-							let times=false;
-							for(let i=0;i<10;i++)
+							label.textContent=`${arguments[9]} + ${arguments[10]} = ${arguments[2]}`;
+							input.value=arguments[2];
+						}
+						divs.appendChild(input);
+						divs.appendChild(label);
+						temp.appendChild(divs);
+						if(arguments[3]==9)
+						{
+							let btn=document.createElement("button");
+							btn.textContent="Send Answer"
+							if(times==false)
 							{
-							
-								let numA=Math.floor(Math.random()*10);
-								let numB=Math.floor(Math.random()*10);
-
-								inc=Math.floor(Math.random()*15);
-								let id=(i+1).toString();
-
-								if(genPos==false)
+								times=true;
+								btn.addEventListener("click",()=>
 								{
-									num1=Math.floor(Math.random()*10);
-									num2=Math.floor(Math.random()*10);
-									pos=Math.floor(Math.random()*10);
-									ans=num1+num2;
-									genPos=true;
-									storedArr[i]=ans;
-									//console.log(pos);
-									//console.log(ans);
-								}
-								//inc=Math.floor(Math.random()*20);
-								for(let a=0;;a++)
-								{
-									if(storedArr.includes(inc) || inc==ans || inc==numA+numB)
+									let radioBttn=document.querySelectorAll(".radioBttn");
+									for(let choice of radioBttn)
 									{
-										numA=Math.floor(Math.random()*10);
-										numB=Math.floor(Math.random()*10);
-										inc=Math.floor(Math.random()*15);;
+										if(choice.checked==true && choice.value==arguments[1])
+										{
+											console.log("Correct");
+											break;
+										}
+										else
+										{
+											console.log("Incorrect");
+										}
 									}
-									else
-									{
-										storedArr[i]=inc;
-										break;
-									}
-							///////////////////////////////////////////////////////////////////		
-								}
-								createInputs(id,ans,inc,i,pos,genPos,enteredPos,num1,num2,numA,numB);
+								});
 							}
-						}createVars();
+							temp.append(btn);
+						}
+						intro.appendChild(temp);
 					}
+					function createVars()
+					{
+						let genPos=false;
+						let ans;
+						let pos;
+						let inc;
+						let inc1;
+						let enteredPos=false;
+						let counter=0;
+						let storedArr=new Array();
+						let num1;
+						let num2;
+						let times=false;
+						for(let i=0;i<10;i++)
+						{
+
+							let numA=Math.floor(Math.random()*10);
+							let numB=Math.floor(Math.random()*10);
+							inc=Math.floor(Math.random()*15);
+							let id=(i+1).toString();
+							if(genPos==false)
+							{
+								num1=Math.floor(Math.random()*10);
+								num2=Math.floor(Math.random()*10);
+								pos=Math.floor(Math.random()*10);
+								ans=num1+num2;
+								genPos=true;
+								storedArr[i]=ans;
+							}
+							for(let a=0;;a++)
+							{
+								if(storedArr.includes(inc) || inc==ans || inc==numA+numB)
+								{
+									numA=Math.floor(Math.random()*10);
+									numB=Math.floor(Math.random()*10);
+									inc=Math.floor(Math.random()*15);;
+								}
+								else
+								{
+									storedArr[i]=inc;
+									break;
+								}
+							}
+							createInputs(id,ans,inc,i,pos,genPos,enteredPos,num1,num2,numA,numB);
+						}
+					}createVars();
 				}
-				let del=setInterval(deleteMove,10);
-				//tempDiv.style.transform="translateY(20px)";
-				//tempDiv.style.width="100%";
 			}
+			let del=setInterval(deleteMove,10);
 		}
 	});
 }
