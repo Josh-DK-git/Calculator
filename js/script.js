@@ -6,11 +6,12 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 	let imageDiv=arguments[0];
 	let time=arguments[1];
 	let amount=arguments[2];
-	let options=arguments[3];
+	let options=arguments[4];
 	let image=imageDiv;
-	if(options==false)
+	console.log(image);
+	if(options==true)
 	{
-		image=imageDiv.querySelector("img");
+		//image=imageDiv.querySelector("img");
 	}
 	let interval=setInterval(()=>
 	{
@@ -22,6 +23,10 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 			{
 				image.src=arguments[3];
 				increaseOpacity(image,time,amount);
+			}
+			else
+			{
+				//image.remove();
 			}
 		}
 		else
@@ -60,8 +65,7 @@ function moveDownDelete()
 	let speed=arguments[3];
 	let amount=arguments[4];
 	let ruleBefore=arguments[5];
-	let imageTo=arguments[6];
-	let option=arguments[7];
+	let option=arguments[6];
 	let imageDiv=document.querySelector(`.${rule}`);
 	let imageFrom=imageDiv.querySelector(`img`);
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
@@ -69,8 +73,11 @@ function moveDownDelete()
 	let posTop=imageDiv.offsetTop;
 	let posLeft=imageDiv.offsetLeft;
 	let width=imageDiv.offsetWidth;
+	console.log(width+" This is the width");
 	divReplace.setAttribute("class",rule);
-	imageDiv.setAttribute("class","absolute");
+	//imageDiv.setAttribute("class","absolute");
+	//imageDiv.style.position="absolute";
+	//imageDiv.style.width=width;
 	parentDiv.append(divReplace);
 	//console.log(rule);
 	let number=amount;
@@ -78,13 +85,12 @@ function moveDownDelete()
 	//let time=arguments[1];
 	//let amount=arguments[2]
 	//arguments[3]==image;
-	changeRobot(imageFrom,50,0.1,imageTo);
+	//changeRobot(imageDiv,50,0.1,"",option);
 	let interval=setInterval(()=>
 	{
-		imageDiv.style.transform=`translateY(${number}px)`;
-
+		//imageDiv.style.transform=`translateY(${number}px)`;
+		imageDiv.setAttribute("style",`position:absolute;width:${width};transform:translateY(${number}px);`)
 		number+=amount
-		console.log(number);
 		if(number>=y)
 		{
 			clearInterval(interval);
@@ -115,14 +121,14 @@ function leftMenu()
 			h1.style.textDecoration="none";
 			nameOrgin.placeholder="Write your name here"
 			clearInterval(arguments[6]);
-			changeRobot(robot,10,0.1,image);
+			changeRobot(robot,10,0.1,image,false);
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
 			h1.textContent="OOPS you made a mistake";
 			h1.style.textDecoration="none";
 			clearInterval(arguments[6]);
-			changeRobot(robot,10,0.1,image);
+			changeRobot(robot,10,0.1,image,false);
 		}
 		else
 		{
@@ -130,7 +136,7 @@ function leftMenu()
 			h1.textContent=`Hello ${nameCopy}`;
 			let a=0;
 			let o=1;
-			moveDownDelete(200,sheet,"temp",1,1,"intro","./img/robotDown.jpg",false);
+			moveDownDelete(200,sheet,"temp",1,1,"intro",true);
 			let tempDiv=document.querySelector(".temp");
 			function deleteMove() //busy here
 			{
@@ -251,7 +257,7 @@ function leftMenu()
 					}createVars();
 				}
 			}
-			let del=setInterval(deleteMove,10);
+			//let del=setInterval(deleteMove,10);
 		}
 	});
 }
