@@ -202,35 +202,6 @@ function createInputs()
 		}
 	});
 
-	
-	//arguments[12];
-	if(arguments[3]==arguments[4])
-	{
-		label.textContent=`${arguments[8]} + ${arguments[7]} = ${arguments[1]}`;
-		input.value=arguments[1];
-	}
-	else
-	{
-		label.textContent=`${arguments[9]} + ${arguments[10]} = ${arguments[2]}`;
-		input.value=arguments[2];
-	}
-	divs.appendChild(input);
-	divs.appendChild(label);
-	temp.appendChild(divs);
-	if(arguments[3]==9)
-	{
-		let btn=document.createElement("button");
-		btn.textContent="Send Answer"
-		if(times==false)
-		{
-			times=true;
-			let out=false;
-			
-			temp.append(btn);
-		}
-		//intro.appendChild(temp);
-	}
-	intro.appendChild(temp);
 }
 
 function leftMenu()
