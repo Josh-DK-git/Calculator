@@ -1,4 +1,20 @@
 console.log("Testing");
+function changeRobot() //Changes the robot Image
+{
+	let image=arguments[0];
+}
+function lowerOpacity() //see how to write this function ()=>{} like this with a variable name later
+{
+	let opacity=arguments[0];
+	opacity-=arguments[1];
+	return opacity;
+}
+function increaseOpacity()
+{
+	let opacity=arguments[0];
+	opacity+=argumanets[1];
+	return opacity;
+}
 function leftMenu()
 {
 	let robot=arguments[3];
@@ -11,7 +27,6 @@ function leftMenu()
 	let sheet=arguments[7];
 	arguments[0].addEventListener("click",(e)=>
 	{
-		let sheet=arguments[7];
 		let nameOrgin=document.getElementById("input");
 		let name=nameOrgin.value
 		let nameCopy=name;
@@ -20,7 +35,6 @@ function leftMenu()
 		let digits=arguments[1];
 		let letters=arguments[2];
 		let lowerVar;
-		console.log(name);
 		function set(image)
 		{
 			robot.src=image;
