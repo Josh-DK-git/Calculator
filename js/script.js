@@ -30,7 +30,7 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 			else
 			{
 				console.log("MADE IT HERE");
-				increaseOpacity(image,time,amount,options);
+				increaseOpacity(imageDiv,time,amount,options,sheets);
 				image.remove();
 			}
 		}
@@ -60,10 +60,10 @@ function increaseOpacity()
 {
 	let opacity1=0;
 	let opacity2=0;
-	console.log(opacity);
 	let image=arguments[0];
 	let time=arguments[1];
 	let amount=arguments[2];
+	//arguments[4] -- sheets
 	switch(arguments[3])
 	{
 		case false:
@@ -71,15 +71,15 @@ function increaseOpacity()
 			let interval1=setInterval(()=>
 			{
 				console.log("Interval1 working");
-				if(opacity>=1)
+				if(opacity1>=1)
 				{
 					clearInterval(interval1);
-					image.style.opacity=1;
+					image.style.opacity1=1;
 				}
 				else
 				{
-					opacity+=amount;
-					image.style.opacity=`${opacity}`;
+					opacity1+=amount;
+					image.style.opacity=`${opacity1}`;
 				}
 			},time);
 		}break;
@@ -88,15 +88,24 @@ function increaseOpacity()
 			let interval2=setInterval(()=>
 			{
 				console.log("Interval2 working");
-				if(opacity>=1)
+				if(opacity2>=1)
 				{
 					clearInterval(interval2);
-					image.style.opacity=1;
+					//image.style.opacity2=1;
+					//console.log(image);
 				}
 				else
 				{
-					opacity+=amount;
-					image.style.opacity=`${opacity}`;
+					for(let item of arguments[4].cssRules)
+					{
+						if(item.selectorText==`.${image}`)
+						{
+							console.log(item.selectorText);
+							opacity2+=amount;
+							item.style.opacity=`${opacity2}`;
+							//item.style.flexDirection="row";
+						}
+					}
 				}
 			},time);
 		}break;
@@ -187,6 +196,7 @@ function createInputs()
 	let button=document.createElement("button");
 	button.textContent="Send Answer";
 	let position=Math.floor(Math.random()*10);
+	console.log(position+" THIS POSITION")
 	let numInc1=arguments[0];
 	let numInc2=arguments[1];
 	let ansInc=arguments[2];
@@ -210,14 +220,25 @@ function createInputs()
 		if(position==i)
 		{
 			label[i].textContent=`${numCor1} + ${numCor2} = ${ansCor}`;
+			div.appendChild(input[i]);
+			div.appendChild(label[i]);
+			temp.appendChild(div);
 		}
 		else
 		{
 			label[i].textContent=`${numInc1[i]} + ${numInc2[i]} = ${ansInc[i]}`
+			div.appendChild(input[i]);
+			div.appendChild(label[i]);
+			temp.appendChild(div);
 		}
-		div.appendChild(input[i]);
-		div.appendChild(label[i]);
-		temp.appendChild(div);
+	}
+	let sheet=document.styleSheets[0];
+	for(let rule of sheet.cssRules)
+	{
+		if(rule.selectorText==".temp")
+		{
+			//rule.style.height="100%";
+		}
 	}
 	intro.appendChild(temp);
 	button.addEventListener("click",()=>
@@ -426,7 +447,6 @@ function loader()
 	let alphabet="abcdefghijklmnopqrstuvwxyz";
 	alphabet.split("");
 	rainbow(sheet);
-	
 	let interval=imageLoop(img,500,img,["./img/robotA.jpg","./img/robotB.jpg"])
 	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
 	//moveDownDelete(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
