@@ -7,25 +7,30 @@ function changeRobot() //Changes the robot Image
 }
 function lowerOpacity() //see how to write this function ()=>{} like this with a variable name later
 {
-	let opacity=arguments[0];
-	let image=arguments[2];
-	if(opacity<=0)
+	let opacity=1;
+	let image=arguments[0];
+	let time=arguments[1];
+	let amount=arguments[2];
+	let interval=setInterval(()=>
 	{
-		let amount=arguments[1];
-		clearInterval(arguments[3]);
-		increaseOpacity(opacity,amount,image);
-	}
-	else
-	{
-		opacity-=arguments[1];
-		image.style.opacity=`${opacity}`;
-	}
+		if(opacity<=0)
+		{
+			clearInterval(interval);
+			increaseOpacity(image,time,amount);
+		}
+		else
+		{
+			opacity-=amount;
+			image.style.opacity=`${opacity}`;
+		}
+	},time);
 }
 function increaseOpacity()
 {
-	let opacity=argument[0];
-	let amount=arguments[1];
-	let image=arguments[2];
+	let opacity=0;
+	let image=arguments[0];
+	let time=arguments[1];
+	let amount=arguments[2];
 	let interval=setInterval(()=>
 	{
 		if(opacity>=1)
@@ -38,7 +43,7 @@ function increaseOpacity()
 			opacity+=amount;
 			image.style.opacity=`${opacity}`;
 		}
-	},50);
+	},time);
 }
 function leftMenu()
 {
@@ -416,6 +421,10 @@ function loader()
 	alphabet.split("");
 	let imageGif=setInterval(imageLoop,500);
 	rainbow(sheet);
-	leftMenu(enter,numbers,alphabet,img,imageGif,h1,faded,sheet);
+	let image=arguments[0];
+	let time=arguments[1];
+	let amount=arguments[2];
+	lowerOpacity(img,500,0.1);
+	//leftMenu(enter,numbers,alphabet,img,imageGif,h1,faded,sheet);
 }
 loader();
