@@ -3,17 +3,26 @@ console.log("Testing");
 function changeRobot() //see how to write this function ()=>{} like this with a variable name later
 {
 	let opacity=1;
-	let image=arguments[0];
+	let imageDiv=arguments[0];
 	let time=arguments[1];
 	let amount=arguments[2];
+	let options=arguments[3];
+	let image=imageDiv;
+	if(options==false)
+	{
+		image=imageDiv.querySelector("img");
+	}
 	let interval=setInterval(()=>
 	{
 		console.log("Interval1");
 		if(opacity<=0)
 		{
 			clearInterval(interval);
-			image.src=arguments[3];
-			increaseOpacity(image,time,amount);
+			if(options==false)
+			{
+				image.src=arguments[3];
+				increaseOpacity(image,time,amount);
+			}
 		}
 		else
 		{
@@ -52,6 +61,7 @@ function moveDownDelete()
 	let amount=arguments[4];
 	let ruleBefore=arguments[5];
 	let imageTo=arguments[6];
+	let option=arguments[7];
 	let imageDiv=document.querySelector(`.${rule}`);
 	let imageFrom=imageDiv.querySelector(`img`);
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
@@ -61,7 +71,7 @@ function moveDownDelete()
 	let width=imageDiv.offsetWidth;
 	divReplace.setAttribute("class",rule);
 	imageDiv.setAttribute("class","absolute");
-	parentDiv.prepend(divReplace);
+	parentDiv.append(divReplace);
 	//console.log(rule);
 	let number=amount;
 	//let image=arguments[0];
@@ -120,6 +130,7 @@ function leftMenu()
 			h1.textContent=`Hello ${nameCopy}`;
 			let a=0;
 			let o=1;
+			moveDownDelete(200,sheet,"temp",1,1,"intro","./img/robotDown.jpg",false);
 			let tempDiv=document.querySelector(".temp");
 			function deleteMove() //busy here
 			{
@@ -382,6 +393,6 @@ function loader()
 	
 	let interval=imageLoop(img,500,img,["./img/robotA.jpg","./img/robotB.jpg"])
 	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
-	moveDownDelete(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
+	//moveDownDelete(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
 }
 loader();
