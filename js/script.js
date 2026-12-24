@@ -2,18 +2,43 @@ console.log("Testing");
 function changeRobot() //Changes the robot Image
 {
 	let image=arguments[0];
+	image.src=arguments[1];
+	return image;
 }
 function lowerOpacity() //see how to write this function ()=>{} like this with a variable name later
 {
 	let opacity=arguments[0];
-	opacity-=arguments[1];
-	return opacity;
+	let image=arguments[2];
+	if(opacity<=0)
+	{
+		let amount=arguments[1];
+		clearInterval(arguments[3]);
+		increaseOpacity(opacity,amount,image);
+	}
+	else
+	{
+		opacity-=arguments[1];
+		image.style.opacity=`${opacity}`;
+	}
 }
 function increaseOpacity()
 {
-	let opacity=arguments[0];
-	opacity+=argumanets[1];
-	return opacity;
+	let opacity=argument[0];
+	let amount=arguments[1];
+	let image=arguments[2];
+	let interval=setInterval(()=>
+	{
+		if(opacity>=1)
+		{
+			clearInterval(interval);
+			image.style.opacity=1;
+		}
+		else
+		{
+			opacity+=amount;
+			image.style.opacity=`${opacity}`;
+		}
+	},50);
 }
 function leftMenu()
 {
