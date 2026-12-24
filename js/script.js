@@ -52,7 +52,6 @@ function leftMenu()
 	let robotDiv=document.querySelector(".robotDiv");
 	let waveGif=arguments[4];
 	let h1=arguments[5];
-	let faded=arguments[6];
 	let image="./img/robotDown2.jpg";
 	let sheet=arguments[7];
 	arguments[0].addEventListener("click",(e)=>
@@ -65,63 +64,18 @@ function leftMenu()
 		let digits=arguments[1];
 		let letters=arguments[2];
 		let lowerVar;
-		function set(image)
-		{
-			robot.src=image;
-			clearInterval(waveGif);
-			robot.style.height="300px";
-			robot.style.width="300px";
-		}
-		let opacity=1;
-		function lower()
-		{
-			opacity-=0.1;
-			robotDiv.style.opacity=opacity;
-			console.log(opacity);
-			if(opacity<=0)
-			{
-				set(image);
-				clearInterval(lowerVar);
-				increase();
-			}
-		}
-		//let raiseVar=setInterval(500,increase);
-		function increase()
-		{
-			let raiseVar=setInterval(below,10);
-			function below()
-			{
-				opacity+=0.1;
-				robotDiv.style.opacity=opacity;
-				if(opacity==1)
-				{
-					clearInterval(raiseVar);
-				}
-			}
-		}
-
 		if(!name)
 		{
-			if(faded==false)
-			{
-				lowerVar=setInterval(lower,10);
-				faded=true;
-			}
 			h1.textContent="OOPS you forgot to add your name";
 			h1.style.textDecoration="none";
 			nameOrgin.placeholder="Write your name here"
-			//Incorrect function here
+			changeRobot(robot,50,0.1,image);
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
-			if(faded==false)
-			{
-				lowerVar=setInterval(lower,10);
-				faded=true;
-			}
 			h1.textContent="OOPS you made a mistake";
 			h1.style.textDecoration="none";
-			//Incorrect function here
+			changeRobot(robot,50,0.1,image);
 		}
 		else
 		{
@@ -380,30 +334,37 @@ function rainbow()
 	}
 	setInterval(set,50);
 }
-let robot=false;
 function imageLoop()
 {
-	let img=document.querySelector(".robot");
-	switch(robot)
+	let img=arguments[0];
+	let time=arguments[1];
+	let robot=arguments[2];
+	let source=arguments[3];
+	//console.log(source[0]);
+	let switch1=false
+	let interval=setInterval(()=>
 	{
-		case false:
+		switch(switch1)
 		{
-			img.src="./img/robotA.jpg";
-			robot=true;
+			case false:
+			{
+				robot.src=source[0];
+				switch1=true;
+			}
+			break;
+			case true:
+			{
+				robot.src=source[1];
+				switch1=false;
+			}
+			break;
 		}
-		break;
-		case true:
-		{
-			img.src="./img/robotB.jpg"
-			robot=false;
-		}
-		break;
-	}
-}		
+	},time);
+	return interval;
+}
 
 function loader()
 {
-	let faded=[false,false];
 	let h1=document.querySelector("h1");
 	let img=document.querySelector(".robot");
 	let input=document.getElementById("input");
@@ -419,12 +380,12 @@ function loader()
 	let numbers=["1","2","3","4","5","6","7","8","9","0"];
 	let alphabet="abcdefghijklmnopqrstuvwxyz";
 	alphabet.split("");
-	let imageGif=setInterval(imageLoop,500);
 	rainbow(sheet);
 	let image=arguments[0];
 	let time=arguments[1];
 	let amount=arguments[2];
-	//changeRobot(img,50,0.1,"./img/robotDown.jpg");
-	//leftMenu(enter,numbers,alphabet,img,imageGif,h1,faded,sheet);
+	let interval=imageLoop(img,500,img,["./img/robotA.jpg","./img/robotB.jpg"])
+	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
+
 }
 loader();
