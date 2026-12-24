@@ -70,26 +70,13 @@ function moveDownDelete()
 	let imageFrom=imageDiv.querySelector(`img`);
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
 	let divReplace=document.createElement("Div");
-	let posTop=imageDiv.offsetTop;
-	let posLeft=imageDiv.offsetLeft;
-	let width=imageDiv.offsetWidth;
-	console.log(width+" This is the width");
+	let rectInput=imageDiv.querySelector("input").getBoundingClientRect();
 	divReplace.setAttribute("class",rule);
-	//imageDiv.setAttribute("class","absolute");
-	//imageDiv.style.position="absolute";
-	//imageDiv.style.width=width;
 	parentDiv.append(divReplace);
-	//console.log(rule);
 	let number=amount;
-	//let image=arguments[0];
-	//let time=arguments[1];
-	//let amount=arguments[2]
-	//arguments[3]==image;
-	//changeRobot(imageDiv,50,0.1,"",option);
 	let interval=setInterval(()=>
 	{
-		//imageDiv.style.transform=`translateY(${number}px)`;
-		imageDiv.setAttribute("style",`position:absolute;width:${width};transform:translateY(${number}px);`)
+		imageDiv.setAttribute("style",`position:absolute;width:${imageDiv.offsetWidth}px;transform:translateY(${number}px);top:${rectInput.top}px;`)
 		number+=amount
 		if(number>=y)
 		{
