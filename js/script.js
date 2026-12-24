@@ -8,7 +8,7 @@ function leftMenu()
 	let h1=arguments[5];
 	let faded=arguments[6];
 	let image="./img/robotDown2.jpg";
-	let faded2=false;
+	let sheet=arguments[7];
 	arguments[0].addEventListener("click",(e)=>
 	{
 		let sheet=arguments[7];
@@ -66,6 +66,7 @@ function leftMenu()
 			h1.textContent="OOPS you forgot to add your name";
 			h1.style.textDecoration="none";
 			nameOrgin.placeholder="Write your name here"
+			//Incorrect function here
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
@@ -76,9 +77,11 @@ function leftMenu()
 			}
 			h1.textContent="OOPS you made a mistake";
 			h1.style.textDecoration="none";
+			//Incorrect function here
 		}
 		else
 		{
+			//correct function here
 			image="./img/robotDown.jpg";
 			if(faded2==false)
 			{
@@ -127,7 +130,7 @@ function leftMenu()
 							let divs=document.createElement("div");
 							divs.setAttribute("class","radios");
 							//console.log(arguments[3]+" "+arguments[4]);
-							if(arguments[3]==arguments[4] && enteredPos==false)
+							if(arguments[3]==arguments[4])
 							{
 								label.textContent=`${arguments[8]} + ${arguments[7]} = ${arguments[1]}`;
 								input.value=arguments[1];
@@ -356,7 +359,7 @@ function imageLoop()
 
 function loader()
 {
-	let faded=false;
+	let faded=[false,false];
 	let h1=document.querySelector("h1");
 	let img=document.querySelector(".robot");
 	let input=document.getElementById("input");
