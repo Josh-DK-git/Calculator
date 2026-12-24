@@ -45,6 +45,37 @@ function increaseOpacity()
 		}
 	},time);
 }
+function moveDownDelete()
+{
+	let y=arguments[0];
+	let sheet=arguments[1];
+	let rule=arguments[2];
+	let speed=arguments[3];
+	let amount=arguments[4];
+	let ruleBefore=arguments[5];
+	let imageDiv=document.querySelector(`.${rule}`);
+	let parentDiv=document.querySelector(`.${ruleBefore}`);
+	let divReplace=document.createElement("Div");
+	let posTop=imageDiv.offsetTop;
+	let posLeft=imageDiv.offsetLeft;
+	let width=imageDiv.offsetWidth;
+	divReplace.setAttribute("class",rule);
+	imageDiv.setAttribute("class","absolute");
+	parentDiv.prepend(divReplace);
+	//console.log(rule);
+	let number=amount;
+	let interval=setInterval(()=>
+	{
+		imageDiv.style.transform=`translateY(${number}px)`;
+		
+		number+=amount
+		console.log(number);
+		if(number>=y)
+		{
+			clearInterval(interval);
+		}
+	},speed);
+}
 function leftMenu()
 {
 	let robot=arguments[3];
@@ -343,11 +374,9 @@ function loader()
 	let alphabet="abcdefghijklmnopqrstuvwxyz";
 	alphabet.split("");
 	rainbow(sheet);
-	let image=arguments[0];
-	let time=arguments[1];
-	let amount=arguments[2];
+	
 	let interval=imageLoop(img,500,img,["./img/robotA.jpg","./img/robotB.jpg"])
 	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
-
+	moveDownDelete(200,sheet,"robotDiv",1,1,"section1");
 }
 loader();
