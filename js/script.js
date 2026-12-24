@@ -13,6 +13,7 @@ function lowerOpacity() //see how to write this function ()=>{} like this with a
 	let amount=arguments[2];
 	let interval=setInterval(()=>
 	{
+		console.log("Interval1");
 		if(opacity<=0)
 		{
 			clearInterval(interval);
@@ -33,6 +34,7 @@ function increaseOpacity()
 	let amount=arguments[2];
 	let interval=setInterval(()=>
 	{
+		console.log("Interval2");
 		if(opacity>=1)
 		{
 			clearInterval(interval);
