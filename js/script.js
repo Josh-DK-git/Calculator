@@ -18,10 +18,10 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 	}
 	let interval=setInterval(()=>
 	{
-		console.log("Interval1");
+	//	console.log("Interval1");
 		if(opacity<=0)
 		{
-			clearInterval(interval);
+			clearInterval(interval)
 			if(options==false)
 			{
 				image.src=arguments[3];
@@ -29,12 +29,14 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 			}
 			else
 			{
-				//image.remove();
+				increaseOpacity(image,time,amount);
+				image.remove();
 			}
 		}
 		else
 		{
-			opacity-=amount;
+			opacity=Math.max(0,opacity-amount);
+			console.log(opacity);
 			if(options==false)
 			{
 				image.style.opacity=`${opacity}`;
@@ -57,6 +59,7 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 function increaseOpacity()
 {
 	let opacity=0;
+	console.log(opacity);
 	let image=arguments[0];
 	let time=arguments[1];
 	let amount=arguments[2];
@@ -90,7 +93,7 @@ function moveDownDelete()
 	let divReplace=document.createElement("Div");
 	let rectInput=imageDiv.querySelector("input").getBoundingClientRect();
 	divReplace.setAttribute("class",rule);
-	parentDiv.append(divReplace);
+	//parentDiv.append(divReplace);
 	let number=amount;
 	let interval=setInterval(()=>
 	{
@@ -154,7 +157,6 @@ function createInputs()
 	let intro=document.querySelector(".intro");
 	let temp=document.createElement("div");
 	temp.setAttribute("class","temp");
-	let temp=new Array();
 	let input=new Array();
 	let label=new Array();
 	let divs=new Array();
@@ -162,7 +164,7 @@ function createInputs()
 	button.textContent="Send Answer";
 	let position=Math.floor(Math.random()*10);
 	let numInc1=arguments[0];
-	let numInc1=arguments[1];
+	let numInc2=arguments[1];
 	let ansInc=arguments[2];
 	let numCor1=arguments[3];
 	let numCor2=arguments[4];
@@ -191,8 +193,9 @@ function createInputs()
 		}
 		div.appendChild(input[i]);
 		div.appendChild(label[i]);
+		temp.appendChild(div);
 	}
-	temp.appendChild(div);
+	intro.appendChild(temp);
 	button.addEventListener("click",()=>
 	{
 		let radioButtons=document.querySelectorAll(".radioBttn");
