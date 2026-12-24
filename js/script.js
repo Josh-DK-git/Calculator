@@ -102,6 +102,137 @@ function moveDownDelete()
 		}
 	},speed);
 }
+
+function createVars()
+{
+	let genPos=false;
+	let ans;
+	let pos;
+	let inc;
+	let inc1;
+	let enteredPos=false;
+	let counter=0;
+	let storedArr=new Array();
+	let num1;
+	let num2;
+	let times=false;
+	let numInc1=new Array();
+	let numInc2=new Array();
+	let ansInc=new Array();
+	let numCor1=0;
+	let numCor2=0;
+	let ansCor=0;
+	numCor1=Math.floor(Math.random()*10);
+	numCor2=Math.floor(Math.random()*10);
+	ansCor=numCor1+numCor2;
+	for(let i=0;i<9;i++)
+	{
+		numInc1[i]=Math.floor(Math.random()*10);
+		numInc2[i]=Math.floor(Math.random()*10);
+		ansInc[i]=Math.floor(Math.random()*15);
+		for(let a=0;;a++)
+		{
+			if(ansCor==ansInc[i] || numInc1[i]+numInc2[i]==ansInc[i])
+			{
+				numInc1[i]=Math.floor(Math.random()*10);
+				numInc2[i]=Math.floor(Math.random()*10);
+				ansInc[i]=Math.floor(Math.random()*15);;
+			}
+			else
+			{
+				break;
+			}
+		}
+	} //I wonder if I should return something here vvvv
+	createInputs(numInc1,numInc2,ansInc,numCor1,numCor2,ansCor);
+}
+function createInputs()
+{
+	//let ans=arguments[1];
+	//let id=arguments[0];
+	//let times=arguments[11];
+	let intro=document.querySelector(".intro");
+	let temp=document.createElement("div");
+	temp.setAttribute("class","temp");
+	let temp=new Array();
+	let input=new Array();
+	let label=new Array();
+	let divs=new Array();
+	let button=document.createElement("button");
+	button.textContent="Send Answer";
+	let position=Math.floor(Math.random()*10);
+	let numInc1=arguments[0];
+	let numInc1=arguments[1];
+	let ansInc=arguments[2];
+	let numCor1=arguments[3];
+	let numCor2=arguments[4];
+	let ansCor=arguments[5];
+	for(let i=0;i<10;i++)
+	{
+		//let intro=document.querySelector(".intro");
+		let div=document.createElement("div");
+		div.setAttribute("class","math");
+		input[i]=document.createElement("input");
+		input[i].type="radio";
+		input[i].id=`option${i}`;
+		input[i].name="choices";
+		input[i].setAttribute("class","radioBttn");
+		label[i]=document.createElement("label");
+		label[i].htmlFor=`option${i}`;
+		divs[i]=document.createElement("div");
+		divs[i].setAttribute("class","radios");
+		if(position==i)
+		{
+			label[i].textContent=`${numCor1} + ${numCor2} = ${ansCor}`;
+		}
+		else
+		{
+			label[i].textContent=`${numInc1[i]} + ${numInc2[i]} = ${ansInc[i]}`
+		}
+		div.appendChild(input[i]);
+		div.appendChild(label[i]);
+	}
+	temp.appendChild(div);
+	button.addEventListener("click",()=>
+	{
+		let radioButtons=document.querySelectorAll(".radioBttn");
+		for(let item of radioButtons)
+		{
+			console.log(item);
+		}
+	});
+
+	
+	//arguments[12];
+	if(arguments[3]==arguments[4])
+	{
+		label.textContent=`${arguments[8]} + ${arguments[7]} = ${arguments[1]}`;
+		input.value=arguments[1];
+	}
+	else
+	{
+		label.textContent=`${arguments[9]} + ${arguments[10]} = ${arguments[2]}`;
+		input.value=arguments[2];
+	}
+	divs.appendChild(input);
+	divs.appendChild(label);
+	temp.appendChild(divs);
+	if(arguments[3]==9)
+	{
+		let btn=document.createElement("button");
+		btn.textContent="Send Answer"
+		if(times==false)
+		{
+			times=true;
+			let out=false;
+			
+			temp.append(btn);
+		}
+		//intro.appendChild(temp);
+	}
+	intro.appendChild(temp);
+}
+
 function leftMenu()
 {
 	let robot=arguments[3];
@@ -110,6 +241,7 @@ function leftMenu()
 	let h1=arguments[4];
 	let image="./img/robotDown2.jpg";
 	let sheet=arguments[7];
+	let clicked=false
 	arguments[0].addEventListener("click",(e)=>
 	{
 		let nameOrgin=document.getElementById("input");
@@ -126,14 +258,21 @@ function leftMenu()
 			h1.style.textDecoration="none";
 			nameOrgin.placeholder="Write your name here"
 			clearInterval(arguments[6]);
-			changeRobot(robot,10,0.1,image,false,"");
+			if(clicked==false)
+			{
+				changeRobot(robot,10,0.1,image,false,"");
+				clicked=true;
+			}
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
 			h1.textContent="OOPS you made a mistake";
 			h1.style.textDecoration="none";
 			clearInterval(arguments[6]);
-			changeRobot(robot,10,0.1,image,false,"");
+			if(clicked==false)
+			{
+				changeRobot(robot,10,0.1,image,false,"");
+			}
 		}
 		else
 		{
@@ -141,129 +280,16 @@ function leftMenu()
 			h1.textContent=`Hello ${nameCopy}`;
 			let a=0;
 			let o=1;
+			clearInterval(arguments[6]);
 			moveDownDelete(200,arguments[5],"temp",1,1,"intro",true);
 			changeRobot("temp",5,0.02,"",true,arguments[5]);
+			changeRobot(robot,10,0.1,image,false,"");
 			let tempDiv=document.querySelector(".temp");
-			function deleteMove() //busy here
-			{
-				a+=3;
-				o-=0.1;
-				tempDiv.style.transform=`translateY(${a}px)`;
-				tempDiv.style.width="100%";
-				tempDiv.style.opacity=`${o}`;
-				if(o<=0)
-				{
-					clearInterval(del);
-					tempDiv.remove();
-					let p=document.createElement("p");
-					p.textContent=`${nameCopy} I have created ten math problems. One of them is correct. I want you to check them all using the calculator on the right. When you find the correct one scroll to the bottom and send it to me. I will check it and tell you if its correct.`;
-					intro.appendChild(p);
-					p.setAttribute("class","instructions")
-					function createInputs()
-					{
-						let ans=arguments[1];
-						let id=arguments[0];
-						let temp=document.createElement("div");
-						temp.setAttribute("class","math");
-						let input=document.createElement("input");
-						input.type="radio";
-						input.id=`option${id}`;
-						input.name="choices";
-						input.setAttribute("class","radioBttn");
-						let label=document.createElement("label");
-						label.htmlFor=`option${id}`;
-						let divs=document.createElement("div");
-						divs.setAttribute("class","radios");
-						if(arguments[3]==arguments[4])
-						{
-							label.textContent=`${arguments[8]} + ${arguments[7]} = ${arguments[1]}`;
-							input.value=arguments[1];
-						}
-						else
-						{
-							label.textContent=`${arguments[9]} + ${arguments[10]} = ${arguments[2]}`;
-							input.value=arguments[2];
-						}
-						divs.appendChild(input);
-						divs.appendChild(label);
-						temp.appendChild(divs);
-						if(arguments[3]==9)
-						{
-							let btn=document.createElement("button");
-							btn.textContent="Send Answer"
-							if(times==false)
-							{
-								times=true;
-								btn.addEventListener("click",()=>
-								{
-									let radioBttn=document.querySelectorAll(".radioBttn");
-									for(let choice of radioBttn)
-									{
-										if(choice.checked==true && choice.value==arguments[1])
-										{
-											console.log("Correct");
-											break;
-										}
-										else
-										{
-											console.log("Incorrect");
-										}
-									}
-								});
-							}
-							temp.append(btn);
-						}
-						intro.appendChild(temp);
-					}
-					function createVars()
-					{
-						let genPos=false;
-						let ans;
-						let pos;
-						let inc;
-						let inc1;
-						let enteredPos=false;
-						let counter=0;
-						let storedArr=new Array();
-						let num1;
-						let num2;
-						let times=false;
-						for(let i=0;i<10;i++)
-						{
-
-							let numA=Math.floor(Math.random()*10);
-							let numB=Math.floor(Math.random()*10);
-							inc=Math.floor(Math.random()*15);
-							let id=(i+1).toString();
-							if(genPos==false)
-							{
-								num1=Math.floor(Math.random()*10);
-								num2=Math.floor(Math.random()*10);
-								pos=Math.floor(Math.random()*10);
-								ans=num1+num2;
-								genPos=true;
-								storedArr[i]=ans;
-							}
-							for(let a=0;;a++)
-							{
-								if(storedArr.includes(inc) || inc==ans || inc==numA+numB)
-								{
-									numA=Math.floor(Math.random()*10);
-									numB=Math.floor(Math.random()*10);
-									inc=Math.floor(Math.random()*15);;
-								}
-								else
-								{
-									storedArr[i]=inc;
-									break;
-								}
-							}
-							createInputs(id,ans,inc,i,pos,genPos,enteredPos,num1,num2,numA,numB);
-						}
-					}createVars();
-				}
-			}
-			//let del=setInterval(deleteMove,10);
+			let p=document.createElement("p");
+			p.textContent=`${nameCopy} I have created ten math problems. One of them is correct. I want you to check them all using the calculator on the right. When you find the correct one scroll to the bottom and send it to me. I will check it and tell you if its correct.`;
+			intro.appendChild(p);
+			p.setAttribute("class","instructions")
+			createVars();
 		}
 	});
 }
