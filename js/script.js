@@ -85,7 +85,7 @@ function leftMenu()
 			let a=0;
 			let o=1;
 			let tempDiv=document.querySelector(".temp");
-			function deleteMove()
+			function deleteMove() //busy here
 			{
 				a+=3;
 				o-=0.1;
