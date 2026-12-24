@@ -1,11 +1,6 @@
 console.log("Testing");
-function changeRobot() //Changes the robot Image
-{
-	let image=arguments[0];
-	image.src=arguments[1];
-	return image;
-}
-function lowerOpacity() //see how to write this function ()=>{} like this with a variable name later
+
+function changeRobot() //see how to write this function ()=>{} like this with a variable name later
 {
 	let opacity=1;
 	let image=arguments[0];
@@ -17,6 +12,9 @@ function lowerOpacity() //see how to write this function ()=>{} like this with a
 		if(opacity<=0)
 		{
 			clearInterval(interval);
+			image.src=arguments[3];
+			console.log(image);
+			console.log(arguments[3]);
 			increaseOpacity(image,time,amount);
 		}
 		else
@@ -426,7 +424,7 @@ function loader()
 	let image=arguments[0];
 	let time=arguments[1];
 	let amount=arguments[2];
-	lowerOpacity(img,500,0.1);
+	//changeRobot(img,50,0.1,"./img/robotDown.jpg");
 	//leftMenu(enter,numbers,alphabet,img,imageGif,h1,faded,sheet);
 }
 loader();
