@@ -7,11 +7,14 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 	let time=arguments[1];
 	let amount=arguments[2];
 	let options=arguments[4];
+	let sheets;
 	let image=imageDiv;
 	console.log(image);
 	if(options==true)
 	{
 		//image=imageDiv.querySelector("img");
+		image=document.querySelector(`.${imageDiv}`);
+		sheets=arguments[5];
 	}
 	let interval=setInterval(()=>
 	{
@@ -32,7 +35,22 @@ function changeRobot() //see how to write this function ()=>{} like this with a 
 		else
 		{
 			opacity-=amount;
-			image.style.opacity=`${opacity}`;
+			if(options==false)
+			{
+				image.style.opacity=`${opacity}`;
+			}
+			else
+			{
+				for(let items of sheets.cssRules)
+				{
+					if(items.selectorText==`.${arguments[0]}`)
+					{
+						items.style.opacity=`${opacity}`;
+						
+					}
+				}
+			}
+			//console.log(opacity);
 		}
 	},time);
 }
@@ -108,14 +126,14 @@ function leftMenu()
 			h1.style.textDecoration="none";
 			nameOrgin.placeholder="Write your name here"
 			clearInterval(arguments[6]);
-			changeRobot(robot,10,0.1,image,false);
+			changeRobot(robot,10,0.1,image,false,"");
 		}
 		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
 		{
 			h1.textContent="OOPS you made a mistake";
 			h1.style.textDecoration="none";
 			clearInterval(arguments[6]);
-			changeRobot(robot,10,0.1,image,false);
+			changeRobot(robot,10,0.1,image,false,"");
 		}
 		else
 		{
@@ -123,7 +141,8 @@ function leftMenu()
 			h1.textContent=`Hello ${nameCopy}`;
 			let a=0;
 			let o=1;
-			moveDownDelete(200,sheet,"temp",1,1,"intro",true);
+			moveDownDelete(200,arguments[5],"temp",1,1,"intro",true);
+			changeRobot("temp",5,0.02,"",true,arguments[5]);
 			let tempDiv=document.querySelector(".temp");
 			function deleteMove() //busy here
 			{
