@@ -2,7 +2,35 @@ console.log("Testing");
 
 function bttnGlow()
 {
-
+	let buttonDiv=document.querySelector(".buttonDiv");
+	let button=buttonDiv.querySelector("button");
+	let conversation=document.querySelector(".conversation");
+	
+	button.addEventListener("click",()=>
+	{
+		let talk=document.createElement("p");
+		let talkDiv=document.createElement("div");
+		let unicorn=document.querySelector(".unicorn");
+		talk.textContent="Hello  Robot, I want to start learning";
+		talkDiv.setAttribute("class","child");
+		talkDiv.appendChild(talk);
+		conversation.appendChild(talkDiv);
+		clearInterval(arguments[0]);
+		changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"")
+		setTimeout(robotTalk,2500);
+	});
+}
+function robotTalk()
+{
+	let conversation=document.querySelector(".conversation");
+	let robotDiv=document.createElement("div");
+	robotDiv.setAttribute("class","Robot");
+	let robotTalk=document.createElement("p");
+	robotTalk.textContent="Okay missy, I am going to need your name first";
+	robotDiv.appendChild(robotTalk);
+	conversation.appendChild(robotDiv);
+	let unicorn=document.querySelector(".unicorn");
+	changeRobot(unicorn,10,0.1,"../img/asking.png",false,"");
 }
 function changeRobot() //see how to write this function ()=>{} like this with a variable name later
 {
@@ -440,7 +468,7 @@ function imageLoop()
 function loader()
 {
 	let h1=document.querySelector("h1");
-	let img=document.querySelector(".robot");
+	let img=document.querySelector(".unicorn");
 	let input=document.getElementById("input");
 	let calcButtons =document.querySelectorAll(".calcbuttons");
 	let output=document.querySelector(".outPut");
@@ -455,7 +483,8 @@ function loader()
 	let alphabet="abcdefghijklmnopqrstuvwxyz";
 	alphabet.split("");
 	rainbow(sheet);
-	let interval=imageLoop(img,500,img,["./img/robotA.jpg","./img/robotB.jpg"])
+	let interval=imageLoop(img,500,img,["./img/RobotA.png","./img/RobotB.png"])
+	bttnGlow(interval);
 	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
 	//moveDownDelete(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
 }
