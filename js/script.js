@@ -161,7 +161,7 @@ function createVars()
 	numCor1=Math.floor(Math.random()*10);
 	numCor2=Math.floor(Math.random()*10);
 	ansCor=numCor1+numCor2;
-	for(let i=0;i<9;i++)
+	for(let i=0;i<3;i++)
 	{
 		numInc1[i]=Math.floor(Math.random()*10);
 		numInc2[i]=Math.floor(Math.random()*10);
@@ -189,13 +189,14 @@ function createInputs()
 	//let times=arguments[11];
 	let intro=document.querySelector(".intro");
 	let temp=document.createElement("div");
-	temp.setAttribute("class","temp");
+	temp.setAttribute("class","radios");
 	let input=new Array();
 	let label=new Array();
 	let divs=new Array();
 	let button=document.createElement("button");
 	button.textContent="Send Answer";
-	let position=Math.floor(Math.random()*10);
+	let position=Math.floor(Math.random()*3);
+	
 	console.log(position+" THIS POSITION")
 	let numInc1=arguments[0];
 	let numInc2=arguments[1];
@@ -203,7 +204,7 @@ function createInputs()
 	let numCor1=arguments[3];
 	let numCor2=arguments[4];
 	let ansCor=arguments[5];
-	for(let i=0;i<10;i++)
+	for(let i=0;i<3;i++)
 	{
 		//let intro=document.querySelector(".intro");
 		let div=document.createElement("div");
@@ -217,8 +218,10 @@ function createInputs()
 		label[i].htmlFor=`option${i}`;
 		divs[i]=document.createElement("div");
 		divs[i].setAttribute("class","radios");
+		console.log(i+" "+position);
 		if(position==i)
 		{
+			console.log("POSITION WORKING")
 			label[i].textContent=`${numCor1} + ${numCor2} = ${ansCor}`;
 			div.appendChild(input[i]);
 			div.appendChild(label[i]);
@@ -241,6 +244,7 @@ function createInputs()
 		}
 	}
 	intro.appendChild(temp);
+	intro.appendChild(button);
 	button.addEventListener("click",()=>
 	{
 		let radioButtons=document.querySelectorAll(".radioBttn");
@@ -302,10 +306,10 @@ function leftMenu()
 			clearInterval(arguments[6]);
 			moveDownDelete(200,arguments[5],"temp",1,1,"intro",true);
 			changeRobot("temp",5,0.02,"",true,arguments[5]);
-			changeRobot(robot,10,0.1,image,false,"");
+			//changeRobot(robot,10,0.1,image,false,"");
 			let tempDiv=document.querySelector(".temp");
 			let p=document.createElement("p");
-			p.textContent=`${nameCopy} I have created ten math problems. One of them is correct. I want you to check them all using the calculator on the right. When you find the correct one scroll to the bottom and send it to me. I will check it and tell you if its correct.`;
+			p.textContent=`${nameCopy} I have made a bunch of exercizes for you. Select the correct answer for each to move onto a more challeging exercize. Reach a score of 15 and you win`;
 			intro.appendChild(p);
 			p.setAttribute("class","instructions")
 			createVars();

@@ -1,0 +1,453 @@
+console.log("Testing");
+
+function changeRobot() //see how to write this function ()=>{} like this with a variable name later
+{
+	let opacity=1;
+	let imageDiv=arguments[0];
+	let time=arguments[1];
+	let amount=arguments[2];
+	let options=arguments[4];
+	let sheets;
+	let image=imageDiv;
+	console.log(image);
+	if(options==true)
+	{
+		//image=imageDiv.querySelector("img");
+		image=document.querySelector(`.${imageDiv}`);
+		sheets=arguments[5];
+	}
+	let interval=setInterval(()=>
+	{
+	//	console.log("Interval1");
+		if(opacity<=0)
+		{
+			clearInterval(interval)
+			if(options==false)
+			{
+				image.src=arguments[3];
+				increaseOpacity(image,time,amount,options);
+			}
+			else
+			{
+				console.log("MADE IT HERE");
+				increaseOpacity(imageDiv,time,amount,options,sheets);
+				image.remove();
+			}
+		}
+		else
+		{
+			opacity=Math.max(0,opacity-amount);
+			console.log(opacity);
+			if(options==false)
+			{
+				image.style.opacity=`${opacity}`;
+			}
+			else
+			{
+				for(let items of sheets.cssRules)
+				{
+					if(items.selectorText==`.${arguments[0]}`)
+					{
+						items.style.opacity=`${opacity}`;
+					}
+				}
+			}
+			//console.log(opacity);
+		}
+	},time);
+}
+function increaseOpacity()
+{
+	let opacity1=0;
+	let opacity2=0;
+	let image=arguments[0];
+	let time=arguments[1];
+	let amount=arguments[2];
+	//arguments[4] -- sheets
+	switch(arguments[3])
+	{
+		case false:
+		{
+			let interval1=setInterval(()=>
+			{
+				console.log("Interval1 working");
+				if(opacity1>=1)
+				{
+					clearInterval(interval1);
+					image.style.opacity1=1;
+				}
+				else
+				{
+					opacity1+=amount;
+					image.style.opacity=`${opacity1}`;
+				}
+			},time);
+		}break;
+		case true:
+		{
+			let interval2=setInterval(()=>
+			{
+				console.log("Interval2 working");
+				if(opacity2>=1)
+				{
+					clearInterval(interval2);
+					//image.style.opacity2=1;
+					//console.log(image);
+				}
+				else
+				{
+					for(let item of arguments[4].cssRules)
+					{
+						if(item.selectorText==`.${image}`)
+						{
+							console.log(item.selectorText);
+							opacity2+=amount;
+							item.style.opacity=`${opacity2}`;
+							//item.style.flexDirection="row";
+						}
+					}
+				}
+			},time);
+		}break;
+	}
+}
+function moveDownDelete()
+{
+	let y=arguments[0];
+	let sheet=arguments[1];
+	let rule=arguments[2];
+	let speed=arguments[3];
+	let amount=arguments[4];
+	let ruleBefore=arguments[5];
+	let option=arguments[6];
+	let imageDiv=document.querySelector(`.${rule}`);
+	let imageFrom=imageDiv.querySelector(`img`);
+	let parentDiv=document.querySelector(`.${ruleBefore}`);
+	let divReplace=document.createElement("Div");
+	let rectInput=imageDiv.querySelector("input").getBoundingClientRect();
+	divReplace.setAttribute("class",rule);
+	//parentDiv.append(divReplace);
+	let number=amount;
+	let interval=setInterval(()=>
+	{
+		imageDiv.setAttribute("style",`position:absolute;width:${imageDiv.offsetWidth}px;transform:translateY(${number}px);top:${rectInput.top}px;`)
+		number+=amount
+		if(number>=y)
+		{
+			clearInterval(interval);
+		}
+	},speed);
+}
+
+function createVars()
+{
+	let genPos=false;
+	let ans;
+	let pos;
+	let inc;
+	let inc1;
+	let enteredPos=false;
+	let counter=0;
+	let storedArr=new Array();
+	let num1;
+	let num2;
+	let times=false;
+	let numInc1=new Array();
+	let numInc2=new Array();
+	let ansInc=new Array();
+	let numCor1=0;
+	let numCor2=0;
+	let ansCor=0;
+	numCor1=Math.floor(Math.random()*10);
+	numCor2=Math.floor(Math.random()*10);
+	ansCor=numCor1+numCor2;
+	for(let i=0;i<9;i++)
+	{
+		numInc1[i]=Math.floor(Math.random()*10);
+		numInc2[i]=Math.floor(Math.random()*10);
+		ansInc[i]=Math.floor(Math.random()*15);
+		for(let a=0;;a++)
+		{
+			if(ansCor==ansInc[i] || numInc1[i]+numInc2[i]==ansInc[i])
+			{
+				numInc1[i]=Math.floor(Math.random()*10);
+				numInc2[i]=Math.floor(Math.random()*10);
+				ansInc[i]=Math.floor(Math.random()*15);;
+			}
+			else
+			{
+				break;
+			}
+		}
+	} //I wonder if I should return something here vvvv
+	createInputs(numInc1,numInc2,ansInc,numCor1,numCor2,ansCor);
+}
+function createInputs()
+{
+	//let ans=arguments[1];
+	//let id=arguments[0];
+	//let times=arguments[11];
+	let intro=document.querySelector(".intro");
+	let temp=document.createElement("div");
+	temp.setAttribute("class","temp");
+	let input=new Array();
+	let label=new Array();
+	let divs=new Array();
+	let button=document.createElement("button");
+	button.textContent="Send Answer";
+	let position=Math.floor(Math.random()*10);
+	console.log(position+" THIS POSITION")
+	let numInc1=arguments[0];
+	let numInc2=arguments[1];
+	let ansInc=arguments[2];
+	let numCor1=arguments[3];
+	let numCor2=arguments[4];
+	let ansCor=arguments[5];
+	for(let i=0;i<10;i++)
+	{
+		//let intro=document.querySelector(".intro");
+		let div=document.createElement("div");
+		div.setAttribute("class","math");
+		input[i]=document.createElement("input");
+		input[i].type="radio";
+		input[i].id=`option${i}`;
+		input[i].name="choices";
+		input[i].setAttribute("class","radioBttn");
+		label[i]=document.createElement("label");
+		label[i].htmlFor=`option${i}`;
+		divs[i]=document.createElement("div");
+		divs[i].setAttribute("class","radios");
+		if(position==i)
+		{
+			label[i].textContent=`${numCor1} + ${numCor2} = ${ansCor}`;
+			div.appendChild(input[i]);
+			div.appendChild(label[i]);
+			temp.appendChild(div);
+		}
+		else
+		{
+			label[i].textContent=`${numInc1[i]} + ${numInc2[i]} = ${ansInc[i]}`
+			div.appendChild(input[i]);
+			div.appendChild(label[i]);
+			temp.appendChild(div);
+		}
+	}
+	let sheet=document.styleSheets[0];
+	for(let rule of sheet.cssRules)
+	{
+		if(rule.selectorText==".temp")
+		{
+			//rule.style.height="100%";
+		}
+	}
+	intro.appendChild(temp);
+	button.addEventListener("click",()=>
+	{
+		let radioButtons=document.querySelectorAll(".radioBttn");
+		for(let item of radioButtons)
+		{
+			console.log(item);
+		}
+	});
+}
+
+function leftMenu()
+{
+	let robot=arguments[3];
+	let intro=document.querySelector(".intro");
+	let robotDiv=document.querySelector(".robotDiv");
+	let h1=arguments[4];
+	let image="./img/robotDown2.jpg";
+	let sheet=arguments[7];
+	let clicked=false
+	arguments[0].addEventListener("click",(e)=>
+	{
+		let nameOrgin=document.getElementById("input");
+		let name=nameOrgin.value
+		let nameCopy=name;
+		name=name.toLowerCase();
+		let nameArr=name.split("");
+		let digits=arguments[1];
+		let letters=arguments[2];
+		let lowerVar;
+		if(!name)
+		{
+			h1.textContent="OOPS you forgot to add your name";
+			h1.style.textDecoration="none";
+			nameOrgin.placeholder="Write your name here"
+			clearInterval(arguments[6]);
+			if(clicked==false)
+			{
+				changeRobot(robot,10,0.1,image,false,"");
+				clicked=true;
+			}
+		}
+		else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
+		{
+			h1.textContent="OOPS you made a mistake";
+			h1.style.textDecoration="none";
+			clearInterval(arguments[6]);
+			if(clicked==false)
+			{
+				changeRobot(robot,10,0.1,image,false,"");
+			}
+		}
+		else
+		{
+			image="./img/robotDown.jpg";
+			h1.textContent=`Hello ${nameCopy}`;
+			let a=0;
+			let o=1;
+			clearInterval(arguments[6]);
+			moveDownDelete(200,arguments[5],"temp",1,1,"intro",true);
+			changeRobot("temp",5,0.02,"",true,arguments[5]);
+			changeRobot(robot,10,0.1,image,false,"");
+			let tempDiv=document.querySelector(".temp");
+			let p=document.createElement("p");
+			p.textContent=`${nameCopy} I have created ten math problems. One of them is correct. I want you to check them all using the calculator on the right. When you find the correct one scroll to the bottom and send it to me. I will check it and tell you if its correct.`;
+			intro.appendChild(p);
+			p.setAttribute("class","instructions")
+			createVars();
+		}
+	});
+}
+function calculatorButtons()
+{
+	for(let bttn of calcbuttons)
+	{
+		bttn.addEventListener("click",(e)=>
+		{
+				if(!Number.isNaN(Number(bttn.textContent)))
+				{
+					doubleClicked=false;
+				}
+				if(doubleClicked!=true)
+				{
+					if(!Number.isNaN(Number(bttn.textContent)))
+					{
+						history[arrLen]=bttn.textContent;
+						console.log(history[arrLen]);
+						arrLen++;
+					}
+					else
+					{
+						doubleClicked=true;
+						history[arrLen]=bttn.textContent;
+					}
+					output.textContent+=`${bttn.textContent}`;
+					output.setAttribute("class","outPut");
+				}
+		});
+}
+}
+function rainbow()
+{
+	//console.log("Testing");
+	let sheet=arguments[0];
+	let rA=130;
+	let gA=49;
+	let bA=65;
+	let rB=166;
+	let gB=70;
+	let bB=185;
+	let percent=0;
+	let switch1=true;
+	function set()
+	{
+
+		//rA=(rA+5)%256
+		//gA=(gA+5)%256;
+		//bA=(bA+5)%256;
+
+		//rB=(rB+5)%256;
+		//gB=(gB+5)%256;
+		//bB=(bB+5)%256
+		if(percent<=20 && switch1==true)
+		{
+			if(percent>=20)
+			{
+				switch1=false;
+			}
+			else
+			{
+				percent+=0.5;
+			}
+		}
+		if(percent>=0 && switch1==false)
+		{
+			switch1=false;
+			if(percent<=0)
+			{
+				switch1=true;
+			}
+			else
+			{
+				percent-=0.5;
+			}
+		}
+		//console.log(percent);
+		let backgroundSet=`radial-gradient(circle,rgb(${rA},${gA},${bA}) ${percent}%,white 80%)`;
+		//console.log(background);
+		for(let cls of sheet.cssRules)
+		{
+			if(cls.selectorText=="body")
+			{
+				cls.style.background=backgroundSet;
+				//console.log(cls.style.background);
+			}
+		}
+	}
+	setInterval(set,50);
+}
+function imageLoop()
+{
+	let img=arguments[0];
+	let time=arguments[1];
+	let robot=arguments[2];
+	let source=arguments[3];
+	//console.log(source[0]);
+	let switch1=false
+	let interval=setInterval(()=>
+	{
+		switch(switch1)
+		{
+			case false:
+			{
+				robot.src=source[0];
+				switch1=true;
+			}
+			break;
+			case true:
+			{
+				robot.src=source[1];
+				switch1=false;
+			}
+			break;
+		}
+	},time);
+	return interval;
+}
+
+function loader()
+{
+	let h1=document.querySelector("h1");
+	let img=document.querySelector(".robot");
+	let input=document.getElementById("input");
+	let calcButtons =document.querySelectorAll(".calcbuttons");
+	let output=document.querySelector(".outPut");
+	let history=new Array();
+	let arrLen=0;
+	let doubleClicked=false;
+	let stored=new String();
+	let calcBackground=document.querySelectorAll(".calcBackground");
+	let sheet=document.styleSheets[0];
+	let enter=document.querySelector(".enter");
+	let numbers=["1","2","3","4","5","6","7","8","9","0"];
+	let alphabet="abcdefghijklmnopqrstuvwxyz";
+	alphabet.split("");
+	rainbow(sheet);
+	let interval=imageLoop(img,500,img,["./img/robotA.jpg","./img/robotB.jpg"])
+	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
+	//moveDownDelete(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
+}
+loader();

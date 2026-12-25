@@ -1,4 +1,45 @@
-
+.modal
+{
+	position:absolute;
+	height:100vh;
+	width:100%;
+	background-color:rgba(0,0,0,0.9);
+	
+}
+.unicornInfo
+{
+	display:flex;
+	flex-direction:column;
+}
+.unicornInfo p
+{
+	background-color:white;
+	border:15px solid black;
+	color:black;
+	border-radius:100px;
+	padding:20px;
+}
+.unicornInfo button
+{
+	width:30%;
+	font-size:50px;
+}
+.unicorn
+{
+	
+	background-image:url("../img/robotUnicorn.png");
+	background-size:cover;
+	width:800px;
+	height:800px;
+}
+.content
+{
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	color:white;
+	font-size:50px;
+}
 .absolute
 {
 	position:absolute;
@@ -45,17 +86,17 @@
 	align-items:center;
 	width:100%;
 	height:100%;
-	
+	justify-content:space-between;	
 }
 .radios
 {
 	
-	width:70%;
+	width:40%;
 	display:flex;
 	font-size:35px;
-	justify-content:flex-start;
-	gap:50px;
+	gap:30px;
 	align-items:center;
+	flex-direction:column;
 }
 .radioBttn
 {
