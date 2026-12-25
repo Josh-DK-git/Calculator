@@ -5,8 +5,9 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 	console.log("TESTING");
 	let sheet=document.styleSheets[0];
 	let item=arguments[0];
-	let otion=arguments[1];
+	let option=arguments[1];
 	let style=arguments[2];
+	let speed=arguments[3];
 	function fadeOut(rule,option)
 	{
 		let opacity=1;
@@ -26,7 +27,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 			{
 				rule.style.opacity=`${opacity}`;
 			}
-		},50);
+		},speed);
 	}
 	function fadeIn(rule)
 	{
@@ -43,7 +44,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 			{
 				rule.style.opacity=`${opacity}`;
 			}
-		},50)
+		},speed)
 	}
 	console.log(style);
 	switch(style)
@@ -56,7 +57,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 			{
 				if(rule.selectorText==`.${item}`)
 				{
-					console.log(rule.selectorText);
+					console.log(option);
 					switch(option)
 					{
 						case "fadeOut":
@@ -492,7 +493,7 @@ function calculatorButtons()
 					output.setAttribute("class","outPut");
 				}
 		});
-}
+	}
 }
 function rainbow()
 {
@@ -599,7 +600,8 @@ function loader()
 	let numbers=["1","2","3","4","5","6","7","8","9","0"];
 	let alphabet="abcdefghijklmnopqrstuvwxyz";
 	alphabet.split("");
-	fader("unicorn","fadeIn","class");
+	fader("unicorn","fadeIn","class",70);
+	setTimeout(()=>{fader("robot","fadeIn","inline"),50},1000);
 	rainbow(sheet);
 	let interval=imageLoop(img,500,img,["./img/RobotA.png","./img/RobotB.png"])
 	bttnGlow(interval);
