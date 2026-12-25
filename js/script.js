@@ -2,6 +2,7 @@ console.log("Testing");
 
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,fadeIn,inline)
 {
+	console.log("TESTING");
 	let sheet=document.styleSheets[0];
 	let item=arguments[0];
 	let otion=arguments[1];
@@ -106,7 +107,7 @@ function bttnGlow()
 		let unicorn=document.querySelector(".unicorn");
 		talk.textContent="Hello  Robot, I want to start learning";
 		talkDiv.appendChild(talk);
-		setTimeout(()=>{conversation.appendChild(talkDiv);talkDiv.setAttribute("class","child");},400);;
+		setTimeout(()=>{talkDiv.setAttribute("class","child");},400);;
 		clearInterval(arguments[0]);
 		changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"")
 		let sheet=document.styleSheets[0];
@@ -594,6 +595,7 @@ function loader()
 	let numbers=["1","2","3","4","5","6","7","8","9","0"];
 	let alphabet="abcdefghijklmnopqrstuvwxyz";
 	alphabet.split("");
+	fader("unicorn","fadeIn","class");
 	rainbow(sheet);
 	let interval=imageLoop(img,500,img,["./img/RobotA.png","./img/RobotB.png"])
 	bttnGlow(interval);
