@@ -1,3 +1,9 @@
+.buttonFade
+{
+	opacity:0;
+	transition:0.1s;
+	
+}
 .buttonDiv
 {
 	width:100%;
@@ -31,9 +37,11 @@
 }
 .Robot
 {
+	opacity:1;
 	width:100%;
 	display:flex;
 	justify-content:flex-start;
+	transition:0.2s;
 }
 .Robot p
 {
@@ -43,11 +51,14 @@
 	padding:20px;
 	border-radius:100px;
 }
+.off{opacity:0;}
 .child
 {
+	opacity:1;
 	display:flex;
 	justify-content:flex-end;
 	width:100%;
+	transition:2s
 }
 .child p
 {
@@ -63,6 +74,7 @@
 	width:800px;
 	height:800px;
 }
+
 .content
 {
 	display:flex;

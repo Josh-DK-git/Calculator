@@ -1,5 +1,72 @@
 console.log("Testing");
 
+function fader()
+{
+	let sheet=document.styleSheets[0];
+	let item=arguments[0];
+	let otion=arguments[1];
+	
+	function fadeOut(rule,option)
+	{
+		let opacity=1;
+		let interval=setInterval(()=>{
+			opacity-=0.1;
+			if(opacity<=0)
+			{
+				opacity=0;
+				rule.style.opacity=`${opacity}`;
+				clearInterval(interval);
+				if(option==true)
+				{
+					fadeIn(rule);
+				}
+			}
+			else
+			{
+				rule.style.opacity=`${opacity}`;
+			}
+		},50);
+	}
+	function fadeIn(rule);
+	{
+		let opacity=0;
+		let interval=setInterval(()=>{
+			opacity+=0.1;
+			if(opacity>=1)
+			{
+				opacity=1;
+				rule.style.opacity=`${opacity}`;
+				clearInterval(interval);
+			}
+			else
+			{
+				rule.style.opacity=`${opacity}`;
+			}
+		},50)
+	}
+	for(let rule of sheet.cssRules)
+	{
+		if(rule.selectorText==item)
+		{
+			switch(option)
+			{
+				case "fadeOut":
+				{
+					fadeOut(rule,false);
+				}break;
+				case "fadeIn":
+				{
+					fadeIn(rule);
+				}break;
+				case "fadeInOut":
+				{
+					fadeOut(rule,true);
+				}break;
+			}
+		}
+	}
+}
+
 function bttnGlow()
 {
 	let buttonDiv=document.querySelector(".buttonDiv");
@@ -8,15 +75,17 @@ function bttnGlow()
 	
 	button.addEventListener("click",()=>
 	{
+		button.setAttribute("class","buttonFade");
 		let talk=document.createElement("p");
 		let talkDiv=document.createElement("div");
 		let unicorn=document.querySelector(".unicorn");
 		talk.textContent="Hello  Robot, I want to start learning";
-		talkDiv.setAttribute("class","child");
 		talkDiv.appendChild(talk);
-		conversation.appendChild(talkDiv);
+		setTimeout(()=>{conversation.appendChild(talkDiv);talkDiv.setAttribute("class","child");},400);;
 		clearInterval(arguments[0]);
 		changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"")
+		let sheet=document.styleSheets[0];
+		//moveDownDelete(200,sheet,"buttonDiv",1,1,"unicornInfo",true);
 		setTimeout(robotTalk,2500);
 	});
 }
@@ -31,6 +100,13 @@ function robotTalk()
 	conversation.appendChild(robotDiv);
 	let unicorn=document.querySelector(".unicorn");
 	changeRobot(unicorn,10,0.1,"../img/asking.png",false,"");
+	let buttonDiv=document.querySelector(".buttonDiv");
+	let button=buttonDiv.querySelector("button");
+	setTimeout(()=>
+	{
+		buttonDiv.setAttribute("style","display:block;");
+		button.textContent="Okay...";
+	},1000);
 }
 function changeRobot() //see how to write this function ()=>{} like this with a variable name later
 {
@@ -153,13 +229,24 @@ function moveDownDelete()
 	let ruleBefore=arguments[5];
 	let option=arguments[6];
 	let imageDiv=document.querySelector(`.${rule}`);
-	let imageFrom=imageDiv.querySelector(`img`);
+	let imageFrom;
+	let rectInput;
+	if(option==false)
+	{
+		imageFrom=imageDiv.querySelector(`img`);
+		rectInput=imageDiv.querySelector("input").getBoundingClientsRect();
+	}
+	else
+	{
+		rectInput=imageDiv.querySelector("button");
+	}
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
 	let divReplace=document.createElement("Div");
-	let rectInput=imageDiv.querySelector("input").getBoundingClientRect();
+
 	divReplace.setAttribute("class",rule);
 	//parentDiv.append(divReplace);
 	let number=amount;
+	
 	let interval=setInterval(()=>
 	{
 		imageDiv.setAttribute("style",`position:absolute;width:${imageDiv.offsetWidth}px;transform:translateY(${number}px);top:${rectInput.top}px;`)
