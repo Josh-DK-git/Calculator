@@ -1,5 +1,9 @@
 console.log("Testing");
 
+function bttnGlow()
+{
+
+}
 function changeRobot() //see how to write this function ()=>{} like this with a variable name later
 {
 	let opacity=1;
