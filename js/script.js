@@ -1,6 +1,6 @@
 console.log("Testing");
 
-function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,fadeIn,inline)
+function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	console.log("TESTING");
 	let sheet=document.styleSheets[0];
@@ -78,20 +78,35 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 		}break;
 		case "inline":
 		{
-			let doc=document.querySelector(`.${rule}`);
+			let rule;
+			let change=true;
+			try
+			{
+				let thing=document.querySelectorAll(`.${item}`);
+				let last=thing.length-1;
+				rule=thing[last];
+				change=false
+			}
+			catch(err)
+			{console.log(err);}
+			if(change==true)
+			{
+				rule=document.querySelector(`.${item}`)
+			}
+			console.log(rule);
 			switch(option)
 			{
 				case "fadeOut":
 				{
-					fadeOut(doc,false);
+					fadeOut(rule,false);
 				}break;
 				case "fadeIn":
 				{
-					fadeIn(doc);
+					fadeIn(rule);
 				}break;
 				case "fadeInOut":
 				{
-					fadeOut(doc,true);
+					fadeOut(rule,true);
 				}break;
 			}
 		}
@@ -106,13 +121,15 @@ function bttnGlow()
 	
 	button.addEventListener("click",()=>
 	{
+		
 		button.setAttribute("class","buttonFade");
 		let talk=document.createElement("p");
 		let talkDiv=document.createElement("div");
 		let unicorn=document.querySelector(".unicorn");
 		talk.textContent="Hello  Robot, I want to start learning";
+		talkDiv.setAttribute("class","child");
 		talkDiv.appendChild(talk);
-		setTimeout(()=>{talkDiv.setAttribute("class","child");},400);;
+		setTimeout(()=>{conversation.appendChild(talkDiv);fader("child","fadeIn","inline",50)},400);;
 		clearInterval(arguments[0]);
 		changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"")
 		let sheet=document.styleSheets[0];
@@ -133,6 +150,7 @@ function robotTalk()
 	changeRobot(unicorn,10,0.1,"../img/asking.png",false,"");
 	let buttonDiv=document.querySelector(".buttonDiv");
 	let button=buttonDiv.querySelector("button");
+	fader("Robot","fadeIn","inline",50)
 	setTimeout(()=>
 	{
 		buttonDiv.setAttribute("style","display:block;");
@@ -600,8 +618,9 @@ function loader()
 	let numbers=["1","2","3","4","5","6","7","8","9","0"];
 	let alphabet="abcdefghijklmnopqrstuvwxyz";
 	alphabet.split("");
-	fader("unicorn","fadeIn","class",70);
-	setTimeout(()=>{fader("robot","fadeIn","inline"),50},1000);
+	fader("unicorn","fadeIn","class",50);
+	setTimeout(()=>{fader("Robot","fadeIn","inline",50)},1500);
+	setTimeout(()=>{fader("buttonDiv","fadeIn","class",50)},3000);
 	rainbow(sheet);
 	let interval=imageLoop(img,500,img,["./img/RobotA.png","./img/RobotB.png"])
 	bttnGlow(interval);
