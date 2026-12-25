@@ -6,7 +6,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 	let sheet=document.styleSheets[0];
 	let item=arguments[0];
 	let otion=arguments[1];
-	let style=arguments[3];
+	let style=arguments[2];
 	function fadeOut(rule,option)
 	{
 		let opacity=1;
@@ -45,14 +45,18 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 			}
 		},50)
 	}
+	console.log(style);
 	switch(style)
 	{
 		case "class":
 		{
+			console.log(style);
+			console.log(item);
 			for(let rule of sheet.cssRules)
 			{
-				if(rule.selectorText==item)
+				if(rule.selectorText==`.${item}`)
 				{
+					console.log(rule.selectorText);
 					switch(option)
 					{
 						case "fadeOut":
