@@ -1,11 +1,11 @@
 console.log("Testing");
 
-function fader()
+function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,fadeIn,inline)
 {
 	let sheet=document.styleSheets[0];
 	let item=arguments[0];
 	let otion=arguments[1];
-	
+	let style=arguments[3];
 	function fadeOut(rule,option)
 	{
 		let opacity=1;
@@ -27,7 +27,7 @@ function fader()
 			}
 		},50);
 	}
-	function fadeIn(rule);
+	function fadeIn(rule)
 	{
 		let opacity=0;
 		let interval=setInterval(()=>{
@@ -44,23 +44,48 @@ function fader()
 			}
 		},50)
 	}
-	for(let rule of sheet.cssRules)
+	switch(style)
 	{
-		if(rule.selectorText==item)
+		case "class":
 		{
+			for(let rule of sheet.cssRules)
+			{
+				if(rule.selectorText==item)
+				{
+					switch(option)
+					{
+						case "fadeOut":
+						{
+							fadeOut(rule,false);
+						}break;
+						case "fadeIn":
+						{
+							fadeIn(rule);
+						}break;
+						case "fadeInOut":
+						{
+							fadeOut(rule,true);
+						}break;
+					}
+				}
+			}
+		}break;
+		case "inline":
+		{
+			let doc=document.querySelector(`.${rule}`);
 			switch(option)
 			{
 				case "fadeOut":
 				{
-					fadeOut(rule,false);
+					fadeOut(doc,false);
 				}break;
 				case "fadeIn":
 				{
-					fadeIn(rule);
+					fadeIn(doc);
 				}break;
 				case "fadeInOut":
 				{
-					fadeOut(rule,true);
+					fadeOut(doc,true);
 				}break;
 			}
 		}
