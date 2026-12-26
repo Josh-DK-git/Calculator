@@ -118,23 +118,27 @@ function bttnGlow()
 	let buttonDiv=document.querySelector(".buttonDiv");
 	let button=buttonDiv.querySelector("button");
 	let conversation=document.querySelector(".conversation");
-	
+	let nameSelect=arguments[1];
+	let doubleClick=false
 	button.addEventListener("click",()=>
 	{
 		
-		button.setAttribute("class","buttonFade");
-		let talk=document.createElement("p");
-		let talkDiv=document.createElement("div");
-		let unicorn=document.querySelector(".unicorn");
-		talk.textContent="Hello  Robot, I want to start learning";
-		talkDiv.setAttribute("class","child");
-		talkDiv.appendChild(talk);
-		setTimeout(()=>{conversation.appendChild(talkDiv);fader("child","fadeIn","inline",50)},400);;
-		clearInterval(arguments[0]);
-		changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"")
-		let sheet=document.styleSheets[0];
-		//moveDownDelete(200,sheet,"buttonDiv",1,1,"unicornInfo",true);
-		setTimeout(robotTalk,2500);
+		if(nameSelect==false && doubleClick==false)
+		{
+			doubleClick=true;
+			fader("buttonDiv","fadeOut","class",10);
+			let talk=document.createElement("p");
+			let talkDiv=document.createElement("div");
+			let unicorn=document.querySelector(".unicorn");
+			talk.textContent="Hello  Robot, I want to start learning";
+			talkDiv.setAttribute("class","child");
+			talkDiv.appendChild(talk);
+			setTimeout(()=>{conversation.appendChild(talkDiv);fader("child","fadeIn","inline",80);},400);;
+			setTimeout(()=>{changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"");clearInterval(arguments[0]);},1000)
+			let sheet=document.styleSheets[0];
+			//moveDownDelete(200,sheet,"buttonDiv",1,1,"unicornInfo",true);
+			setTimeout(robotTalk,2500);
+		}
 	});
 }
 function robotTalk()
@@ -150,11 +154,11 @@ function robotTalk()
 	changeRobot(unicorn,10,0.1,"../img/asking.png",false,"");
 	let buttonDiv=document.querySelector(".buttonDiv");
 	let button=buttonDiv.querySelector("button");
-	fader("Robot","fadeIn","inline",50)
+	fader("Robot","fadeIn","inline",80)
 	setTimeout(()=>
 	{
-		buttonDiv.setAttribute("style","display:block;");
-		button.textContent="Okay...";
+		fader("buttonDiv","fadeIn","class",10);
+		button.textContent="Type your name for Robot";
 	},1000);
 }
 function changeRobot() //see how to write this function ()=>{} like this with a variable name later
