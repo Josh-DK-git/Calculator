@@ -491,7 +491,7 @@ function createVars()
 			}
 		}
 	} //I wonder if I should return something here vvvv
-	return createInputs(numInc1,numInc2,ansInc,numCor1,numCor2,ansCor);
+	createInputs(numInc1,numInc2,ansInc,numCor1,numCor2,ansCor);
 }
 function createInputs()
 {
@@ -557,6 +557,13 @@ function createInputs()
 	}
 	intro.appendChild(temp);
 	intro.appendChild(button);
+
+}
+let score=[false,false,false];
+let iB=0;
+function addListner()
+{
+	let button=document.querySelector(".enter");
 	button.addEventListener("click",()=>
 	{
 		let radioButtons=document.querySelectorAll(".radioBttn");
@@ -574,16 +581,16 @@ function createInputs()
 		}
 		if(i==correctAns)
 		{
-			alert("correct");
+			score[iB]=true;
+			iB++;
+			
 		}
 		else
 		{
-			alert("Incorrect");
+			//COMEBACK
 		}
-	});
-
+	})
 }
-
 function leftMenu()
 {
 	let robot=arguments[3];
