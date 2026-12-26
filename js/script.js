@@ -256,7 +256,7 @@ function bttnGlow()
 				let a=0;
 				let o=1;
 				clearInterval(arguments[6]);
-				moveDownReplace("modal","",50);
+				moveDownReplace("modal","",10);
 				//changeRobot(unicorn,10,0.1,image,false,"");
 				//changeRobot(robot,10,0.1,image,false,"");
 				//let tempDiv=document.querySelector(".temp");
