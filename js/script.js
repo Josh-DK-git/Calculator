@@ -135,12 +135,12 @@ function bttnGlow()
 			setTimeout(()=>{conversation.appendChild(talkDiv);fader("child","fadeIn","inline",80);},400);;
 			setTimeout(()=>{changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"");clearInterval(arguments[0]);},1600)
 			let sheet=document.styleSheets[0];
-			//moveDownDelete(200,sheet,"buttonDiv",1,1,"unicornInfo",true);
+			//moveDownReplace(200,sheet,"buttonDiv",1,1,"unicornInfo",true);
 			setTimeout(robotTalk,2500);
 		}
 		else if(asked==true)
 		{
-			moveDownDelete(200,cssSheet,"conversation",1,1,"unicornInfo",);
+			moveDownReplace(200,cssSheet,"conversation",1,1,"unicornInfo",);
 		}
 	});
 }
@@ -277,7 +277,7 @@ function increaseOpacity()
 		}break;
 	}
 }
-function moveDownDelete() //moveDownDelete("unicorn","unicornDiv",200);
+function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 {
 	let rule=arguments[0];
 	let speed=arguments[2];
@@ -287,6 +287,13 @@ function moveDownDelete() //moveDownDelete("unicorn","unicornDiv",200);
 	fader(`${rule}`,'fadeOut',`class`,speed);
 	let interval=setInterval(()=>
 	{
+		for(let item of cssSheet.cssRules)
+		{
+			if(item.selectedText==`${rule}`)
+			{
+		
+			}
+		}
 		imageDiv.setAttribute("style",`position:absolute;width:${imageDiv.offsetWidth}px;transform:translateY(${number}px);top:${rectInput.top}px;`)
 		number+=amount
 		if(number>=y)
@@ -461,7 +468,7 @@ function leftMenu()
 			let a=0;
 			let o=1;
 			clearInterval(arguments[6]);
-			moveDownDelete(200,arguments[5],"temp",1,1,"intro",true);
+			moveDownReplace(200,arguments[5],"temp",1,1,"intro",true);
 			changeRobot("temp",5,0.02,"",true,arguments[5]);
 			//changeRobot(robot,10,0.1,image,false,"");
 			let tempDiv=document.querySelector(".temp");
@@ -614,6 +621,6 @@ function loader()
 	let interval=imageLoop(img,500,img,["./img/RobotA.png","./img/RobotB.png"])
 	bttnGlow(interval);
 	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
-	//moveDownDelete(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
+	//moveDownReplace(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
 }
 loader();
