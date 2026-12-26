@@ -557,13 +557,18 @@ function createInputs()
 	}
 	intro.appendChild(temp);
 	intro.appendChild(button);
-
+	if(added==false)
+	{
+		addLister(button);
+	}
 }
 let score=[false,false,false];
 let iB=0;
+let added=false;
 function addListner()
 {
-	let button=document.querySelector(".enter");
+	added=true;
+	let button=arguments[0];
 	button.addEventListener("click",()=>
 	{
 		let radioButtons=document.querySelectorAll(".radioBttn");
