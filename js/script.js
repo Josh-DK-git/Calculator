@@ -140,7 +140,8 @@ function bttnGlow()
 		}
 		else if(asked==true)
 		{
-			moveDownReplace(200,cssSheet,"conversation",1,1,"unicornInfo",);
+			////moveDownReplace("unicorn","unicornDiv",200);
+			moveDownReplace("coversation","unicornInfo",200);
 		}
 	});
 }
