@@ -213,8 +213,10 @@ function bttnGlow()
 			let nameCopy=name;
 			name=name.toLowerCase();
 			let nameArr=name.split("");
-			let digits=arguments[1];
-			let letters=arguments[2];
+			let digits="1234567890";
+			let letters="abcdefghijklmnopqurstvwxyz"
+			digits.split("");
+			letters.split("")
 			let lowerVar;
 			let unicorn=document.querySelector(".unicorn");
 			let p=document.getElementById("pID1");
