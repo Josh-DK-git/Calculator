@@ -501,7 +501,7 @@ function createInputs()
 	//let ans=arguments[1];
 	//let id=arguments[0];
 	//let times=arguments[11];
-	let intro=document.querySelector(".intro");
+	let intro=document.querySelector(".IDK");
 	let temp=document.createElement("div");
 	temp.setAttribute("class","radios");
 	let input=new Array();
@@ -563,7 +563,7 @@ function createInputs()
 		}
 	}
 	intro.appendChild(temp);
-	alert("ADDED");
+	//alert("ADDED");
 	if(added==false)
 	{
 		intro.appendChild(button);
@@ -595,6 +595,7 @@ function addButton()
 			iB++;
 			moveDownReplace("radios","",10);
 			createVars();
+			fader("radios","fadeIn","class",50);
 		}
 		else
 		{
