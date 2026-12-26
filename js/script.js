@@ -218,7 +218,7 @@ function bttnGlow()
 			let lowerVar;
 			let unicorn=document.querySelector(".unicorn");
 			let p=document.getElementById("pID1");
-			let image="../img/robotDown2.png";
+			let image="../img/asking.png";
 			if(!name)
 			{
 				p.textContent="OOPS you forgot to add your name";
@@ -228,6 +228,14 @@ function bttnGlow()
 				{
 					changeRobot(unicorn,10,0.1,image,false,"");
 					clicked=true;
+					for(let item of cssSheet.cssRules)
+					{
+						if(item.selectorText==".unicorn")
+						{
+							//item.style.width="300px";
+							//item.style.height="300px";
+						}
+					}
 				}
 			}
 			else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
