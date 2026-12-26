@@ -153,7 +153,10 @@ function bttnGlow()
 			fader("buttonDiv","fadeOut","class",20);
 			button.textContent="Send Robot your name";
 			fader("buttonDiv","fadeIn","class",20);
-		
+			
+			let input=document.createElement("input");
+			input.id="childName";
+			
 			let nameOrgin=document.getElementById("input");
 			let name=nameOrgin.value
 			let nameCopy=name;
@@ -368,6 +371,8 @@ function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 		}
 		else
 		{
+			let removeRule=document.querySelector(`.${rule}`);
+			removeRule.remove();
 			clearInterval(interval);
 		}
 	},speed);
