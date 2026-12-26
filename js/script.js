@@ -141,7 +141,7 @@ function bttnGlow()
 		else if(asked==true)
 		{
 			////moveDownReplace("unicorn","unicornDiv",200);
-			moveDownReplace("coversation","unicornInfo",200);
+			moveDownReplace("conversation","unicornInfo",200);
 		}
 	});
 }
@@ -283,6 +283,7 @@ function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 	let rule=arguments[0];
 	let speed=arguments[2];
 	let ruleBefore=arguments[1];
+	console.log(rule);
 	let childDiv=document.querySelector(`.${rule}`);
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
 	fader(`${rule}`,'fadeOut',`class`,speed);
