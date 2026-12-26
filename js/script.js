@@ -1,5 +1,5 @@
 console.log("Testing");
-
+let asked=false;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	console.log("TESTING");
@@ -118,12 +118,10 @@ function bttnGlow()
 	let buttonDiv=document.querySelector(".buttonDiv");
 	let button=buttonDiv.querySelector("button");
 	let conversation=document.querySelector(".conversation");
-	let nameSelect=arguments[1];
-	let doubleClick=false
+	let doubleClick=false;
 	button.addEventListener("click",()=>
 	{
-		
-		if(nameSelect==false && doubleClick==false)
+		if(asked==false && doubleClick==false)
 		{
 			doubleClick=true;
 			fader("buttonDiv","fadeOut","class",10);
@@ -139,10 +137,15 @@ function bttnGlow()
 			//moveDownDelete(200,sheet,"buttonDiv",1,1,"unicornInfo",true);
 			setTimeout(robotTalk,2500);
 		}
+		else if(asked==true)
+		{
+			moveDownDelete(200,sheet,"conversation",1,1,"unicornInfo",true);
+		}
 	});
 }
 function robotTalk()
 {
+	let nameSelect=arguments[0]
 	let conversation=document.querySelector(".conversation");
 	let robotDiv=document.createElement("div");
 	robotDiv.setAttribute("class","Robot");
@@ -159,6 +162,7 @@ function robotTalk()
 	{
 		fader("buttonDiv","fadeIn","class",10);
 		button.textContent="Type your name for Robot";
+		asked=true;
 	},1000);
 }
 function changeRobot() //see how to write this function ()=>{} like this with a variable name later
@@ -627,7 +631,7 @@ function loader()
 	setTimeout(()=>{fader("buttonDiv","fadeIn","class",50)},3000);
 	rainbow(sheet);
 	let interval=imageLoop(img,500,img,["./img/RobotA.png","./img/RobotB.png"])
-	bttnGlow(interval);
+	bttnGlow(interval,askName);
 	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
 	//moveDownDelete(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
 }
