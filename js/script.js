@@ -1,4 +1,5 @@
 console.log("Testing");
+let clicked=false;
 let asked=false;
 let inputName=false;
 let cssSheet=document.styleSheets[0];
