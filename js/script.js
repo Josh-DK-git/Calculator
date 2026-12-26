@@ -296,7 +296,7 @@ function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 		{
 			for(let item of cssSheet.cssRules)
 			{
-				if(item.selectedText==`${rule}`)
+				if(item.selectorText==`.${rule}`)
 				{
 					console.log("FUNCTION IF STATEMENT")
 					item.style.postion="absolute";
