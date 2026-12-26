@@ -163,6 +163,7 @@ function bttnGlow()
 			let input=document.createElement("input");
 			input.id="childName";
 			let p=document.createElement("p");
+			p.id="pID1";
 			p.textContent="Please type  your name below";
 			div.appendChild(p);
 			div.appendChild(input);
@@ -170,7 +171,53 @@ function bttnGlow()
 		}
 		if(inputName==true)
 		{
-			
+			let nameOrgin=document.getElementById("childName");
+			let name=nameOrgin.value
+			let nameCopy=name;
+			name=name.toLowerCase();
+			let nameArr=name.split("");
+			let digits=arguments[1];
+			let letters=arguments[2];
+			let lowerVar;
+			let unicorn=document.querySelector(".unicorn");
+			let p=document.getElementById("pID");
+			let image="../img/robotDown2.png";
+			if(!name)
+			{
+				p.textContent="OOPS you forgot to add your name";
+				nameOrgin.placeholder="Write your name here"
+				clearInterval(arguments[6]);
+				if(clicked==false)
+				{
+					changeRobot(unicorn,10,0.1,image,false,"");
+					clicked=true;
+				}
+			}
+			else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
+			{
+				p.textContent="OOPS you made a mistake";
+				clearInterval(arguments[6]);
+				if(clicked==false)
+				{
+					changeRobot(unicorn,10,0.1,image,false,"");
+				}
+			}
+			else
+			{
+				image="./img/robotDown.jpg";
+				h1.textContent=`Hello ${nameCopy}`;
+				let a=0;
+				let o=1;
+				clearInterval(arguments[6]);
+				changeRobot(unicorn,10,0.1,image,false,""]);
+				//changeRobot(robot,10,0.1,image,false,"");
+				//let tempDiv=document.querySelector(".temp");
+				//let p=document.createElement("p");
+				//p.textContent=`${nameCopy} I have made a bunch of exercizes for you. Select the correct answer for each to move onto a more challeging exercize. Reach a score of 15 and you win`;
+				//intro.appendChild(p);
+				//p.setAttribute("class","instructions")
+				//createVars();
+			}
 		}
 	});
 }
