@@ -132,16 +132,23 @@ function bttnGlow()
 			talk.textContent="Hello  Robot, I want to start learning";
 			talkDiv.setAttribute("class","child");
 			talkDiv.appendChild(talk);
-			setTimeout(()=>{conversation.appendChild(talkDiv);fader("child","fadeIn","inline",80);},400);;
-			setTimeout(()=>{changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"");clearInterval(arguments[0]);},1600)
+			clearInterval(arguments[0]);
+			setTimeout(()=>
+			{
+				changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"");
+				conversation.appendChild(talkDiv);
+				fader("child","fadeIn","inline",40);
+			},100);
+			setTimeout(()=>{robotTalk()},3000)
 			let sheet=document.styleSheets[0];
 			//moveDownReplace(200,sheet,"buttonDiv",1,1,"unicornInfo",true);
-			setTimeout(robotTalk,2500);
 		}
 		else if(asked==true)
 		{
 			////moveDownReplace("unicorn","unicornDiv",200);
 			moveDownReplace("conversation","unicornInfo",10);
+			let unicorn=document.querySelector(".unicorn");
+			changeRobot(unicorn,20,0.1,"../img/display.png",false,"");
 		}
 	});
 }
@@ -159,7 +166,7 @@ function robotTalk()
 	changeRobot(unicorn,10,0.1,"../img/asking.png",false,"");
 	let buttonDiv=document.querySelector(".buttonDiv");
 	let button=buttonDiv.querySelector("button");
-	fader("Robot","fadeIn","inline",80)
+	fader("Robot","fadeIn","inline",40)
 	setTimeout(()=>
 	{
 		fader("buttonDiv","fadeIn","class",10);
@@ -291,7 +298,7 @@ function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 	let y=0;
 	let interval=setInterval(()=>
 	{
-		y+=2;
+		y+=5;
 		if(y<=100)
 		{
 			for(let item of cssSheet.cssRules)
