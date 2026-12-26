@@ -189,7 +189,7 @@ input
 }
 h1
 {
-	font-size:35px;
+	font-size:70px;
 	margin-right:10px;
 }
 h3
@@ -450,4 +450,10 @@ button:active
 {
 	font-size:25px;
 	margin-right:10px;
+}
+#pID2
+{
+	margin-top:-20px;
+	font-size:45px;
+	padding:15px;
 }

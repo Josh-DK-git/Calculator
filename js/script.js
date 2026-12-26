@@ -275,9 +275,9 @@ function bttnGlow()
 }
 createVars();
 let h1=document.querySelector("h1");
-h1.textContent=`Hello ${nameCopy}`;
+h1.textContent=`Hello Joshua`;
 let p2=document.getElementById("pID2");
-p2.textContent="Select the correct one below, use the calculator to help you."
+p2.textContent="I have a bunch of math problems I need you to solve. Get three correct and move on to a more challeging problem. Select the correct one below, use the calculator to help you."
 function robotTalk()
 {
 	let nameSelect=arguments[0]
