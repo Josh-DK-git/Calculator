@@ -167,53 +167,6 @@ function bttnGlow()
 			div.appendChild(p);
 			div.appendChild(input);
 			unicornInfo.prepend(div);
-			let nameOrgin=input;
-			let name=nameOrgin.value
-			let nameCopy=name;
-			name=name.toLowerCase();
-			let nameArr=name.split("");
-			let digits=arguments[1];
-			let letters=arguments[2];
-			let lowerVar;
-			if(!name)
-			{
-				h1.textContent="OOPS you forgot to add your name";
-				h1.style.textDecoration="none";
-				nameOrgin.placeholder="Write your name here"
-				clearInterval(arguments[6]);
-				if(clicked==false)
-				{
-					changeRobot(robot,10,0.1,image,false,"");
-					clicked=true;
-				}
-			}
-			else if(nameArr.filter((val)=>{return !letters.includes(val)}).length>0)
-			{
-				h1.textContent="OOPS you made a mistake";
-				h1.style.textDecoration="none";
-				clearInterval(arguments[6]);
-				if(clicked==false)
-				{
-					changeRobot(robot,10,0.1,image,false,"");
-				}
-			}
-			else
-			{
-				image="./img/robotDown.jpg";
-				h1.textContent=`Hello ${nameCopy}`;
-				let a=0;
-				let o=1;
-				clearInterval(arguments[6]);
-				moveDownReplace(200,arguments[5],"temp",1,1,"intro",true);
-				changeRobot("temp",5,0.02,"",true,arguments[5]);
-				//changeRobot(robot,10,0.1,image,false,"");
-				let tempDiv=document.querySelector(".temp");
-				let p=document.createElement("p");
-				p.textContent=`${nameCopy} I have made a bunch of exercizes for you. Select the correct answer for each to move onto a more challeging exercize. Reach a score of 15 and you win`;
-				intro.appendChild(p);
-				p.setAttribute("class","instructions")
-				createVars();
-			}
 		}
 		if(inputName==true)
 		{
