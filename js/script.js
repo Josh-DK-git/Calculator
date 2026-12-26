@@ -114,7 +114,10 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 		}
 	}
 }
-
+function checkName()
+{
+	
+}
 function bttnGlow()
 {
 	let buttonDiv=document.querySelector(".buttonDiv");
@@ -144,7 +147,7 @@ function bttnGlow()
 			let sheet=document.styleSheets[0];
 			//moveDownReplace(200,sheet,"buttonDiv",1,1,"unicornInfo",true);
 		}
-		else if(asked==true)
+		else if(asked==true && inputName==false)
 		{
 			////moveDownReplace("unicorn","unicornDiv",200);
 			moveDownReplace("conversation","unicornInfo",10);
@@ -211,6 +214,10 @@ function bttnGlow()
 				p.setAttribute("class","instructions")
 				createVars();
 			}
+		}
+		if(inputName==true)
+		{
+			
 		}
 	});
 }
