@@ -265,11 +265,19 @@ function bttnGlow()
 				//intro.appendChild(p);
 				//p.setAttribute("class","instructions")
 				//createVars();
+				let h1=document.querySelector("h1");
+				h1.textContent=`Hello ${nameCopy}`;
+				let p2=document.getElementById("pID2");
+				p2.textContent="Select the correct one below, use the calculator to help you."
 			}
 		}
 	});
 }
 createVars();
+let h1=document.querySelector("h1");
+h1.textContent=`Hello ${nameCopy}`;
+let p2=document.getElementById("pID2");
+p2.textContent="Select the correct one below, use the calculator to help you."
 function robotTalk()
 {
 	let nameSelect=arguments[0]
