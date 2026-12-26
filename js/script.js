@@ -269,6 +269,7 @@ function bttnGlow()
 		}
 	});
 }
+createVars();
 function robotTalk()
 {
 	let nameSelect=arguments[0]
