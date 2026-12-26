@@ -277,34 +277,14 @@ function increaseOpacity()
 		}break;
 	}
 }
-function moveDownDelete()
+function moveDownDelete() //moveDownDelete("unicorn","unicornDiv",200);
 {
-	let y=arguments[0];
-	let sheet=arguments[1];
-	let rule=arguments[2];
-	let speed=arguments[3];
-	let amount=arguments[4];
-	let ruleBefore=arguments[5];
-	let option=arguments[6];
-	let imageDiv=document.querySelector(`.${rule}`);
-	let imageFrom;
-	let rectInput;
-	if(option==false)
-	{
-		imageFrom=imageDiv.querySelector(`img`);
-		rectInput=imageDiv.querySelector("input").getBoundingClientsRect();
-	}
-	else
-	{
-		rectInput=imageDiv.querySelector(`${type}`);
-	}
+	let rule=arguments[0];
+	let speed=arguments[2];
+	let ruleBefore=arguments[1];
+	rectInput=imageDiv.querySelector(`${type}`);
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
-	let divReplace=document.createElement("Div");
-
-	divReplace.setAttribute("class",rule);
-	//parentDiv.append(divReplace);
-	let number=amount;
-	
+	fader(`${rule}`,'fadeOut',`class`,speed);
 	let interval=setInterval(()=>
 	{
 		imageDiv.setAttribute("style",`position:absolute;width:${imageDiv.offsetWidth}px;transform:translateY(${number}px);top:${rectInput.top}px;`)
