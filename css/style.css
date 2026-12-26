@@ -36,6 +36,10 @@
 	width:80%;
 	
 }
+.userInput
+{
+	opacity:0;
+}
 .Robot
 {
 	opacity:0;

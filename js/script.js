@@ -114,9 +114,16 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 		}
 	}
 }
-function checkName()
+function ruleEditor() //opacity, rule , 1
 {
-	
+	let choice=arguments[0];
+	for(let item of cssSheet.cssRules)
+	{
+		if(item.selectorText==`.${arguments[1]}`)
+		{
+			item.style.choice=`${arguments[2]}`
+		}
+	}
 }
 function bttnGlow()
 {
@@ -155,8 +162,8 @@ function bttnGlow()
 			changeRobot(unicorn,20,0.1,"../img/display.png",false,"");
 			fader("buttonDiv","fadeOut","class",20);
 			button.textContent="Send Robot your name";
-			fader("buttonDiv","fadeIn","class",20);
-
+			//fader("buttonDiv","fadeIn","class",20);
+			ruleEditor("display","buttonDiv","none");
 			let div=document.createElement("div");
 			div.setAttribute("class","userInput");
 			let unicornInfo=document.querySelector(".unicornInfo");
@@ -165,9 +172,16 @@ function bttnGlow()
 			let p=document.createElement("p");
 			p.id="pID1";
 			p.textContent="Please type  your name below";
-			div.appendChild(p);
-			div.appendChild(input);
+			setTimeout(()=>
+			{
+				div.appendChild(p);
+				div.appendChild(input);
+				fader("userInput","fadeIn","class",40);
+				ruleEditor("display","buttonDiv","block");
+				fader("buttonDiv","fadeIn","class",40);
+			},500);
 			unicornInfo.prepend(div);
+			asked=false;
 		}
 		if(inputName==true)
 		{
