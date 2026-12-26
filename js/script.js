@@ -209,7 +209,7 @@ function bttnGlow()
 				let a=0;
 				let o=1;
 				clearInterval(arguments[6]);
-				changeRobot(unicorn,10,0.1,image,false,""]);
+				changeRobot(unicorn,10,0.1,image,false,"");
 				//changeRobot(robot,10,0.1,image,false,"");
 				//let tempDiv=document.querySelector(".temp");
 				//let p=document.createElement("p");
