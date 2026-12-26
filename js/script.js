@@ -448,6 +448,19 @@ function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 		{
 			let removeRule=document.querySelector(`.${rule}`);
 			removeRule.remove();
+			for(let item of cssSheet.cssRules)
+			{
+				//console.log(item.selectorText);
+				if(item.selectorText==`.${rule}`)
+				{
+					console.log(item.selectorText);
+					item.style.postion="relative";
+					item.style.top="";
+					item.style.left="";
+					item.style.transform="translateY(0px)";
+					item.style.width="40%";
+				}
+			}
 			clearInterval(interval);
 		}
 	},speed);
@@ -600,7 +613,7 @@ function addButton()
 			score[iB]=true;
 			iB++;
 			moveDownReplace("radios","",10);
-			createVars();
+			setTimeout(()=>{createVars()},500);
 			fader("radios","fadeIn","class",50);
 		}
 		else
