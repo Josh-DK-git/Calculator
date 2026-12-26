@@ -283,9 +283,10 @@ function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 	let rule=arguments[0];
 	let speed=arguments[2];
 	let ruleBefore=arguments[1];
+	let childDiv=document.querySelector(`.${rule}`);
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
 	fader(`${rule}`,'fadeOut',`class`,speed);
-	let position=document.querySelector(`.${rule}`).getBoundingClientRect();
+	let position=childDiv.getBoundingClientRect();
 	let y=0;
 	let interval=setInterval(()=>
 	{
