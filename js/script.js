@@ -1,5 +1,6 @@
 console.log("Testing");
 let asked=false;
+let inputName=false;
 let cssSheet=document.styleSheets[0];
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
@@ -149,6 +150,9 @@ function bttnGlow()
 			moveDownReplace("conversation","unicornInfo",10);
 			let unicorn=document.querySelector(".unicorn");
 			changeRobot(unicorn,20,0.1,"../img/display.png",false,"");
+			fader("buttonDiv","fadeOut","class",20);
+			button.textContent="Send Robot your name";
+			fader("buttonDiv","fadeIn","class",20);
 		}
 	});
 }
