@@ -282,21 +282,27 @@ function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 	let rule=arguments[0];
 	let speed=arguments[2];
 	let ruleBefore=arguments[1];
-	rectInput=imageDiv.querySelector(`${type}`);
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
 	fader(`${rule}`,'fadeOut',`class`,speed);
+	let position=document.querySelector(`.${rule}`).getBoundingClientRect();
+	let y=0;
 	let interval=setInterval(()=>
 	{
-		for(let item of cssSheet.cssRules)
+		y+=2;
+		if(y<=100)
 		{
-			if(item.selectedText==`${rule}`)
+			for(let item of cssSheet.cssRules)
 			{
-		
+				if(item.selectedText==`${rule}`)
+				{
+					item.style.postion="absolute";
+					item.style.width=`${rule.offsetWidth}px`;
+					item.style.top=`${position.top}px`;
+					item.style.left='${position.left}px';
+				}	item.style.transform=`translateY(${y}px)`;
 			}
 		}
-		imageDiv.setAttribute("style",`position:absolute;width:${imageDiv.offsetWidth}px;transform:translateY(${number}px);top:${rectInput.top}px;`)
-		number+=amount
-		if(number>=y)
+		else
 		{
 			clearInterval(interval);
 		}
