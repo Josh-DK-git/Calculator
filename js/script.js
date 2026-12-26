@@ -252,11 +252,12 @@ function bttnGlow()
 			else
 			{
 				image="./img/robotDown.jpg";
-				h1.textContent=`Hello ${nameCopy}`;
+				p.textContent=`Hello ${nameCopy}`;
 				let a=0;
 				let o=1;
 				clearInterval(arguments[6]);
-				changeRobot(unicorn,10,0.1,image,false,"");
+				moveDownReplace("modal","",50);
+				//changeRobot(unicorn,10,0.1,image,false,"");
 				//changeRobot(robot,10,0.1,image,false,"");
 				//let tempDiv=document.querySelector(".temp");
 				//let p=document.createElement("p");
@@ -408,7 +409,7 @@ function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 	let ruleBefore=arguments[1];
 	console.log(rule);
 	let childDiv=document.querySelector(`.${rule}`);
-	let parentDiv=document.querySelector(`.${ruleBefore}`);
+	//let parentDiv=document.querySelector(`.${ruleBefore}`);
 	fader(`${rule}`,'fadeOut',`class`,speed);
 	let position=childDiv.getBoundingClientRect();
 	let y=0;
