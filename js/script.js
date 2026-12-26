@@ -3,6 +3,9 @@ let clicked=false;
 let asked=false;
 let inputName=false;
 let cssSheet=document.styleSheets[0];
+let score=[false,false,false];
+let iB=0;
+let added=false;
 let correctAns;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
@@ -504,9 +507,13 @@ function createInputs()
 	let input=new Array();
 	let label=new Array();
 	let divs=new Array();
-	let button=document.createElement("button");
-	button.textContent="Send Answer";
-	button.setAttribute("class","enter");
+	let button;
+	if(added==false)
+	{
+		button=document.createElement("button");
+		button.textContent="Send Answer";
+		button.setAttribute("class","enter");
+	}
 	correctAns=Math.floor(Math.random()*3);
 	
 	
@@ -556,16 +563,14 @@ function createInputs()
 		}
 	}
 	intro.appendChild(temp);
-	intro.appendChild(button);
+	alert("ADDED");
 	if(added==false)
 	{
-		addLister(button);
+		intro.appendChild(button);
+		addButton(button);
 	}
 }
-let score=[false,false,false];
-let iB=0;
-let added=false;
-function addListner()
+function addButton()
 {
 	added=true;
 	let button=arguments[0];
@@ -584,11 +589,12 @@ function addListner()
 				i++;
 			}
 		}
-		if(i==correctAns)
+		if(i==correctAns) // PONIT A moveDownReplace("unicorn","unicornDiv",200);
 		{
 			score[iB]=true;
 			iB++;
-			
+			moveDownReplace("radios","",10);
+			createVars();
 		}
 		else
 		{
