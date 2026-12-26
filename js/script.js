@@ -141,7 +141,7 @@ function bttnGlow()
 		else if(asked==true)
 		{
 			////moveDownReplace("unicorn","unicornDiv",200);
-			moveDownReplace("conversation","unicornInfo",200);
+			moveDownReplace("conversation","unicornInfo",10);
 		}
 	});
 }
