@@ -1,5 +1,6 @@
 console.log("Testing");
 let asked=false;
+let cssSheet=document.styleSheets[0];
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	console.log("TESTING");
@@ -132,14 +133,14 @@ function bttnGlow()
 			talkDiv.setAttribute("class","child");
 			talkDiv.appendChild(talk);
 			setTimeout(()=>{conversation.appendChild(talkDiv);fader("child","fadeIn","inline",80);},400);;
-			setTimeout(()=>{changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"");clearInterval(arguments[0]);},1000)
+			setTimeout(()=>{changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"");clearInterval(arguments[0]);},1600)
 			let sheet=document.styleSheets[0];
 			//moveDownDelete(200,sheet,"buttonDiv",1,1,"unicornInfo",true);
 			setTimeout(robotTalk,2500);
 		}
 		else if(asked==true)
 		{
-			moveDownDelete(200,sheet,"conversation",1,1,"unicornInfo",true);
+			moveDownDelete(200,cssSheet,"conversation",1,1,"unicornInfo",);
 		}
 	});
 }
@@ -295,7 +296,7 @@ function moveDownDelete()
 	}
 	else
 	{
-		rectInput=imageDiv.querySelector("button");
+		rectInput=imageDiv.querySelector(`${type}`);
 	}
 	let parentDiv=document.querySelector(`.${ruleBefore}`);
 	let divReplace=document.createElement("Div");
@@ -631,7 +632,7 @@ function loader()
 	setTimeout(()=>{fader("buttonDiv","fadeIn","class",50)},3000);
 	rainbow(sheet);
 	let interval=imageLoop(img,500,img,["./img/RobotA.png","./img/RobotB.png"])
-	bttnGlow(interval,askName);
+	bttnGlow(interval);
 	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
 	//moveDownDelete(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
 }
