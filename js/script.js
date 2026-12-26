@@ -298,11 +298,13 @@ function moveDownReplace() //moveDownReplace("unicorn","unicornDiv",200);
 			{
 				if(item.selectedText==`${rule}`)
 				{
+					console.log("FUNCTION IF STATEMENT")
 					item.style.postion="absolute";
 					item.style.width=`${rule.offsetWidth}px`;
 					item.style.top=`${position.top}px`;
 					item.style.left='${position.left}px';
-				}	item.style.transform=`translateY(${y}px)`;
+					item.style.transform=`translateY(${y}px)`;
+				}
 			}
 		}
 		else
