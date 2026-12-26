@@ -159,7 +159,7 @@ function bttnGlow()
 
 			let div=document.createElement("div");
 			div.setAttribute("class","userInput");
-			let unicornInfo=document.querySelector("unicornInfo");
+			let unicornInfo=document.querySelector(".unicornInfo");
 			let input=document.createElement("input");
 			input.id="childName";
 			let p=document.createElement("p");
