@@ -463,4 +463,5 @@ button:active
 	display:flex;
 	align-items:center;
 	flex-direction:column;
+	overflowY:scroll;
 }

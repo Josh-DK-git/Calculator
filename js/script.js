@@ -562,12 +562,18 @@ function createInputs()
 			//rule.style.height="100%";
 		}
 	}
-	intro.appendChild(temp);
+
 	//alert("ADDED");
 	if(added==false)
 	{
-		intro.appendChild(button);
+		intro.appendChild(temp);
+		let IDK=document.querySelector(".IDK");
+		IDK.appendChild(button);
 		addButton(button);
+	}
+	else
+	{
+		intro.prepend(temp);
 	}
 }
 function addButton()
