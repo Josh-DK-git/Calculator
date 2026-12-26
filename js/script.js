@@ -146,7 +146,7 @@ function bttnGlow()
 			clearInterval(arguments[0]);
 			setTimeout(()=>
 			{
-				changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"");
+				setTimeout(()=>{changeRobot(unicorn,10,0.1,"../img/thinking.png",false,"")},100);
 				conversation.appendChild(talkDiv);
 				fader("child","fadeIn","inline",40);
 			},100);
@@ -159,11 +159,12 @@ function bttnGlow()
 			////moveDownReplace("unicorn","unicornDiv",200);
 			moveDownReplace("conversation","unicornInfo",10);
 			let unicorn=document.querySelector(".unicorn");
-			changeRobot(unicorn,20,0.1,"../img/display.png",false,"");
+			setTimeout(()=>{changeRobot(unicorn,20,0.1,"../img/display.png",false,"")},300);
 			fader("buttonDiv","fadeOut","class",20);
-			button.textContent="Send Robot your name";
 			//fader("buttonDiv","fadeIn","class",20);
 			ruleEditor("display","buttonDiv","none");
+			let secondDiv=document.createElement("div");
+			secondDiv.setAttribute("class","userStuff");
 			let div=document.createElement("div");
 			div.setAttribute("class","userInput");
 			let unicornInfo=document.querySelector(".unicornInfo");
@@ -174,10 +175,30 @@ function bttnGlow()
 			p.textContent="Please type  your name below";
 			setTimeout(()=>
 			{
-				div.appendChild(p);
-				div.appendChild(input);
+				secondDiv.appendChild(p);
+				secondDiv.appendChild(input);
+				div.appendChild(secondDiv);
+				ruleEditor("margin","buttonDiv","auto");
 				fader("userInput","fadeIn","class",40);
-				ruleEditor("display","buttonDiv","block");
+				let rect=input.getBoundingClientRect();
+				let buttonDiv=document.querySelector(".buttonDiv");
+				let button=buttonDiv.querySelector("button");
+				button.style.width="60%";
+				for(let item of cssSheet.cssRules)
+				{
+					if(item.selectorText==".unicornInfo")
+					{
+						//item.style.alignItems="center";
+					}
+					if(item.selectorText==".buttonDiv")
+					{
+						item.style.display="flex";
+						item.style.justifyContent="center";
+						item.style.width="50%";
+						item.style.marginTop="20px";
+					}
+				}
+				button.textContent="Send to Robot"
 				fader("buttonDiv","fadeIn","class",40);
 			},500);
 			unicornInfo.prepend(div);
