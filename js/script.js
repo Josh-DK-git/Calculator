@@ -505,6 +505,7 @@ function createInputs()
 	let divs=new Array();
 	let button=document.createElement("button");
 	button.textContent="Send Answer";
+	button.setAttribute("class","enter");
 	let position=Math.floor(Math.random()*3);
 	
 	console.log(position+" THIS POSITION")
