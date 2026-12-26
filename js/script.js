@@ -3,6 +3,7 @@ let clicked=false;
 let asked=false;
 let inputName=false;
 let cssSheet=document.styleSheets[0];
+let correctAns;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	console.log("TESTING");
@@ -490,7 +491,7 @@ function createVars()
 			}
 		}
 	} //I wonder if I should return something here vvvv
-	createInputs(numInc1,numInc2,ansInc,numCor1,numCor2,ansCor);
+	return createInputs(numInc1,numInc2,ansInc,numCor1,numCor2,ansCor);
 }
 function createInputs()
 {
@@ -506,9 +507,9 @@ function createInputs()
 	let button=document.createElement("button");
 	button.textContent="Send Answer";
 	button.setAttribute("class","enter");
-	let position=Math.floor(Math.random()*3);
+	correctAns=Math.floor(Math.random()*3);
 	
-	console.log(position+" THIS POSITION")
+	
 	let numInc1=arguments[0];
 	let numInc2=arguments[1];
 	let ansInc=arguments[2];
@@ -529,8 +530,8 @@ function createInputs()
 		label[i].htmlFor=`option${i}`;
 		divs[i]=document.createElement("div");
 		divs[i].setAttribute("class","radios");
-		console.log(i+" "+position);
-		if(position==i)
+	
+		if(correctAns==i)
 		{
 			console.log("POSITION WORKING")
 			label[i].textContent=`${numCor1} + ${numCor2} = ${ansCor}`;
@@ -559,9 +560,25 @@ function createInputs()
 	button.addEventListener("click",()=>
 	{
 		let radioButtons=document.querySelectorAll(".radioBttn");
+		let i=0;
 		for(let item of radioButtons)
 		{
-			console.log(item);
+			if(item.checked==true)
+			{
+				break;
+			}
+			else
+			{
+				i++;
+			}
+		}
+		if(i==correctAns)
+		{
+			alert("correct");
+		}
+		else
+		{
+			alert("Incorrect");
 		}
 	});
 
