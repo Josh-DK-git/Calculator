@@ -153,10 +153,17 @@ function bttnGlow()
 			fader("buttonDiv","fadeOut","class",20);
 			button.textContent="Send Robot your name";
 			fader("buttonDiv","fadeIn","class",20);
-			
+
+			let div=document.createElement("div");
+			div.setAttribute("class","userInput");
+			let unicornInfo=document.querySelector("unicornInfo");
 			let input=document.createElement("input");
 			input.id="childName";
-			
+			let p=document.createElement("p");
+			p.textContent="Please type  your name below";
+			div.appendChild(p);
+			div.appendChild(input);
+			unicornInfo.appendChild(div);
 			let nameOrgin=document.getElementById("input");
 			let name=nameOrgin.value
 			let nameCopy=name;
