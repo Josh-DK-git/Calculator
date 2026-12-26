@@ -200,6 +200,7 @@ function bttnGlow()
 				}
 				button.textContent="Send to Robot"
 				fader("buttonDiv","fadeIn","class",40);
+				inputName=true;
 			},500);
 			unicornInfo.prepend(div);
 			asked=false;
@@ -215,7 +216,7 @@ function bttnGlow()
 			let letters=arguments[2];
 			let lowerVar;
 			let unicorn=document.querySelector(".unicorn");
-			let p=document.getElementById("pID");
+			let p=document.getElementById("pID1");
 			let image="../img/robotDown2.png";
 			if(!name)
 			{
