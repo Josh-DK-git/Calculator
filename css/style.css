@@ -19,7 +19,7 @@
 	height:100vh;
 	width:100%;
 	background-color:rgba(0,0,0,0.9);
-	display:none;
+	
 }
 .unicornInfo
 {
@@ -127,10 +127,11 @@ input
 	width:90%;
 	display:flex;
 	flex-direction:column;
-	border:4px dashed black;
+	border:4px solid black;
 	height:90%;
 	background-color:white;
-	align-items:center;	
+	align-items:center;
+	border-radius:20px;	
 }
 .instructions
 {
@@ -230,16 +231,19 @@ h3
 }
 body
 {
+	font-family:"custom";
+	margin:0;
+	padding:0;
 	height:100vh;
+	background-color:white;
 }
 .body
 {
-	background:radial-gradient(circle,white 30%,red 100%);
 	margin:0;
 	padding:0;
 	display:flex;
 	font-family:"custom";
-	height:100vh;
+	height:100%;
 	width:100%;
 }
 button

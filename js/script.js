@@ -604,9 +604,9 @@ function rainbow()
 {
 	//console.log("Testing");
 	let sheet=arguments[0];
-	let rA=130;
-	let gA=49;
-	let bA=65;
+	let rA=224;
+	let gA=108;
+	let bA=131;
 	let rB=166;
 	let gB=70;
 	let bB=185;
@@ -622,9 +622,9 @@ function rainbow()
 		//rB=(rB+5)%256;
 		//gB=(gB+5)%256;
 		//bB=(bB+5)%256
-		if(percent<=20 && switch1==true)
+		if(percent<=30 && switch1==true)
 		{
-			if(percent>=20)
+			if(percent>=30)
 			{
 				switch1=false;
 			}
@@ -646,11 +646,11 @@ function rainbow()
 			}
 		}
 		//console.log(percent);
-		let backgroundSet=`radial-gradient(circle,rgb(${rA},${gA},${bA}) ${percent}%,white 80%)`;
+		let backgroundSet=`radial-gradient(circle,rgb(${rA},${gA},${bA}) ${percent}%,rgba(0,0,0,0) 70%)`;
 		//console.log(background);
 		for(let cls of sheet.cssRules)
 		{
-			if(cls.selectorText=="body")
+			if(cls.selectorText==".body")
 			{
 				cls.style.background=backgroundSet;
 				//console.log(cls.style.background);
