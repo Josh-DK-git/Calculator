@@ -163,8 +163,8 @@ function bttnGlow()
 			p.textContent="Please type  your name below";
 			div.appendChild(p);
 			div.appendChild(input);
-			unicornInfo.appendChild(div);
-			let nameOrgin=document.getElementById("input");
+			unicornInfo.prepend(div);
+			let nameOrgin=input;
 			let name=nameOrgin.value
 			let nameCopy=name;
 			name=name.toLowerCase();
