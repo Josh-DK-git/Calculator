@@ -338,6 +338,12 @@ button
 	border:1px inset #333333;
 	border-radius:8px solid black;
 }
+.mainOut
+{
+	text-align:right;
+	font-size:70px;
+	margin:0;
+}
 .history
 {
 	width:100%;

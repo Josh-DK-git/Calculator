@@ -10,6 +10,7 @@ let correctAns;
 let answerSwitch=false;
 let ansCount=5;
 let nextLevel="+";
+let numberPress=0;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -907,59 +908,63 @@ function calculatorButtons()
 	
 	numbers.addEventListener("click",(e)=>
 	{
+		numberPress++;
 		let text=mainOut.textContent;
-		switch(e.target.id)
+		if(numberPress<15)
 		{
-			case "9":
+			switch(e.target.id)
 			{
-				text=text.concat("9");
-				mainOut.textContent=text;
-			}break;
-			case "8":
-			{
-				text=text.concat("8");
-				mainOut.textContent=text;
-			}break;
-			case "7":
-			{
-				text=text.concat("7");
-				mainOut.textContent=text;
-			}break;
-			case "6":
-			{
-				text=text.concat("6");
-				mainOut.textContent=text;
-			}break;
-			case "5":
-			{
-				text=text.concat("5");
-				mainOut.textContent=text;
-			}break;
-			case "4":
-			{
-				text=text.concat("4");
-				mainOut.textContent=text;
-			}break;
-			case "3":
-			{
-				text=text.concat("3");
-				mainOut.textContent=text;
-			}break;
-			case "2":
-			{
-				text=text.concat("2");
-				mainOut.textContent=text;
-			}break;
-			case "1":
-			{
-				text=text.concat("1");
-				mainOut.textContent=text;
-			}break;
-			case "0":
-			{
-				text=text.concat("0");
-				mainOut.textContent=text;
-			}break;
+				case "9":
+				{
+					text=text.concat("9");
+					mainOut.textContent=text;
+				}break;
+				case "8":
+				{
+					text=text.concat("8");
+					mainOut.textContent=text;
+				}break;
+				case "7":
+				{
+					text=text.concat("7");
+					mainOut.textContent=text;
+				}break;
+				case "6":
+				{
+					text=text.concat("6");
+					mainOut.textContent=text;
+				}break;
+				case "5":
+				{
+					text=text.concat("5");
+					mainOut.textContent=text;
+				}break;
+				case "4":
+				{
+					text=text.concat("4");
+					mainOut.textContent=text;
+				}break;
+				case "3":
+				{
+					text=text.concat("3");
+					mainOut.textContent=text;
+				}break;
+				case "2":
+				{
+					text=text.concat("2");
+					mainOut.textContent=text;
+				}break;
+				case "1":
+				{
+					text=text.concat("1");
+					mainOut.textContent=text;
+				}break;
+				case "0":
+				{
+					text=text.concat("0");
+					mainOut.textContent=text;
+				}break;
+			}
 		}
 	});
 }
