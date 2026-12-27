@@ -9,6 +9,7 @@ let added=false;
 let correctAns;
 let answerSwitch=false;
 let ansCount=5;
+let nextLevel="+";
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -514,7 +515,42 @@ function createVars()
 	}
 	numCor1=Math.floor(Math.random()*10);
 	numCor2=Math.floor(Math.random()*10);
-	ansCor=numCor1+numCor2;
+	switch(nextLevel)
+	{
+		case "+":
+		{
+			ansCor=numCor1+numCor2;
+		}break;
+		case "-":
+		{
+			if(numCor1>numCor2)	
+			ansCor=numCor1-numCor2;
+			else
+			ansCor=numCor2-numCor1;
+		}break;
+		case "x":
+		{
+			ansCor=numCor1*numCor2;
+		}break;
+		case "/":
+		{
+			numCor1=Math.floor(Math.random()*(10/2+1)*2);
+			numCor2=Math.floor(Math.random()*(10/2+1)*2);
+			if(numCor1>numCor2)
+				ansCor=numCor1/numCor2;
+			else
+				ansCor=numCor2/numCor1;
+		}break;
+		case "%":
+		{
+			numCor1=Math.floor(Math.random()*(10/2+1)*2);
+			numCor2=Math.floor(Math.random()*(10/2+1)*2);
+			if(numCor1>numCor2)
+				ansCor=numCor1%numCor2;
+			else
+				ansCor=numCor2%numCor1;
+		}break;
+	}
 	for(let i=0;i<3;i++)
 	{
 		numInc1[i]=Math.floor(Math.random()*10);
@@ -607,11 +643,11 @@ function createInputs()
 			let arr=[l1,l2,l3];
 			if(correctAns==i)
 			{
-				arr[i].textContent=`${numCor1} + ${numCor2} = ${ansCor}`;
+				arr[i].textContent=`${numCor1} ${nextLevel}  ${numCor2} = ${ansCor}`;
 			}
 			else
 			{
-				arr[i].textContent=`${numInc1[i]} + ${numInc2[i]} = ${ansInc[i]}`;
+				arr[i].textContent=`${numInc1[i]} ${nextLevel} ${numInc2[i]} = ${ansInc[i]}`;
 			}
 		}
 	}
@@ -672,19 +708,21 @@ function addButton()
 		}
 		if(i==correctAns) // PONIT A moveDownReplace("unicorn","unicornDiv",200);
 		{
-			score[iB]=true;
-			iB++;
+			
 			let text="Correct, Well done";
 			fader("radios","fadeOut","class",10);
 			setTimeout(()=>{createVars(true)},200);
 			fader("pClass","fade","class",20,text);
-			if(score[0]==true)
+
+			ansCount--;
+			if(ansCount==0)
 			{
-				ansCount--;
-				if(ansCount==0)
-				{
-					nextLevel="-";
-				}
+				ansCount=5;
+				text="Well done on getting all of them right, you have moved onto the next level. Get 5 correct";
+				fader("pClass","fade","class",20,text);
+			}
+			else
+			{
 				setTimeout(()=>
 				{
 					text=`Get ${ansCount} more correct to move on to the next level`;
