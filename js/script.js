@@ -19,7 +19,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 	if(arguments[4])
 	{
 		text=arguments[4];
-		console.log(item+" "+options+" "+style+" "+speed+" "+text);
+		console.log(item+" "+option+" "+style+" "+speed+" "+text);
 	}
 	function fadeOut(rule,options)
 	{
@@ -73,7 +73,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 		{
 			//console.log(style);
 			//console.log(item);
-			console.log(item+"  STYEOUIEHDOUEDOUD");
+			console.log(option+"  OOOOOOOOOOOOOOOOOOOOOOOOOOO");
 			for(let rule of sheet.cssRules)
 			{
 				if(rule.selectorText==`.${item}`)
@@ -89,9 +89,9 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 						{
 							fadeIn(rule);
 						}break;
-						case "fadeInOut":
+						case "fade":
 						{
-							console.log("FADINGOUTIN");
+							console.log("YAAAAAAAAAAAAAAAAAAAAH");
 							fadeOut(rule,true);
 						}break;
 					}
@@ -126,7 +126,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 				{
 					fadeIn(rule);
 				}break;
-				case "fadeInOut":
+				case "fade":
 				{
 					fadeOut(rule,true);
 				}break;
@@ -677,7 +677,7 @@ function addButton()
 		{
 			//COMEBACK
 			//console.log("INCORRECT");
-			fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again");
+			fader("pClass","fade","class",40,"Sorry, you selected the wrong answer. Try again");
 			for(let item of radioButtons)
 			{
 				if(item.checked)
