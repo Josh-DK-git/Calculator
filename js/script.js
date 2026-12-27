@@ -575,7 +575,7 @@ function createVars()
 		ansInc[i]=Math.floor(Math.random()*15);
 		for(let a=0;;a++)
 		{
-			if(ansCor==ansInc[i] || numInc1[i]+numInc2[i]==ansInc[i])
+			if(ansCor==ansInc[i] || numInc1[i]+numInc2[i]==ansInc[i] || numInc1[i]-numInc2[i]==ansInc[i] || numInc1[i]*numInc2[i]==ansInc[i] || numInc1[i]/numInc2[2]==ansInc[i] || numInc1[i]%numInc2[i]==ansInc[i])
 			{
 				numInc1[i]=Math.floor(Math.random()*10);
 				numInc2[i]=Math.floor(Math.random()*10);
