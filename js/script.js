@@ -539,35 +539,50 @@ function createInputs()
 	let numCor1=arguments[3];
 	let numCor2=arguments[4];
 	let ansCor=arguments[5];
+	let options=false;
+
+	try{options=arguments[0]}
+	catch(err){console.log(err)}
+
 	for(let i=0;i<3;i++)
 	{
 		//let intro=document.querySelector(".intro");
-		let div=document.createElement("div");
-		div.setAttribute("class","math");
-		input[i]=document.createElement("input");
-		input[i].type="radio";
-		input[i].id=`option${i}`;
-		input[i].name="choices";
-		input[i].setAttribute("class","radioBttn");
-		label[i]=document.createElement("label");
-		label[i].htmlFor=`option${i}`;
-		divs[i]=document.createElement("div");
-		divs[i].setAttribute("class","radios");
-	
-		if(correctAns==i)
+		if(options==false)
 		{
-			console.log("POSITION WORKING")
-			label[i].textContent=`${numCor1} + ${numCor2} = ${ansCor}`;
-			div.appendChild(input[i]);
-			div.appendChild(label[i]);
-			temp.appendChild(div);
+			let div=document.createElement("div");
+			div.setAttribute("class","math");
+			input[i]=document.createElement("input");
+			input[i].type="radio";
+			input[i].id=`option${i}`;
+			input[i].name="choices";
+			input[i].setAttribute("class","radioBttn");
+			label[i]=document.createElement("label");
+			label[i].htmlFor=`option${i}`;
+			label[i].id=`label${i}`
+			divs[i]=document.createElement("div");
+			divs[i].setAttribute("class","radios");
+			if(correctAns==i)
+			{
+				//console.log("POSITION WORKING")
+				label[i].textContent=`${numCor1} + ${numCor2} = ${ansCor}`;
+				div.appendChild(input[i]);
+				div.appendChild(label[i]);
+				temp.appendChild(div);
+			}
+			else
+			{
+				label[i].textContent=`${numInc1[i]} + ${numInc2[i]} = ${ansInc[i]}`
+				div.appendChild(input[i]);
+				div.appendChild(label[i]);
+				temp.appendChild(div);
+			}
 		}
 		else
 		{
-			label[i].textContent=`${numInc1[i]} + ${numInc2[i]} = ${ansInc[i]}`
-			div.appendChild(input[i]);
-			div.appendChild(label[i]);
-			temp.appendChild(div);
+			let l1=document.getElementById("label1");
+			let l2=document.getElementById("label2");
+			let l3=document.getElementById("label3");
+			
 		}
 	}
 	let sheet=document.styleSheets[0];
