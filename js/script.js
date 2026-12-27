@@ -636,10 +636,12 @@ function addButton()
 	let button=arguments[0];
 	button.addEventListener("click",()=>
 	{
+		
 		let radioButtons=document.querySelectorAll(".radioBttn");
 		let i=0;
 		for(let item of radioButtons)
 		{
+			item.addEventListener("change",(e)=>{e.target.style.accentColor="";});
 			if(item.checked==true)
 			{
 				break;
@@ -659,13 +661,14 @@ function addButton()
 		else
 		{
 			//COMEBACK
-			console.log("INCORRECT");
+			//console.log("INCORRECT");
 			for(let item of radioButtons)
 			{
 				if(item.checked)
 				{
-					console.log("CHANGING INCORRECT VALUE");
-					item.style.backgroundColor="red";
+					//console.log("CHANGING INCORRECT VALUE");
+
+					item.style.accentColor="red";
 				}
 			}
 		}
