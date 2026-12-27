@@ -486,8 +486,6 @@ function createVars()
 	let numCor2=0;
 	let ansCor=0;
 	let options=false;
-	try{options=arguments[0]}
-	catch(err){console.log(err)}
 	numCor1=Math.floor(Math.random()*10);
 	numCor2=Math.floor(Math.random()*10);
 	ansCor=numCor1+numCor2;
@@ -540,7 +538,7 @@ function createInputs()
 	let numCor2=arguments[4];
 	let ansCor=arguments[5];
 	let options=arguments[6];
-
+	console.log(options+" OPTIONS");
 	for(let i=0;i<3;i++)
 	{
 		//let intro=document.querySelector(".intro");
