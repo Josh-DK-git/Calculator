@@ -558,6 +558,7 @@ function createInputs()
 			label[i]=document.createElement("label");
 			label[i].htmlFor=`option${i}`;
 			label[i].id=`label${i}`
+			console.log(label[i].id+" LABEL");
 			divs[i]=document.createElement("div");
 			divs[i].setAttribute("class","radios");
 			if(correctAns==i)
@@ -578,9 +579,9 @@ function createInputs()
 		}
 		else
 		{
-			let l1=document.getElementById("label1");
-			let l2=document.getElementById("label2");
-			let l3=document.getElementById("label3");
+			let l1=document.getElementById("label0");
+			let l2=document.getElementById("label1");
+			let l3=document.getElementById("label2");
 			let arr=[l1,l2,l3];
 			if(correctAns==i)
 			{
