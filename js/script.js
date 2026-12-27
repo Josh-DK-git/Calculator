@@ -571,7 +571,7 @@ function createInputs()
 			}
 			else
 			{
-				label[i].textContent=`${numInc1[i]} + ${numInc2[i]} = ${ansInc[i]}`
+				label[i].textContent=`${numInc1[i]} + ${numInc2[i]} = ${ansInc[i]}`;
 				div.appendChild(input[i]);
 				div.appendChild(label[i]);
 				temp.appendChild(div);
@@ -582,7 +582,15 @@ function createInputs()
 			let l1=document.getElementById("label1");
 			let l2=document.getElementById("label2");
 			let l3=document.getElementById("label3");
-			
+			let arr=[l1,l2,l3]
+			if(correctAns==i)
+			{
+				arr[i].textContent=`${numCor1} + ${numCor2} = ${ansCor}`;
+			}
+			else
+			{
+				arr[i].textContent=
+			}
 		}
 	}
 	let sheet=document.styleSheets[0];
