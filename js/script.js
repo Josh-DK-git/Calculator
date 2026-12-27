@@ -902,43 +902,64 @@ function imageLoop()
 function calculatorButtons()
 {
 	let numbers=document.querySelector(".numbers");
+	let mainOut=document.querySelector(".mainOut");
+	let secondOut=document.querySelector(".secondOut");
+	
 	numbers.addEventListener("click",(e)=>
 	{
+		let text=mainOut.textContent;
 		switch(e.target.id)
 		{
 			case "9":
 			{
+				text=text.concat("9");
+				mainOut.textContent=text;
 			}break;
 			case "8":
 			{
+				text=text.concat("8");
+				mainOut.textContent=text;
 			}break;
 			case "7":
 			{
+				text=text.concat("7");
+				mainOut.textContent=text;
 			}break;
 			case "6":
 			{
+				text=text.concat("6");
+				mainOut.textContent=text;
 			}break;
 			case "5":
 			{
+				text=text.concat("5");
+				mainOut.textContent=text;
 			}break;
 			case "4":
 			{
+				text=text.concat("4");
+				mainOut.textContent=text;
 			}break;
 			case "3":
 			{
+				text=text.concat("3");
+				mainOut.textContent=text;
 			}break;
 			case "2":
 			{
+				text=text.concat("2");
+				mainOut.textContent=text;
 			}break;
 			case "1":
 			{
-
+				text=text.concat("1");
+				mainOut.textContent=text;
 			}break;
 			case "0":
 			{
-
+				text=text.concat("0");
+				mainOut.textContent=text;
 			}break;
-			
 		}
 	});
 }
