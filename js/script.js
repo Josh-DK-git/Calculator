@@ -485,6 +485,9 @@ function createVars()
 	let numCor1=0;
 	let numCor2=0;
 	let ansCor=0;
+	let option;
+	try{option=arguments[0]}
+	catch(err){console.log(err)}
 	numCor1=Math.floor(Math.random()*10);
 	numCor2=Math.floor(Math.random()*10);
 	ansCor=numCor1+numCor2;
@@ -507,7 +510,7 @@ function createVars()
 			}
 		}
 	} //I wonder if I should return something here vvvv
-	createInputs(numInc1,numInc2,ansInc,numCor1,numCor2,ansCor);
+	createInputs(numInc1,numInc2,ansInc,numCor1,numCor2,ansCor,options);
 }
 function createInputs()
 {
@@ -612,8 +615,8 @@ function addButton()
 		{
 			score[iB]=true;
 			iB++;
-			moveDownReplace("radios","",10);
-			setTimeout(()=>{createVars()},500);
+			fader("radios","fadeOut",50);
+			setTimeout(()=>{createVars(true)},300);
 			fader("radios","fadeIn","class",50);
 		}
 		else
