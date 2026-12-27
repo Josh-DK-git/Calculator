@@ -811,35 +811,7 @@ function leftMenu()
 
 	});
 }
-function calculatorButtons()
-{
-	for(let bttn of calcbuttons)
-	{
-		bttn.addEventListener("click",(e)=>
-		{
-				if(!Number.isNaN(Number(bttn.textContent)))
-				{
-					doubleClicked=false;
-				}
-				if(doubleClicked!=true)
-				{
-					if(!Number.isNaN(Number(bttn.textContent)))
-					{
-						history[arrLen]=bttn.textContent;
-						console.log(history[arrLen]);
-						arrLen++;
-					}
-					else
-					{
-						doubleClicked=true;
-						history[arrLen]=bttn.textContent;
-					}
-					output.textContent+=`${bttn.textContent}`;
-					output.setAttribute("class","outPut");
-				}
-		});
-	}
-}
+
 function rainbow()
 {
 	//console.log("Testing");
@@ -927,7 +899,35 @@ function imageLoop()
 	},time);
 	return interval;
 }
-
+function calculatorButtons()
+{
+	for(let bttn of calcbuttons)
+	{
+		bttn.addEventListener("click",(e)=>
+		{
+				if(!Number.isNaN(Number(bttn.textContent)))
+				{
+					doubleClicked=false;
+				}
+				if(doubleClicked!=true)
+				{
+					if(!Number.isNaN(Number(bttn.textContent)))
+					{
+						history[arrLen]=bttn.textContent;
+						console.log(history[arrLen]);
+						arrLen++;
+					}
+					else
+					{
+						doubleClicked=true;
+						history[arrLen]=bttn.textContent;
+					}
+					output.textContent+=`${bttn.textContent}`;
+					output.setAttribute("class","outPut");
+				}
+		});
+	}
+}
 function loader()
 {
 	let h1=document.querySelector("h1");
@@ -952,6 +952,8 @@ function loader()
 	let interval=imageLoop(img,500,img,["./img/RobotA.png","./img/RobotB.png"])
 	bttnGlow(interval);
 	leftMenu(enter,numbers,alphabet,img,h1,sheet,interval);
+	calculatorButtons();
+
 	//moveDownReplace(200,sheet,"robotDiv",1,1,"section1","./img/robotDown.jpg");
 }
 loader();
