@@ -3,7 +3,7 @@ let clicked=false;
 let asked=false;
 let inputName=false;
 let cssSheet=document.styleSheets[0];
-let score=[false,false,false];
+let score=[false,false,false,false,false];
 let iB=0;
 let added=false;
 let correctAns;
@@ -515,6 +515,7 @@ function createVars()
 	}
 	numCor1=Math.floor(Math.random()*10);
 	numCor2=Math.floor(Math.random()*10);
+	let swap;
 	switch(nextLevel)
 	{
 		case "+":
@@ -523,10 +524,17 @@ function createVars()
 		}break;
 		case "-":
 		{
-			if(numCor1>numCor2)	
-			ansCor=numCor1-numCor2;
+			if(numCor1>numCor2)
+			{
+				ansCor=numCor1-numCor2;
+			}
 			else
-			ansCor=numCor2-numCor1;
+			{
+				swap=numCor1;
+				numCor2=numCor1;
+				numCor1=swap;
+				ansCor=numCor2-numCor1;
+			}
 		}break;
 		case "x":
 		{
@@ -539,7 +547,12 @@ function createVars()
 			if(numCor1>numCor2)
 				ansCor=numCor1/numCor2;
 			else
+			{
+				swap=numCor1;
+				numCor1=numCor2;
+				numCor2=numCor1;
 				ansCor=numCor2/numCor1;
+			}
 		}break;
 		case "%":
 		{
@@ -708,7 +721,6 @@ function addButton()
 		}
 		if(i==correctAns) // PONIT A moveDownReplace("unicorn","unicornDiv",200);
 		{
-			
 			let text="Correct, Well done";
 			fader("radios","fadeOut","class",10);
 			setTimeout(()=>{createVars(true)},200);
@@ -720,6 +732,8 @@ function addButton()
 				ansCount=5;
 				text="Well done on getting all of them right, you have moved onto the next level. Get 5 correct";
 				fader("pClass","fade","class",20,text);
+				score[iB]=true;
+				iB++;
 			}
 			else
 			{
@@ -728,6 +742,22 @@ function addButton()
 					text=`Get ${ansCount} more correct to move on to the next level`;
 					fader("pClass","fade","class",20,text);
 				},1500);
+			}
+			if(score[0]==true)
+			{
+				nextLevel="-";
+			}
+			if(score[1]==true)
+			{
+				nextLevel="x";
+			}
+			if(score[2]==true)
+			{
+				nextLevel="/";
+			}
+			if(score[3]==true)
+			{
+				nextLevel="%";
 			}
 		}
 		else
