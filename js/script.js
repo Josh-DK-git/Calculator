@@ -681,6 +681,10 @@ function addButton()
 			if(score[0]==true)
 			{
 				ansCount--;
+				if(ansCount==0)
+				{
+					nextLevel="-";
+				}
 				setTimeout(()=>
 				{
 					text=`Get ${ansCount} more correct to move on to the next level`;
