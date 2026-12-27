@@ -485,8 +485,8 @@ function createVars()
 	let numCor1=0;
 	let numCor2=0;
 	let ansCor=0;
-	let option;
-	try{option=arguments[0]}
+	let options=false;
+	try{options=arguments[0]}
 	catch(err){console.log(err)}
 	numCor1=Math.floor(Math.random()*10);
 	numCor2=Math.floor(Math.random()*10);
