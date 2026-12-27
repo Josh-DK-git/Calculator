@@ -901,7 +901,7 @@ function imageLoop()
 }
 function calculatorButtons()
 {
-	for(let bttn of calcbuttons)
+	for(let bttn of num)
 	{
 		bttn.addEventListener("click",(e)=>
 		{
