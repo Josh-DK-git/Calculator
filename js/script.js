@@ -604,6 +604,7 @@ function createInputs()
 		for(let item of radios) //600
 		{
 			//console.log(item.checked+"  RADIOS");
+			//item.style.backgroundColor="";
 			item.checked=false;
 		}
 	}
@@ -658,6 +659,15 @@ function addButton()
 		else
 		{
 			//COMEBACK
+			console.log("INCORRECT");
+			for(let item of radioButtons)
+			{
+				if(item.checked)
+				{
+					console.log("CHANGING INCORRECT VALUE");
+					item.style.backgroundColor="red";
+				}
+			}
 		}
 	})
 }
