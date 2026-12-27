@@ -901,32 +901,11 @@ function imageLoop()
 }
 function calculatorButtons()
 {
-	for(let bttn of num)
+	let numbers=document.querySelector(".numbers");
+	numbers.addEventListener("click",(e)=>
 	{
-		bttn.addEventListener("click",(e)=>
-		{
-				if(!Number.isNaN(Number(bttn.textContent)))
-				{
-					doubleClicked=false;
-				}
-				if(doubleClicked!=true)
-				{
-					if(!Number.isNaN(Number(bttn.textContent)))
-					{
-						history[arrLen]=bttn.textContent;
-						console.log(history[arrLen]);
-						arrLen++;
-					}
-					else
-					{
-						doubleClicked=true;
-						history[arrLen]=bttn.textContent;
-					}
-					output.textContent+=`${bttn.textContent}`;
-					output.setAttribute("class","outPut");
-				}
-		});
-	}
+		
+	});
 }
 function loader()
 {
