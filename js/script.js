@@ -542,30 +542,29 @@ function createVars()
 		}break;
 		case "/":
 		{
-			numCor1=Math.floor(Math.random()*(10/2+1)*2);
-			numCor2=Math.floor(Math.random()*(10/2+1)*2);
-			if(numCor1>numCor2)
-				ansCor=numCor1/numCor2;
-			else
+			for(let b=0;;b++)
 			{
-				swap=numCor1;
-				numCor1=numCor2;
-				numCor2=numCor1;
-				ansCor=numCor1/numCor2;
+				numCor1=Math.floor(Math.random()*10);
+				numCor2=Math.floor(Math.random()*10);
+				if(numCor1%numCor2==0)
+				{
+					ansCor=numCor1/numCor2;
+					break;
+				}
+
 			}
 		}break;
 		case "%":
 		{
-			numCor1=Math.floor(Math.random()*(10/2+1)*2);
-			numCor2=Math.floor(Math.random()*(10/2+1)*2);
-			if(numCor1>numCor2)
-				ansCor=numCor1%numCor2;
-			else
+			for(let b=0;;b++)
 			{
-				swap=numCor1;
-				numCor1=numCor2;
-				numCor2=swap;
-				ansCor=numCor1%numCor2;
+				numCor1=Math.floor(Math.random()*10);
+				numCor2=Math.floor(Math.random()*10);
+				if(numCor1%numCor2==0)
+				{
+					ansCor=numCor1%numCor2;
+					break;
+				}
 			}
 		}break;
 	}
