@@ -466,4 +466,7 @@ button:active
 	overflowY:scroll;
 }
 .pclass
-{}
+{
+	display:block;
+	opacity:1;
+}

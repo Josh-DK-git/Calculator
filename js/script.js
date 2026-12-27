@@ -79,6 +79,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 				if(rule.selectorText==`.${item}`)
 				{
 					console.log("SELECTED THE CLASS");
+					console.log("OPTION IS "+option);
 					switch(option)
 					{
 						case "fadeOut":
