@@ -533,7 +533,7 @@ function createVars()
 				swap=numCor1;
 				numCor2=numCor1;
 				numCor1=swap;
-				ansCor=numCor2-numCor1;
+				ansCor=numCor1-numCor2;
 			}
 		}break;
 		case "x":
@@ -551,7 +551,7 @@ function createVars()
 				swap=numCor1;
 				numCor1=numCor2;
 				numCor2=numCor1;
-				ansCor=numCor2/numCor1;
+				ansCor=numCor1/numCor2;
 			}
 		}break;
 		case "%":
@@ -561,7 +561,12 @@ function createVars()
 			if(numCor1>numCor2)
 				ansCor=numCor1%numCor2;
 			else
-				ansCor=numCor2%numCor1;
+			{
+				swap=numCor1;
+				numCor1=numCor2;
+				numCor2=swap;
+				ansCor=numCor1%numCor2;
+			}
 		}break;
 	}
 	for(let i=0;i<3;i++)
