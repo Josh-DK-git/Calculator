@@ -539,10 +539,7 @@ function createInputs()
 	let numCor1=arguments[3];
 	let numCor2=arguments[4];
 	let ansCor=arguments[5];
-	let options=false;
-
-	try{options=arguments[0]}
-	catch(err){console.log(err)}
+	let options=arguments[6];
 
 	for(let i=0;i<3;i++)
 	{
