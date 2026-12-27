@@ -465,7 +465,7 @@ button:active
 	flex-direction:column;
 	overflowY:scroll;
 }
-.pclass
+.pClass
 {
 	display:block;
 	opacity:1;

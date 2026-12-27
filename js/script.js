@@ -76,6 +76,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 			console.log(option+"  OOOOOOOOOOOOOOOOOOOOOOOOOOO");
 			for(let rule of sheet.cssRules)
 			{
+				console.log(rule.selectorText);
 				if(rule.selectorText==`.${item}`)
 				{
 					console.log("SELECTED THE CLASS");
