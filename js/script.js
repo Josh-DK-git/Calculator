@@ -7,6 +7,8 @@ let score=[false,false,false];
 let iB=0;
 let added=false;
 let correctAns;
+let answerSwitch=false;
+let ansCount=5;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -19,7 +21,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 	if(arguments[4])
 	{
 		text=arguments[4];
-		console.log(item+" "+option+" "+style+" "+speed+" "+text);
+		//console.log(item+" "+option+" "+style+" "+speed+" "+text);
 	}
 	function fadeOut(rule,options)
 	{
@@ -73,14 +75,14 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 		{
 			//console.log(style);
 			//console.log(item);
-			console.log(option+"  OOOOOOOOOOOOOOOOOOOOOOOOOOO");
+			//console.log(option+"  OOOOOOOOOOOOOOOOOOOOOOOOOOO");
 			for(let rule of sheet.cssRules)
 			{
-				console.log(rule.selectorText);
+				//console.log(rule.selectorText);
 				if(rule.selectorText==`.${item}`)
 				{
-					console.log("SELECTED THE CLASS");
-					console.log("OPTION IS "+option);
+					//console.log("SELECTED THE CLASS");
+					//console.log("OPTION IS "+option);
 					switch(option)
 					{
 						case "fadeOut":
@@ -93,7 +95,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 						}break;
 						case "fade":
 						{
-							console.log("YAAAAAAAAAAAAAAAAAAAAH");
+							//console.log("YAAAAAAAAAAAAAAAAAAAAH");
 							fadeOut(rule,true);
 						}break;
 					}
@@ -653,7 +655,7 @@ function addButton()
 	let button=arguments[0];
 	button.addEventListener("click",()=>
 	{
-		let pid2=document.querySelector(".PID2");
+		let pid2=document.querySelector(".pClass");
 		let radioButtons=document.querySelectorAll(".radioBttn");
 		let i=0;
 		for(let item of radioButtons)
@@ -672,14 +674,41 @@ function addButton()
 		{
 			score[iB]=true;
 			iB++;
+			let text="Correct, Well done";
 			fader("radios","fadeOut","class",10);
 			setTimeout(()=>{createVars(true)},200);
+			fader("pClass","fade","class",20,text);
+			if(score[0]==true)
+			{
+				ansCount--;
+				setTimeout(()=>
+				{
+					text=`Get ${ansCount} more correct to move on to the next level`;
+					fader("pClass","fade","class",20,text);
+				},1500);
+			}
 		}
 		else
 		{
 			//COMEBACK
 			//console.log("INCORRECT");
-			fader("pClass","fade","class",40,"Sorry, you selected the wrong answer. Try again");
+			let text;
+			switch(answerSwitch)
+			{
+				case false:
+				{	
+					text="Sorry, you have select the wrong answer. Please try again";
+					answerSwitch=true;
+					break;
+				}
+				case true:
+				{
+					text="Sorry, the answer you have selected is still wrong. Please try again";
+					answerSwitch=false;
+					break;
+				}
+			}
+			fader("pClass","fade","class",20,text);
 			for(let item of radioButtons)
 			{
 				if(item.checked)
