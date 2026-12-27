@@ -491,7 +491,7 @@ function createVars()
 	else
 	{
 		options=arguments[0];
-		fader("radios","fadeOut","class",50);
+		//fader("radios","fadeOut","class",50);
 	}
 	numCor1=Math.floor(Math.random()*10);
 	numCor2=Math.floor(Math.random()*10);
@@ -544,7 +544,7 @@ function createInputs()
 	let ansCor=arguments[5];
 	let options=arguments[6];
 
-	console.log(options+" OPTIONS");
+	//console.log(options+" OPTIONS");
 	for(let i=0;i<3;i++)
 	{
 		//let intro=document.querySelector(".intro");
@@ -599,6 +599,7 @@ function createInputs()
 	
 	if(options==true)
 	{
+		fader("radios","fadeIn","class",10);
 		let radios=document.querySelectorAll(".radioBttn");
 		for(let item of radios) //600
 		{
@@ -651,7 +652,8 @@ function addButton()
 		{
 			score[iB]=true;
 			iB++;
-			createVars(true);
+			fader("radios","fadeOut","class",10);
+			setTimeout(()=>{createVars(true)},200);
 		}
 		else
 		{
