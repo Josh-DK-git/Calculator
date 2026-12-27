@@ -16,7 +16,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 	let style=arguments[2];
 	let speed=arguments[3];
 	let text=false;
-	if(arguments[5])
+	if(arguments[4])
 	{
 		text=arguments[4];
 		console.log(item+" "+options+" "+style+" "+speed+" "+text);
