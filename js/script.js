@@ -9,13 +9,19 @@ let added=false;
 let correctAns;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
-	console.log("TESTING");
+	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
 	let sheet=document.styleSheets[0];
 	let item=arguments[0];
 	let option=arguments[1];
 	let style=arguments[2];
 	let speed=arguments[3];
-	function fadeOut(rule,option)
+	let text=false;
+	if(arguments[5])
+	{
+		text=arguments[4];
+		console.log(item+" "+options+" "+style+" "+speed+" "+text);
+	}
+	function fadeOut(rule,options)
 	{
 		let opacity=1;
 		let interval=setInterval(()=>{
@@ -25,9 +31,16 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 				opacity=0;
 				rule.style.opacity=`${opacity}`;
 				clearInterval(interval);
-				if(option==true)
+				if(options==true)
 				{
+					if(text==false)
 					fadeIn(rule);
+					else
+					{
+						let change=document.querySelector(`.${item}`);
+						change.textContent=`${text}`;
+						fadeIn(rule);
+					}
 				}
 			}
 			else
@@ -53,18 +66,19 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 			}
 		},speed)
 	}
-	console.log(style);
+	//console.log(style);
 	switch(style)
 	{
 		case "class":
 		{
-			console.log(style);
-			console.log(item);
+			//console.log(style);
+			//console.log(item);
+			console.log(item+"  STYEOUIEHDOUEDOUD");
 			for(let rule of sheet.cssRules)
 			{
 				if(rule.selectorText==`.${item}`)
 				{
-					console.log(option);
+					console.log("SELECTED THE CLASS");
 					switch(option)
 					{
 						case "fadeOut":
@@ -77,6 +91,7 @@ function fader() //you pass in the .item for the rule you want to fade, (fadeIn 
 						}break;
 						case "fadeInOut":
 						{
+							console.log("FADINGOUTIN");
 							fadeOut(rule,true);
 						}break;
 					}
@@ -636,7 +651,7 @@ function addButton()
 	let button=arguments[0];
 	button.addEventListener("click",()=>
 	{
-		
+		let pid2=document.querySelector(".PID2");
 		let radioButtons=document.querySelectorAll(".radioBttn");
 		let i=0;
 		for(let item of radioButtons)
@@ -662,6 +677,7 @@ function addButton()
 		{
 			//COMEBACK
 			//console.log("INCORRECT");
+			fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again");
 			for(let item of radioButtons)
 			{
 				if(item.checked)
