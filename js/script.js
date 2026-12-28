@@ -936,7 +936,7 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("8");
 					mainOut.textContent=text;
-					if(nc==0)
+					if(!numberCollect[nc])
 					numberCollect[nc]=`8`;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}8`;
@@ -946,7 +946,7 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("7");
 					mainOut.textContent=text;
-					if(nc==0)
+					if(!numberCollect[nc])
 					numberCollect[nc]=`7`;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}7`;
@@ -956,7 +956,7 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("6");
 					mainOut.textContent=text;
-					if(nc==0)
+					if(!numberCollect[nc])
 					numberCollect[nc]=`6`;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}6`;
@@ -966,7 +966,7 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("5");
 					mainOut.textContent=text;
-					if(nc==0)
+					if(!numberCollect[nc])
 					numberCollect[nc]=`5`;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}5`;
@@ -976,7 +976,7 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("4");
 					mainOut.textContent=text;
-					if(nc==0)
+					if(!numberCollect[nc])
 					numberCollect[nc]=`4`;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}4`;
@@ -986,7 +986,7 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("3");
 					mainOut.textContent=text;
-					if(nc==0)
+					if(!numberCollect[nc])
 					numberCollect[nc]=`3`;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}3`;
@@ -996,7 +996,7 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("2");
 					mainOut.textContent=text;
-					if(nc==0)
+					if(!numberCollect[nc])
 					numberCollect[nc]=`2`;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}2`;
@@ -1006,17 +1006,17 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("1");
 					mainOut.textContent=text;
-					if(nc==0)
-					numberCollect[nc]=`9`;
+					if(!numberCollect[nc])
+					numberCollect[nc]=`1`;
 					else
-					numberCollect[nc]=`${numberCollect[nc]}9`;
+					numberCollect[nc]=`${numberCollect[nc]}1`;
 				}break;
 				case "0":
 				{
 					numberPress++;
 					text=text.concat("0");
 					mainOut.textContent=text;
-					if(nc==0)
+					if(!numberCollect[nc])
 					numberCollect[nc]=`0`;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}0`;
@@ -1029,7 +1029,9 @@ function calculatorButtons()
 				case "plus":
 				{
 					//console.log(text.textContent+"         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII")
-					console.log(numberCollect);
+					//console.log(numberCollect);
+					nc++;
+					numberCollect[nc]="+";
 					nc++;
 					if(mainOut.textContent=="")
 					{
@@ -1055,6 +1057,9 @@ function calculatorButtons()
 				}break;
 				case "minus":
 				{
+					nc++;
+					numberCollect[nc]="-";
+					nc++;
 					if(mainOut.textContent=="")
 					{
 					}
