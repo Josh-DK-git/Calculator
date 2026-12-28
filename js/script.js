@@ -11,6 +11,11 @@ let answerSwitch=false;
 let ansCount=5;
 let nextLevel="+";
 let numberPress=0;
+
+let numberArray=new Array();
+let numC=0;
+
+
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -905,10 +910,10 @@ function calculatorButtons()
 	let numbers=document.querySelector(".numbers");
 	let mainOut=document.querySelector(".mainOut");
 	let secondOut=document.querySelector(".secondOut");
-	
+	let history=document.querySelector(".history");
+	secondOut.textContent="";
 	numbers.addEventListener("click",(e)=>
 	{
-		numberPress++;
 		let text=mainOut.textContent;
 		if(numberPress<15)
 		{
@@ -916,56 +921,133 @@ function calculatorButtons()
 			{
 				case "9":
 				{
+					numberPress++;
 					text=text.concat("9");
 					mainOut.textContent=text;
 				}break;
 				case "8":
 				{
+					numberPress++;
 					text=text.concat("8");
 					mainOut.textContent=text;
 				}break;
 				case "7":
 				{
+					numberPress++;
 					text=text.concat("7");
 					mainOut.textContent=text;
 				}break;
 				case "6":
 				{
+					numberPress++;
 					text=text.concat("6");
 					mainOut.textContent=text;
 				}break;
 				case "5":
 				{
+					numberPress++;
 					text=text.concat("5");
 					mainOut.textContent=text;
 				}break;
 				case "4":
 				{
+					numberPress++;
 					text=text.concat("4");
 					mainOut.textContent=text;
 				}break;
 				case "3":
 				{
+					numberPress++;
 					text=text.concat("3");
 					mainOut.textContent=text;
 				}break;
 				case "2":
 				{
+					numberPress++;
 					text=text.concat("2");
 					mainOut.textContent=text;
 				}break;
 				case "1":
 				{
+					numberPress++;
 					text=text.concat("1");
 					mainOut.textContent=text;
 				}break;
 				case "0":
 				{
+					numberPress++;
 					text=text.concat("0");
 					mainOut.textContent=text;
 				}break;
 			}
 		}
+		//console.log(e.target.id+" IIIIIIIIIIIIIIIIIIIDDDDDDDDDDDDDDD");	
+		switch(e.target.id)
+			{
+				case "plus":
+				{
+					console.log(text.textContent+"         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII")
+					if(mainOut.textContent=="")
+					{
+					}
+					else
+					{
+						numberArray[numC]=mainOut.textContent;
+						
+						if(numC==0)
+						{
+							secondOut.textContent=`${numberArray[numC]}`
+						}
+						else
+						{
+							secondOut.textContent=`${secondOut.textContent} + ${numberArray[numC]}`;
+						}
+						mainOut.textContent="";
+						numC++;
+						numberPress=0;
+					}
+				}break;
+				case "minus":
+				{
+					if(mainOut.textContent=="")
+					{
+					}
+					else
+					{
+						mainOut.textContent=text.concat(" - ");
+					}
+				}break;
+				case "times":
+				{
+					if(mainOut.textContent=="")
+					{
+					}
+					else
+					{
+						mainOut.textContent=text.concat(" x ");
+					}
+				}break;
+				case "divide":
+				{
+					if(mainOut.textContent=="")
+					{
+					}
+					else
+					{
+						mainOut.textContent=text.concat(" / ");
+					}
+				}break;
+				case "remainder":
+				{
+					if(mainOut.textContent=="")
+					{
+					}
+					else
+					{
+						mainOut.textContent=text.concat(" % ");
+					}
+				}break;
+			}
 	});
 }
 function loader()
