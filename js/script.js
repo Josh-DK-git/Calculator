@@ -15,6 +15,7 @@ let numberPress=0;
 let numberArray=new Array();
 let numC=0;
 
+let equation=new Array();
 
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
@@ -1095,6 +1096,15 @@ function calculatorButtons()
 						numberPress=0;
 					}
 				}break;
+				case "=":
+				{
+					if(numC>0)
+					{
+						equation=secondOut.textContent.split(" ");
+						console.log(secondOut.textContent);
+						console.log(equation);
+					}
+				}
 			}
 	});
 }
