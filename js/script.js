@@ -1030,14 +1030,14 @@ function calculatorButtons()
 				{
 					//console.log(text.textContent+"         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII")
 					//console.log(numberCollect);
-					nc++;
-					numberCollect[nc]="+";
-					nc++;
 					if(mainOut.textContent=="")
 					{
 					}
 					else
 					{
+						nc++;
+						numberCollect[nc]="+";
+						nc++;
 						numberArray[numC]=mainOut.textContent;
 						console.log(numberArray[numC]+" YYYYYYYYYYYYYYYY");
 						if(numC==0)
@@ -1057,16 +1057,15 @@ function calculatorButtons()
 				}break;
 				case "minus":
 				{
-					nc++;
-					numberCollect[nc]="-";
-					nc++;
 					if(mainOut.textContent=="")
 					{
 					}
 					else
 					{
+						nc++;
+						numberCollect[nc]="-";
+						nc++;
 						numberArray[numC]=mainOut.textContent;
-						
 						if(numC==0)
 						{
 							secondOut.textContent=`${numberArray[numC]} - `
@@ -1082,13 +1081,16 @@ function calculatorButtons()
 				}break;
 				case "times":
 				{
+					
 					if(mainOut.textContent=="")
 					{
 					}
 					else
 					{
+						nc++;
+						numberCollect[nc]="x";
+						nc++;
 						numberArray[numC]=mainOut.textContent;
-						
 						if(numC==0)
 						{
 							secondOut.textContent=`${numberArray[numC]} x `
@@ -1109,8 +1111,10 @@ function calculatorButtons()
 					}
 					else
 					{
+						nc++;
+						numberCollect[nc]="/";
+						nc++;
 						numberArray[numC]=mainOut.textContent;
-						
 						if(numC==0)
 						{
 							secondOut.textContent=`${numberArray[numC]} / `
@@ -1131,8 +1135,10 @@ function calculatorButtons()
 					}
 					else
 					{
+						nc++;
+						numberCollect[nc]="%";
+						nc++;
 						numberArray[numC]=mainOut.textContent;
-						
 						if(numC==0)
 						{
 							secondOut.textContent=`${numberArray[numC]} % `
@@ -1148,12 +1154,9 @@ function calculatorButtons()
 				}break;
 				case "=":
 				{
-					console.log(secondOut.textContent.length);
+					console.log(numberCollect);
 					if(numC>0)
 					{
-						equation=secondOut.textContent.split(" ");
-						console.log(secondOut.textContent);
-						console.log(equation);
 					}
 				}
 			}
