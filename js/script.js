@@ -986,7 +986,7 @@ function calculatorButtons()
 			{
 				case "plus":
 				{
-					console.log(text.textContent+"         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII")
+					//console.log(text.textContent+"         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII")
 					if(mainOut.textContent=="")
 					{
 					}
@@ -996,11 +996,11 @@ function calculatorButtons()
 						
 						if(numC==0)
 						{
-							secondOut.textContent=`${numberArray[numC]}`
+							secondOut.textContent=`${numberArray[numC]} + `
 						}
 						else
 						{
-							secondOut.textContent=`${secondOut.textContent} + ${numberArray[numC]}`;
+							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} + `;
 						}
 						mainOut.textContent="";
 						numC++;
@@ -1014,8 +1014,19 @@ function calculatorButtons()
 					}
 					else
 					{
-						mainOut.textContent=text.concat(" - ");
-					}
+						numberArray[numC]=mainOut.textContent;
+						
+						if(numC==0)
+						{
+							secondOut.textContent=`${numberArray[numC]} - `
+						}
+						else
+						{
+							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} - `;
+						}
+						mainOut.textContent="";
+						numC++;
+						numberPress=0;
 				}break;
 				case "times":
 				{
