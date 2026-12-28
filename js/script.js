@@ -1155,6 +1155,13 @@ function calculatorButtons()
 				case "=":
 				{
 					console.log(numberCollect);
+					let numbs="1234567890";
+					numbs.split("");
+					if(numbs.includes(numberCollect[nc]))
+					{
+						//BODMAS times omg 
+						
+					}
 					if(numC>0)
 					{
 					}
