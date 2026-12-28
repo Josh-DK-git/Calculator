@@ -1181,7 +1181,25 @@ function calculatorButtons()
 						}
 						//console.log(find);
 						let parts[0]=copy.slice(find(),find()+3);
-						
+						let before;
+						if(copy.indexOf(parts[0])>0)
+						{
+							before=copy.slice(0,find()); //CHECK THIS ONE
+							for(let i=0;;i++)
+							{
+								try
+								{
+									copy=copy.slice(find()+3);
+									parts[i]=copy.slice(find(),find()+3);
+								}
+								catch(err)
+								{
+									break;
+								}
+							}
+							for(let i=0;i<parts[i].length;i++)
+							{}
+						}
 						console.log(part1);
 					}
 					if(numC>0)
