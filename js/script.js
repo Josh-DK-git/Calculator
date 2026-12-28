@@ -1200,10 +1200,10 @@ function calculatorButtons()
 							else
 							return false
 						}
-						let check=indexCheck();
+						let check=indexCheck(); 
 						let sum=0;
 						let start=0;
-						for(let i=0;i<copy.length;i++)
+						for(let i=0;i<copy.length;i++) // need to check plus minus sum
 						{
 							if(check==true)
 							{
@@ -1225,7 +1225,7 @@ function calculatorButtons()
 									{
 										if(start==i)
 										{
-										
+											sum=copy[i-1]/copy[i+1];
 										}
 										if(start=0)
 										{
@@ -1237,7 +1237,7 @@ function calculatorButtons()
 									{
 										if(start==i)
 										{
-										
+											sum=copy[i-1]%copy[i+1];
 										}
 										if(start=0)
 										{
