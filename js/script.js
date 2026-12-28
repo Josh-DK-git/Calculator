@@ -1160,7 +1160,29 @@ function calculatorButtons()
 					if(numbs.includes(numberCollect[nc]))
 					{
 						//BODMAS times omg 
+						let multipliers=new Array();
+						let division=new Array();
+						let remain=new Array();
+						let copy=numberCollect;
+						let first=0;
+						let parts=new Array();
+						let find=()=>
+						{
+							for(let i=0;i<copy.length;i++)
+							{
+								if(copy[i]=="x" || copy[i]=="/" || copy[i]=="%")
+								{
+									first=i;
+									break;
+								}
+							}
+							first--;
+							return first;
+						}
+						//console.log(find);
+						let parts[0]=copy.slice(find(),find()+3);
 						
+						console.log(part1);
 					}
 					if(numC>0)
 					{
