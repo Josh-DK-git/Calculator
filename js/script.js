@@ -1049,6 +1049,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						numC++;
 						numberPress=0;
+					}
 				}break;
 				case "divide":
 				{
@@ -1070,6 +1071,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						numC++;
 						numberPress=0;
+					}
 				}break;
 				case "remainder":
 				{
@@ -1091,6 +1093,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						numC++;
 						numberPress=0;
+					}
 				}break;
 			}
 	});
