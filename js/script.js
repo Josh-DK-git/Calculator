@@ -1163,7 +1163,7 @@ function calculatorButtons()
 						let multipliers=new Array();
 						let division=new Array();
 						let remain=new Array();
-						let copy=numberCollect.join("");
+						let copy=numberCollect;
 						let first=0;
 						let parts=new Array();
 						let findPos=()=>
@@ -1190,21 +1190,63 @@ function calculatorButtons()
 						//first = position 2
 						//first = position 4
 						//cut 2 x 3 and check to see operator... if exist then do
-						if(find()!=false)
+						let indexCheck=()=>
 						{
-							parts[0]=copy.slice(findPos(),findPos()+3);
-							let before;
-							if(copy.indexOf(parts[0]!=0))
-							{
-								before=copy.slice(0,findPos());
-								copy=copy.slice(findPos(),findPos()+4);
-								if()
-									//there could be a minus here
-							}
+							let times=copy.indexOf("x");
+							let div=copy.indexOf("/");
+							let rem=copy.indexOf("%");
+							if(times!=-1 || div!=-1 || rem!=-1)
+							return true;
+							else
+							return false
 						}
-						else
+						let check=indexCheck();
+						let sum=0;
+						let start=0;
+						for(let i=0;i<copy.length;i++)
 						{
-							//Just do regular equations
+							if(check==true)
+							{
+								switch(copy[i])
+								{
+									case "x":
+									{
+										if(start==i)
+										{
+											sum=sum*copy[i+1];
+										}
+										if(start==0)
+										{
+											sum=copy[i-1]*copy[i+1];
+											start=i;
+										}
+									}break;
+									case "/":
+									{
+										if(start==i)
+										{
+										
+										}
+										if(start=0)
+										{
+											sum=copy[i-1]/copy[i+1]
+											start=i;
+										}
+									}break;
+									case "%":
+									{
+										if(start==i)
+										{
+										
+										}
+										if(start=0)
+										{
+											sum=copy[i-1]%copy[i+1]
+											start=i;
+										}
+									}break;
+								}
+							}
 						}
 					}
 					if(numC>0)
