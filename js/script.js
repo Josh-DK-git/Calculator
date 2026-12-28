@@ -1036,8 +1036,19 @@ function calculatorButtons()
 					}
 					else
 					{
-						mainOut.textContent=text.concat(" x ");
-					}
+						numberArray[numC]=mainOut.textContent;
+						
+						if(numC==0)
+						{
+							secondOut.textContent=`${numberArray[numC]} x `
+						}
+						else
+						{
+							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} x `;
+						}
+						mainOut.textContent="";
+						numC++;
+						numberPress=0;
 				}break;
 				case "divide":
 				{
@@ -1046,8 +1057,19 @@ function calculatorButtons()
 					}
 					else
 					{
-						mainOut.textContent=text.concat(" / ");
-					}
+						numberArray[numC]=mainOut.textContent;
+						
+						if(numC==0)
+						{
+							secondOut.textContent=`${numberArray[numC]} / `
+						}
+						else
+						{
+							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} / `;
+						}
+						mainOut.textContent="";
+						numC++;
+						numberPress=0;
 				}break;
 				case "remainder":
 				{
@@ -1056,8 +1078,19 @@ function calculatorButtons()
 					}
 					else
 					{
-						mainOut.textContent=text.concat(" % ");
-					}
+						numberArray[numC]=mainOut.textContent;
+						
+						if(numC==0)
+						{
+							secondOut.textContent=`${numberArray[numC]} % `
+						}
+						else
+						{
+							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} % `;
+						}
+						mainOut.textContent="";
+						numC++;
+						numberPress=0;
 				}break;
 			}
 	});
