@@ -11,7 +11,7 @@ let answerSwitch=false;
 let ansCount=5;
 let nextLevel="+";
 let numberPress=0;
-let numberCollect;
+let numberCollect=new Array();
 let numberArray=new Array();
 let numC=0;
 let nc=0;
@@ -926,70 +926,100 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("9");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
+					if(!numberCollect[nc])
+					numberCollect[nc]=`9`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}9`;
 				}break;
 				case "8":
 				{
 					numberPress++;
 					text=text.concat("8");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);;
+					if(nc==0)
+					numberCollect[nc]=`8`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}8`;
 				}break;
 				case "7":
 				{
 					numberPress++;
 					text=text.concat("7");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
+					if(nc==0)
+					numberCollect[nc]=`7`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}7`;
 				}break;
 				case "6":
 				{
 					numberPress++;
 					text=text.concat("6");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
+					if(nc==0)
+					numberCollect[nc]=`6`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}6`;
 				}break;
 				case "5":
 				{
 					numberPress++;
 					text=text.concat("5");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
+					if(nc==0)
+					numberCollect[nc]=`5`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}5`;
 				}break;
 				case "4":
 				{
 					numberPress++;
 					text=text.concat("4");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
+					if(nc==0)
+					numberCollect[nc]=`4`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}4`;
 				}break;
 				case "3":
 				{
 					numberPress++;
 					text=text.concat("3");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
+					if(nc==0)
+					numberCollect[nc]=`3`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}3`;
 				}break;
 				case "2":
 				{
 					numberPress++;
 					text=text.concat("2");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
+					if(nc==0)
+					numberCollect[nc]=`2`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}2`;
 				}break;
 				case "1":
 				{
 					numberPress++;
 					text=text.concat("1");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
+					if(nc==0)
+					numberCollect[nc]=`9`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}9`;
 				}break;
 				case "0":
 				{
 					numberPress++;
 					text=text.concat("0");
 					mainOut.textContent=text;
-					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
+					if(nc==0)
+					numberCollect[nc]=`0`;
+					else
+					numberCollect[nc]=`${numberCollect[nc]}0`;
 				}break;
 			}
 		}
@@ -999,6 +1029,8 @@ function calculatorButtons()
 				case "plus":
 				{
 					//console.log(text.textContent+"         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII")
+					console.log(numberCollect);
+					nc++;
 					if(mainOut.textContent=="")
 					{
 					}
