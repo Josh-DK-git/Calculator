@@ -1027,6 +1027,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						numC++;
 						numberPress=0;
+					}
 				}break;
 				case "times":
 				{
