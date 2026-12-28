@@ -1163,10 +1163,10 @@ function calculatorButtons()
 						let multipliers=new Array();
 						let division=new Array();
 						let remain=new Array();
-						let copy=numberCollect;
+						let copy=numberCollect.join("");
 						let first=0;
 						let parts=new Array();
-						let find=()=>
+						let findPos=()=>
 						{
 							try
 							{
@@ -1192,12 +1192,14 @@ function calculatorButtons()
 						//cut 2 x 3 and check to see operator... if exist then do
 						if(find()!=false)
 						{
-							parts[0]=copy.slice(find(),find()+3);
+							parts[0]=copy.slice(findPos(),findPos()+3);
 							let before;
 							if(copy.indexOf(parts[0]!=0))
 							{
-								before=copy.slice(0,find());
-								//there could be a minus here
+								before=copy.slice(0,findPos());
+								copy=copy.slice(findPos(),findPos()+4);
+								if()
+									//there could be a minus here
 							}
 						}
 						else
