@@ -11,10 +11,10 @@ let answerSwitch=false;
 let ansCount=5;
 let nextLevel="+";
 let numberPress=0;
-
+let numberCollect;
 let numberArray=new Array();
 let numC=0;
-
+let nc=0;
 let equation=new Array();
 
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
@@ -916,6 +916,7 @@ function calculatorButtons()
 	numbers.addEventListener("click",(e)=>
 	{
 		let text=mainOut.textContent;
+		console.log(secondOut.textContent.length);
 		if(numberPress<15)
 		{
 			switch(e.target.id)
@@ -925,60 +926,70 @@ function calculatorButtons()
 					numberPress++;
 					text=text.concat("9");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
 				}break;
 				case "8":
 				{
 					numberPress++;
 					text=text.concat("8");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);;
 				}break;
 				case "7":
 				{
 					numberPress++;
 					text=text.concat("7");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
 				}break;
 				case "6":
 				{
 					numberPress++;
 					text=text.concat("6");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
 				}break;
 				case "5":
 				{
 					numberPress++;
 					text=text.concat("5");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
 				}break;
 				case "4":
 				{
 					numberPress++;
 					text=text.concat("4");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
 				}break;
 				case "3":
 				{
 					numberPress++;
 					text=text.concat("3");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
 				}break;
 				case "2":
 				{
 					numberPress++;
 					text=text.concat("2");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
 				}break;
 				case "1":
 				{
 					numberPress++;
 					text=text.concat("1");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
 				}break;
 				case "0":
 				{
 					numberPress++;
 					text=text.concat("0");
 					mainOut.textContent=text;
+					numberCollect[nc]=numberCollect[nc].concat(mainOut.textContent);
 				}break;
 			}
 		}
@@ -994,14 +1005,16 @@ function calculatorButtons()
 					else
 					{
 						numberArray[numC]=mainOut.textContent;
-						
+						console.log(numberArray[numC]+" YYYYYYYYYYYYYYYY");
 						if(numC==0)
 						{
-							secondOut.textContent=`${numberArray[numC]} + `
+							secondOut.textContent=numberArray[numC].concat(" +");
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						else
 						{
-							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} + `;
+							secondOut.textContent=secondOut.textContent+" "+numberArray[numC]+" +";
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						mainOut.textContent="";
 						numC++;
@@ -1098,6 +1111,7 @@ function calculatorButtons()
 				}break;
 				case "=":
 				{
+					console.log(secondOut.textContent.length);
 					if(numC>0)
 					{
 						equation=secondOut.textContent.split(" ");
