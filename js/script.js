@@ -1197,10 +1197,12 @@ function calculatorButtons()
 									break;
 								}
 							}
-							for(let i=0;i<parts[i].length;i++)
-							{}
 						}
-						console.log(part1);
+						for(let i=0;i<parts.length;i++)
+						{
+						
+						}
+						//console.log(part1);
 					}
 					if(numC>0)
 					{
