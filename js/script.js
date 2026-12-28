@@ -1201,8 +1201,18 @@ function calculatorButtons()
 							return false
 						}
 						let check=indexCheck(); 
-						let sum=0;
+						let sum=new Array();
 						let start=0;
+						let sC=0;
+						let stop=false
+						let start=false
+						for(let i=0;i<copy.length;i++)
+						{
+							if(copy[i]=="x" || copy[i]=="/" || copy[i]="%")
+							{
+								start=true;
+							}
+						}
 						for(let i=0;i<copy.length;i++) // need to check plus minus sum
 						{
 							if(check==true)
@@ -1211,13 +1221,17 @@ function calculatorButtons()
 								{
 									case "x":
 									{
-										if(start==i)
+										if(start==i)  //
 										{
-											sum=sum*copy[i+1];
+											sum[sC]=sum[sC]*copy[i+1];
+										}
+										else
+										{
+											sC++;
 										}
 										if(start==0)
 										{
-											sum=copy[i-1]*copy[i+1];
+											sum[sC]=copy[i-1]*copy[i+1];
 											start=i;
 										}
 									}break;
@@ -1225,11 +1239,15 @@ function calculatorButtons()
 									{
 										if(start==i)
 										{
-											sum=copy[i-1]/copy[i+1];
+											sum[sC]=copy[i-1]/copy[i+1];
+										}
+										else
+										{
+											sC++;
 										}
 										if(start=0)
 										{
-											sum=copy[i-1]/copy[i+1]
+											sum[sC]=copy[i-1]/copy[i+1]
 											start=i;
 										}
 									}break;
@@ -1237,11 +1255,15 @@ function calculatorButtons()
 									{
 										if(start==i)
 										{
-											sum=copy[i-1]%copy[i+1];
+											sum[sC]=copy[i-1]%copy[i+1];
+										}
+										else
+										{
+											sC++;
 										}
 										if(start=0)
 										{
-											sum=copy[i-1]%copy[i+1]
+											sum[sC]=copy[i-1]%copy[i+1]
 											start=i;
 										}
 									}break;
