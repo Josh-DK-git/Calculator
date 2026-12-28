@@ -1168,20 +1168,42 @@ function calculatorButtons()
 						let parts=new Array();
 						let find=()=>
 						{
-							for(let i=0;i<copy.length;i++)
+							try
 							{
-								if(copy[i]=="x" || copy[i]=="/" || copy[i]=="%")
+								for(let i=0;i<copy.length;i++)
 								{
-									first=i;
-									break;
+									if(copy[i]=="x" || copy[i]=="/" || copy[i]=="%")
+									{
+										first=i;
+										break;
+									}
 								}
+								first--;
+								return first;
 							}
-							first--;
-							return first;
+							catch(err)
+							{
+								return false;
+							}
 						}
 						//1 + 2 x 3 x 4 + 4
 						//first = position 2
-						
+						//first = position 4
+						//cut 2 x 3 and check to see operator... if exist then do
+						if(find()!=false)
+						{
+							parts[0]=copy.slice(find(),find()+3);
+							let before;
+							if(copy.indexOf(parts[0]!=0))
+							{
+								before=copy.slice(0,find());
+								//there could be a minus here
+							}
+						}
+						else
+						{
+							//Just do regular equations
+						}
 					}
 					if(numC>0)
 					{
