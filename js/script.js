@@ -1181,33 +1181,42 @@ function calculatorButtons()
 								if(numberCollect[i]=="-")
 								{
 									ops=-1;
-									if(numberCollect[i+2]!="x" || numberCollect[i+2]!=undefined || numberCollect[i+2]!="/" || numberCollect[i+2]!="%")
+									//console.log(numberCollect[i+1]+"  i-1");
+									if(numberCollect[i+2]=="-")
 									{
+										//console.log(sum2+" SUM2");
 										if(sum2==0)
 										{
 											if(numberCollect[0]=="-" && collected==false)
 											{
-												sum2=ops*(numberCollect[i+1]-numberCollect[i+2])
+												sum2=ops*(numberCollect[i+1]-numberCollect[i+1])
 												collected=true;
 											}
 											else
 											{
-												sum2==numberCollect[i+1]-numberCollect[i+2];
+												sum2=numberCollect[i-1]-numberCollect[i+1];
+												console.log("Calculated 1st instance "+sum2);
 											}
 										}
-										else
+										if(sum2!==0)
 										{
-											sum2=sum2-numberCollect[i+2];
+											sum2=sum2-numberCollect[i+1];
+											console.log("Calculated other instances "+sum2);
 										}
+									}
+									else if(numberCollect[i+2]==undefined)
+									{
+										sum2=sum2-numberCollect[i-1];
+									}
+									else
+									{
+									
 									}
 								}
 								if(numberCollect[1]=="+")
 								{
 									ops=1;
-									if(numberCollect[i+2]!="x" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="/" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="%" && numberCollect[i+2]!=undefined)
-									{
-										sum3=sum3+numberCollect[i+1];
-									}
+									
 								}
 							}
 							else if(a==1)
@@ -1249,7 +1258,7 @@ function calculatorButtons()
 						}
 						let cleanedSums=sum.filter((val)=>{return val!=undefined || val!=null});
 						console.log(cleanedSums);
-						console.log(sum2+" sum2");
+						console.log(sum2+" SUM2");
 						console.log(sum3+" sum3");
 					}
 					if(numC>0)
