@@ -1167,8 +1167,8 @@ function calculatorButtons()
 						let b=0;
 						let c=0;
 						let sum=new Array();
-						let sum2=0;
-						let sum3=0;
+						let sum2=[0,false];
+						let sum3=[0,false];
 						let collected=false;
 						for(let i=1;i<=numberCollect.length-1;i+=2)
 						{
@@ -1185,34 +1185,35 @@ function calculatorButtons()
 									if(numberCollect[i+2]=="-")
 									{
 										//console.log(sum2+" SUM2");
-										if(sum2==0)
+										if(sum2[1]==false)
 										{
+											sum2[1]=true;
 											if(numberCollect[0]=="-" && collected==false)
 											{
-												sum2=ops*(numberCollect[i+1]-numberCollect[i+1])
+												sum2[0]=ops*(numberCollect[i+1]-numberCollect[i+1])
 												collected=true;
 											}
 											else
 											{
-												sum2=numberCollect[i-1]-numberCollect[i+1];
+												sum2[0]=numberCollect[i-1]-numberCollect[i+1];
 												console.log("Calculated 1st instance "+sum2);
 											}
 										}
-										else if(sum2!=0)
+										else if(sum2[1]!=false)
 										{
-											sum2=sum2-numberCollect[i+1];
+											sum2[0]=sum2[0]-numberCollect[i+1];
 											console.log("Calculated other instances "+sum2);
 										}
 									}
 									else if(numberCollect[i+2]==undefined)
 									{
-										if(sum2!=0)
+										if(sum2[0]!=0)
 										{
-											sum2=sum2-numberCollect[i+1];
+											sum2[0]=sum2[0]-numberCollect[i+1];
 										}
 										else
 										{
-											sum2=numberCollect[i-1]-numberCollect[i+1];
+											sum2[0]=numberCollect[i-1]-numberCollect[i+1];
 										}
 									}
 									else if(numberCollect.length<=3)
@@ -1236,7 +1237,7 @@ function calculatorButtons()
 											}
 											else
 											{
-												sum3=Number(numberCollect[i-1)]+Number(numberCollect[i+1]);
+												sum3=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
 												//console.log("Calculated 1st instance "+sum2);
 											}
 										}
@@ -1257,9 +1258,9 @@ function calculatorButtons()
 											sum3=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
 										}
 									}
-									else if(numberCollect.length<=3)
+									else
 									{
-										//sum2=numberCollect[i-1]-numberCollect[i+1];
+										sum3=numberCollect[i-1];
 									}
 								}
 							}
@@ -1302,7 +1303,7 @@ function calculatorButtons()
 						}
 						let cleanedSums=sum.filter((val)=>{return val!=undefined || val!=null});
 						console.log(cleanedSums);
-						console.log(sum2+" SUM2");
+						console.log(sum2[0]+" SUM2");
 						console.log(sum3+" sum3");
 					}
 					if(numC>0)
