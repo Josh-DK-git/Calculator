@@ -1177,7 +1177,7 @@ function calculatorButtons()
 							{
 								a=0;
 								b++;
-															
+								console.log("+ -")							
 								if(numberCollect[i]=="-")
 								{
 									ops=-1;
@@ -1263,7 +1263,7 @@ function calculatorButtons()
 									}
 									else
 									{
-										sum3=numberCollect[i-1];
+										//sum3[0]=numberCollect[i-1];
 									}
 								}
 							}
@@ -1304,10 +1304,21 @@ function calculatorButtons()
 								}
 							}
 						}
-						let cleanedSums=sum.filter((val)=>{return val!=undefined || val!=null});
-						console.log(cleanedSums);
-						console.log(sum2[0]+" SUM2");
-						console.log(sum3+" sum3");
+						secondOut.textContent=secondOut.textContent+" "+mainOut.textContent;
+						let cleanedSums=new Array(); 
+						let reduced=0;
+						try
+						{
+							cleanedSums=sum.filter((val)=>{return val!=undefined || val!=null})
+							reduced=cleanedSums.reduce((a,b)=>{return a+b});
+						}
+						catch(err)
+						{
+						}
+						console.log(sum2[0]+"  This is the minus");
+						console.log(sum3[0]+" This is the plus");
+						let final=sum2[0]+sum3[0]+reduced;
+						mainOut.textContent=final.toString();
 					}
 					if(numC>0)
 					{
