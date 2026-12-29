@@ -1165,6 +1165,7 @@ function calculatorButtons()
 						//The operators will be in cells 1 3 5 7 9 so forth the array will alway be even
 						let a=0;
 						let b=0;
+						let c=0;
 						let sum=new Array();
 						let sum2=new Array();
 						for(let i=1;i<=numberCollect.length-1;i+=2)
@@ -1177,6 +1178,40 @@ function calculatorButtons()
 								if(numberCollect[i]=="-")
 								{
 									ops=-1;
+									if(i==1)
+									{
+										sum2[c]=ops*(numberCollect[i-1]);
+									}
+									else if(numberCollect[i+2]!=undefined)
+									{
+										if(numberCollect[i+2]!="x" || numberCollect[i+2]!="/" || numberCollect[i+2]!="%")
+										{
+											sum2[c]=sum2[c]-numberCollect[i+1];
+										}
+									}
+									else if(numberCollect[i+2]==undefined)
+									{
+										sum2[c]=sum2[c]-numberCollect[i+1];
+									}
+								}
+								if(numberCollect[1]=="+")
+								{
+									ops=1;
+									if(i==1)
+									{
+										sum2[c]=ops*(numberCollect[i-1]);
+									}
+									else if(numberCollect[i+2]!=undefined)
+									{
+										if(numberCollect[i+2]!="x" || numberCollect[i+2]!="/" || numberCollect[i+2]!="%")
+										{
+											sum2[c]=sum2[c]+numberCollect[i+1];
+										}
+									}
+									else if(numberCollect[i+2]==undefined)
+									{
+										sum2[c]=sum2[c]+numberCollect[i+1];
+									}
 								}
 							}
 							else if(a==1)
