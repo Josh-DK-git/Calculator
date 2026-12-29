@@ -1173,7 +1173,7 @@ function calculatorButtons()
 								a=0;
 								b++;
 							}
-							else(a==1)
+							else if(a==1)
 							{
 								switch(numberCollect[i])
 								{
