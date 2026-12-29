@@ -1159,56 +1159,59 @@ function calculatorButtons()
 					numbs.split("");
 					if(numbs.includes(numberCollect[nc]))
 					{
-						//BODMAS times omg 
-						let multipliers=new Array();
-						let division=new Array();
-						let remain=new Array();
-						let copy=numberCollect;
-						let first=0;
-						let parts=new Array();
-						let findPos=()=>
-						{
-							try
-							{
-								for(let i=0;i<copy.length;i++)
-								{
-									if(copy[i]=="x" || copy[i]=="/" || copy[i]=="%")
-									{
-										first=i;
-										break;
-									}
-								}
-								first--;
-								return first;
-							}
-							catch(err)
-							{
-								return false;
-							}
-						}
-						//1 + 2 x 3 x 4 + 4
-						//first = position 2
-						//first = position 4
-						//cut 2 x 3 and check to see operator... if exist then do
-						let indexCheck=()=>
-						{
-							let times=copy.indexOf("x");
-							let div=copy.indexOf("/");
-							let rem=copy.indexOf("%");
-							if(times!=-1 || div!=-1 || rem!=-1)
-							return true;
-							else
-							return false
-						}
-						let check=indexCheck(); 
-						let sum=new Array();
-						let start=0;
-						let sC=0;
-						let stop=false;
-						let countX=0;
-						
-						
+						//1+2+3x4-1x2=
 
+						//The operators will be in cells 1 3 5 7 9 so forth the array will alway be even
+						let a=0;
+						let b=0;
+						let sum=new Array();
+						for(let i=1;i<=numberCollect.length-1;i+=2)
+						{
+							a++;
+							if(numberCollect[i]=="+" || numberCollect[i]=="-")
+							{
+								a=0;
+								b++;
+							}
+							else(a==1)
+							{
+								switch(numberCollect[i])
+								{
+									case "x":
+									{
+										sum[b]=numberCollect[i-1]*numberCollect[i+1];
+									
+									}break;
+									case "/":
+									{
+										sum[b]=numberCollect[i-1]/numberCollect[i+1];
+									}break;
+									case "%":
+									{
+										sum[b]=numberCollect[i-1]%numberCollect[i+1];
+									}break;
+								}
+							}
+							else if(a>0)
+							{
+								switch(numberCollect[i])
+								{
+									case "x":
+									{
+										sum[b]=sum[b]*numberCollect[i+1];
+									
+									}break;
+									case "/":
+									{
+										sum[b]=sum[b]/numberCollect[i+1];
+									}break;
+									case "%":
+									{
+										sum[b]=sum[b]%numberCollect[i+1];
+									}break;
+								}
+							}
+						}
 					}
 					if(numC>0)
 					{
