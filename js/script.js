@@ -1154,12 +1154,11 @@ function calculatorButtons()
 				}break;
 				case "=":
 				{
-					console.log(numberCollect);
 					let numbs="1234567890";
 					numbs.split("");
 					let ops=1;
-					console.log(numberCollect[nc]);
-					if(numbs.includes(numberCollect[nc]))
+					
+					if(typeof numberCollect[nc]!="number")
 					{
 						//1+2+3x4-1x2=
 
