@@ -1158,6 +1158,7 @@ function calculatorButtons()
 					let numbs="1234567890";
 					numbs.split("");
 					let ops=1;
+					console.log(numberCollect[nc]);
 					if(numbs.includes(numberCollect[nc]))
 					{
 						//1+2+3x4-1x2=
@@ -1167,7 +1168,9 @@ function calculatorButtons()
 						let b=0;
 						let c=0;
 						let sum=new Array();
-						let sum2=new Array();
+						let sum2=0;
+						let sum3=0;
+						let collected=false;
 						for(let i=1;i<=numberCollect.length-1;i+=2)
 						{
 							a++;
@@ -1178,39 +1181,32 @@ function calculatorButtons()
 								if(numberCollect[i]=="-")
 								{
 									ops=-1;
-									if(i==1)
+									if(numberCollect[i+2]!="x" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="/" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="%" && numberCollect[i+2]!=undefined)
 									{
-										sum2[c]=ops*(numberCollect[i-1]);
-									}
-									else if(numberCollect[i+2]!=undefined)
-									{
-										if(numberCollect[i+2]!="x" || numberCollect[i+2]!="/" || numberCollect[i+2]!="%")
+										if(sum2==0)
 										{
-											sum2[c]=sum2[c]-numberCollect[i+1];
+											if(numberCollect[0]=="-" && collected==false)
+											{
+												sum2=ops*(numberCollect[i+1]-numberCollect[i+2])
+												collected=true;
+											}
+											else
+											{
+												sum2==numberCollec[i+1]-numberCollect[i+2];
+											}
 										}
-									}
-									else if(numberCollect[i+2]==undefined)
-									{
-										sum2[c]=sum2[c]-numberCollect[i+1];
+										else
+										{
+											sum2=sum2-numberCollect[i+2];
+										}
 									}
 								}
 								if(numberCollect[1]=="+")
 								{
 									ops=1;
-									if(i==1)
+									if(numberCollect[i+2]!="x" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="/" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="%" && numberCollect[i+2]!=undefined)
 									{
-										sum2[c]=ops*(numberCollect[i-1]);
-									}
-									else if(numberCollect[i+2]!=undefined)
-									{
-										if(numberCollect[i+2]!="x" || numberCollect[i+2]!="/" || numberCollect[i+2]!="%")
-										{
-											sum2[c]=sum2[c]+numberCollect[i+1];
-										}
-									}
-									else if(numberCollect[i+2]==undefined)
-									{
-										sum2[c]=sum2[c]+numberCollect[i+1];
+										sum3=sum3+numberCollect[i+1];
 									}
 								}
 							}
@@ -1253,6 +1249,8 @@ function calculatorButtons()
 						}
 						let cleanedSums=sum.filter((val)=>{return val!=undefined || val!=null});
 						console.log(cleanedSums);
+						console.log(sum2+" sum2");
+						console.log(sum3+" sum3");
 					}
 					if(numC>0)
 					{
