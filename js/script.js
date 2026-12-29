@@ -1181,7 +1181,7 @@ function calculatorButtons()
 								if(numberCollect[i]=="-")
 								{
 									ops=-1;
-									if(numberCollect[i+2]!="x" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="/" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="%" && numberCollect[i+2]!=undefined)
+									if(numberCollect[i+2]!="x" || numberCollect[i+2]!=undefined || numberCollect[i+2]!="/" || numberCollect[i+2]!="%")
 									{
 										if(sum2==0)
 										{
@@ -1192,7 +1192,7 @@ function calculatorButtons()
 											}
 											else
 											{
-												sum2==numberCollec[i+1]-numberCollect[i+2];
+												sum2==numberCollect[i+1]-numberCollect[i+2];
 											}
 										}
 										else
