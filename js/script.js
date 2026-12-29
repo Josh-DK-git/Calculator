@@ -1182,7 +1182,7 @@ function calculatorButtons()
 								{
 									ops=-1;
 									//console.log(numberCollect[i+1]+"  i-1");
-									if(numberCollect[i+2]=="-")
+									if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 									{
 										//console.log(sum2+" SUM2");
 										if(sum2[1]==false)
@@ -1207,15 +1207,15 @@ function calculatorButtons()
 									}
 									else if(numberCollect[i+2]==undefined)
 									{
-										if(sum2[1]!=false)
-										{
+										//if(sum2[1]!=false)
+										//{
 											sum2[0]=sum2[0]-numberCollect[i+1];
-										}
-										else
-										{
-											sum2[0]=numberCollect[i-1]-numberCollect[i+1];
-											sum2[1]=true;
-										}
+										//}
+										//else
+										//{
+										//	sum2[0]=numberCollect[i-1]-numberCollect[i+1];
+										//	sum2[1]=true;
+										//}
 									}
 									else if(numberCollect.length<=3)
 									{
@@ -1226,7 +1226,7 @@ function calculatorButtons()
 								{
 									ops=1;
 									//console.log(numberCollect[i+1]+"  i-1");
-									if(numberCollect[i+2]=="+")
+									if(numberCollect[i+2]=="+" || numberCollect[i+2]=="-")
 									{
 										//console.log(sum2+" SUM2");
 										if(sum3[1]==false)
@@ -1251,15 +1251,15 @@ function calculatorButtons()
 									}
 									else if(numberCollect[i+2]==undefined)
 									{
-										if(sum3[1]!=false)
-										{
+									//	if(sum3[1]!=false)
+									//	{
 											sum3[0]=sum3[0]+Number(numberCollect[i+1]);
-										}
-										else
-										{
-											sum3[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
-											sum3[1]=true;
-										}
+									//	}
+									//	else
+									//	{
+									//		sum3[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
+									//		sum3[1]=true;
+									//	}
 									}
 									else
 									{
