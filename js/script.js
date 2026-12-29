@@ -1180,7 +1180,6 @@ function calculatorButtons()
 									case "x":
 									{
 										sum[b]=numberCollect[i-1]*numberCollect[i+1];
-									
 									}break;
 									case "/":
 									{
@@ -1199,7 +1198,6 @@ function calculatorButtons()
 									case "x":
 									{
 										sum[b]=sum[b]*numberCollect[i+1];
-									
 									}break;
 									case "/":
 									{
@@ -1212,6 +1210,7 @@ function calculatorButtons()
 								}
 							}
 						}
+						console.log(sum);
 					}
 					if(numC>0)
 					{
