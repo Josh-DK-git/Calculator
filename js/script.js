@@ -1157,6 +1157,7 @@ function calculatorButtons()
 					console.log(numberCollect);
 					let numbs="1234567890";
 					numbs.split("");
+					let ops=1;
 					if(numbs.includes(numberCollect[nc]))
 					{
 						//1+2+3x4-1x2=
@@ -1165,6 +1166,7 @@ function calculatorButtons()
 						let a=0;
 						let b=0;
 						let sum=new Array();
+						let sum2=new Array();
 						for(let i=1;i<=numberCollect.length-1;i+=2)
 						{
 							a++;
@@ -1172,6 +1174,10 @@ function calculatorButtons()
 							{
 								a=0;
 								b++;
+								if(numberCollect[i]=="-")
+								{
+									ops=-1;
+								}
 							}
 							else if(a==1)
 							{
@@ -1179,15 +1185,15 @@ function calculatorButtons()
 								{
 									case "x":
 									{
-										sum[b]=numberCollect[i-1]*numberCollect[i+1];
+										sum[b]=ops*(numberCollect[i-1]*numberCollect[i+1]);
 									}break;
 									case "/":
 									{
-										sum[b]=numberCollect[i-1]/numberCollect[i+1];
+										sum[b]=ops*(numberCollect[i-1]/numberCollect[i+1]);
 									}break;
 									case "%":
 									{
-										sum[b]=numberCollect[i-1]%numberCollect[i+1];
+										sum[b]=ops*(numberCollect[i-1]%numberCollect[i+1]);
 									}break;
 								}
 							}
