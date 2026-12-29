@@ -1204,13 +1204,33 @@ function calculatorButtons()
 						let sum=new Array();
 						let start=0;
 						let sC=0;
-						let stop=false
-						let start=false
+						let stop=false;
+					
+						let countX=0;
 						for(let i=0;i<copy.length;i++)
 						{
-							if(copy[i]=="x" || copy[i]=="/" || copy[i]="%")
+							switch(copy[i])
 							{
-								start=true;
+								case "x":
+								{
+									
+								}break;
+								case "/":
+								{
+								
+								}break;
+								case "%":
+								{
+								
+								}break;
+								case "+":
+								{
+
+								}break;
+								case "-":
+								{
+
+								}break;
 							}
 						}
 						for(let i=0;i<copy.length;i++) // need to check plus minus sum
