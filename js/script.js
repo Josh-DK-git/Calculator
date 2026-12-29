@@ -1177,6 +1177,7 @@ function calculatorButtons()
 							{
 								a=0;
 								b++;
+															
 								if(numberCollect[i]=="-")
 								{
 									ops=-1;
@@ -1222,11 +1223,45 @@ function calculatorButtons()
 								if(numberCollect[i]=="+")
 								{
 									ops=1;
-									if(numberCollect[i+2]!="x" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="/" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="%" && numberCollect[i+2]!=undefined)
+									//console.log(numberCollect[i+1]+"  i-1");
+									if(numberCollect[i+2]=="+")
 									{
-										sum3=sum3+numberCollect[i+1];
+										//console.log(sum2+" SUM2");
+										if(sum3==0)
+										{
+											if(numberCollect[0]=="+" && collected==false)
+											{
+												sum3=ops*(Number(numberCollect[i+1])-Number(numberCollect[i+1]))
+												collected=true;
+											}
+											else
+											{
+												sum3=Number(numberCollect[i-1)]+Number(numberCollect[i+1]);
+												//console.log("Calculated 1st instance "+sum2);
+											}
+										}
+										else if(sum3!=0)
+										{
+											sum3=sum3+Number(numberCollect[i+1]);
+											//console.log("Calculated other instances "+sum2);
+										}
 									}
-								}console.log("SSSSSSSSSSSSSSSSSSSSSSSSSSSS "+sum2);
+									else if(numberCollect[i+2]==undefined)
+									{
+										if(sum3!=0)
+										{
+											sum3=sum3+Number(numberCollect[i+1]);
+										}
+										else
+										{
+											sum3=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
+										}
+									}
+									else if(numberCollect.length<=3)
+									{
+										//sum2=numberCollect[i-1]-numberCollect[i+1];
+									}
+								}
 							}
 							else if(a==1)
 							{
