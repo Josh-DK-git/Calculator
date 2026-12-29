@@ -1198,7 +1198,7 @@ function calculatorButtons()
 												console.log("Calculated 1st instance "+sum2);
 											}
 										}
-										if(sum2!==0)
+										else if(sum2!=0)
 										{
 											sum2=sum2-numberCollect[i+1];
 											console.log("Calculated other instances "+sum2);
@@ -1206,18 +1206,28 @@ function calculatorButtons()
 									}
 									else if(numberCollect[i+2]==undefined)
 									{
-										sum2=sum2-numberCollect[i-1];
+										if(sum2!=0)
+										{
+											sum2=sum2-numberCollect[i+1];
+										}
+										else
+										{
+											sum2=numberCollect[i-1]-numberCollect[i+1];
+										}
 									}
-									else
+									else if(numberCollect.length<=3)
 									{
-									
+										//sum2=numberCollect[i-1]-numberCollect[i+1];
 									}
 								}
-								if(numberCollect[1]=="+")
+								if(numberCollect[i]=="+")
 								{
 									ops=1;
-									
-								}
+									if(numberCollect[i+2]!="x" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="/" && numberCollect[i+2]!=undefined || numberCollect[i+2]!="%" && numberCollect[i+2]!=undefined)
+									{
+										sum3=sum3+numberCollect[i+1];
+									}
+								}console.log("SSSSSSSSSSSSSSSSSSSSSSSSSSSS "+sum2);
 							}
 							else if(a==1)
 							{
