@@ -1205,91 +1205,10 @@ function calculatorButtons()
 						let start=0;
 						let sC=0;
 						let stop=false;
-					
 						let countX=0;
-						for(let i=0;i<copy.length;i++)
-						{
-							switch(copy[i])
-							{
-								case "x":
-								{
-									
-								}break;
-								case "/":
-								{
-								
-								}break;
-								case "%":
-								{
-								
-								}break;
-								case "+":
-								{
+						
+						
 
-								}break;
-								case "-":
-								{
-
-								}break;
-							}
-						}
-						for(let i=0;i<copy.length;i++) // need to check plus minus sum
-						{
-							if(check==true)
-							{
-								switch(copy[i])
-								{
-									case "x":
-									{
-										if(start==i)  //
-										{
-											sum[sC]=sum[sC]*copy[i+1];
-										}
-										else
-										{
-											sC++;
-										}
-										if(start==0)
-										{
-											sum[sC]=copy[i-1]*copy[i+1];
-											start=i;
-										}
-									}break;
-									case "/":
-									{
-										if(start==i)
-										{
-											sum[sC]=copy[i-1]/copy[i+1];
-										}
-										else
-										{
-											sC++;
-										}
-										if(start=0)
-										{
-											sum[sC]=copy[i-1]/copy[i+1]
-											start=i;
-										}
-									}break;
-									case "%":
-									{
-										if(start==i)
-										{
-											sum[sC]=copy[i-1]%copy[i+1];
-										}
-										else
-										{
-											sC++;
-										}
-										if(start=0)
-										{
-											sum[sC]=copy[i-1]%copy[i+1]
-											start=i;
-										}
-									}break;
-								}
-							}
-						}
 					}
 					if(numC>0)
 					{
