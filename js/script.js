@@ -1210,7 +1210,8 @@ function calculatorButtons()
 								}
 							}
 						}
-						console.log(sum);
+						let cleanedSums=sum.filter((val)=>{return val!=undefined || val!=null});
+						console.log(cleanedSums);
 					}
 					if(numC>0)
 					{
