@@ -1203,7 +1203,7 @@ function calculatorButtons()
 						let collected=false;
 						let copy=numberCollect;
 						let loopEnter=true;
-						if(numberCopy.length<=3)
+						if(numberCopy.length<=4)
 						{
 							loopEnter=false;
 						}
@@ -1402,32 +1402,35 @@ function calculatorButtons()
 						}
 						if(loopEnter==false)
 						{
+							//console.log("Entered the loopEnter condition");
 							for(let i=0;i<numberCopy.length;i++)
 							{
 								if(numberCopy[0]=="-" && i==0)
 								{
 									sum2[0]=-1*(Number(numberCopy[i+1]));
 								}
-								else if(numberCopy[i]=="+" && i!=0 && numberCopy[0]=="-")
+								else if(numberCopy[i]=="+" && i!=0)
 								{
+									console.log("Entered the + condition");
 									if(numberCopy[0]!="-")
 									{
 										sum2[0]=Number(numberCopy[i-1])+Number(numberCopy[i+1]);
 									}
-									else if(i>2)
+									else
 									{
 										sum2[0]=sum2[0]+Number(numberCopy[i+1])
 									}
 								}
 								else if(numberCopy[i]=="-" && i!=0)
 								{
+									console.log("Entered the minus loop");
 									if(numberCopy[0]!="-")
 									{
 										sum2[0]=Number(numberCopy[i-1])-Number(numberCopy[i+1])
 									}
-									else if(i>2)
+									else
 									{
-										sum2[0]=sum2[0]+Number(numberCopy[i+1])
+										sum2[0]=sum2[0]-Number(numberCopy[i+1])
 									}
 								}
 							}
