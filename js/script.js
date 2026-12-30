@@ -20,6 +20,7 @@ let outputSwi=false;
 let operatorSwi=0;
 let mainArray=new Array();
 let next=0;
+let equalsPressed=false;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -926,6 +927,12 @@ function calculatorButtons()
 			{
 				case "9":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+						console.log("PRESSED")
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("9");
@@ -938,6 +945,11 @@ function calculatorButtons()
 				}break;
 				case "8":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("8");
@@ -949,6 +961,11 @@ function calculatorButtons()
 				}break;
 				case "7":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("7");
@@ -960,6 +977,11 @@ function calculatorButtons()
 				}break;
 				case "6":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("6");
@@ -971,6 +993,11 @@ function calculatorButtons()
 				}break;
 				case "5":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("5");
@@ -982,6 +1009,11 @@ function calculatorButtons()
 				}break;
 				case "4":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("4");
@@ -993,6 +1025,11 @@ function calculatorButtons()
 				}break;
 				case "3":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("3");
@@ -1004,6 +1041,11 @@ function calculatorButtons()
 				}break;
 				case "2":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("2");
@@ -1015,6 +1057,11 @@ function calculatorButtons()
 				}break;
 				case "1":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("1");
@@ -1026,6 +1073,11 @@ function calculatorButtons()
 				}break;
 				case "0":
 				{
+					if(equalsPressed==true)
+					{
+						mainOut.textContent="";
+						equalsPressed=false;
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("0");
@@ -1186,6 +1238,7 @@ function calculatorButtons()
 				}break;
 				case "=":
 				{
+					equalsPressed=true;
 					let numbs="1234567890";
 					numbs.split("");
 					let ops=1;
@@ -1464,13 +1517,13 @@ function calculatorButtons()
 						console.log(sum3[0]+" SUM3");
 						console.log(sum2[0]+" SUM2");
 						let final=Number(sum2[0])+reduced+Number(sum3[0])+Number(sum4);
-						//mainOut.textContent=final.toString();
+						mainOut.textContent=final.toString();
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 					}
 					if(numC>0)
 					{
 					}
-					mainOut.textContent="";
+					//mainOut.textContent="";
 					mainArray[next]=numberCollect;
 					next++;
 					nc=0;
