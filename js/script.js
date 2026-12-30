@@ -1404,7 +1404,7 @@ function calculatorButtons()
 									if(numberCollect[0]!="-")
 										sum2[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
 									else
-										sum2[0]=-1*(NumberCollect[i-1]+Number(numberCollect[i+1]);
+										sum2[0]=-1*(NumberCollect[i-1])+Number(numberCollect[i+1]);
 								}
 								else
 								{
