@@ -1397,7 +1397,7 @@ function calculatorButtons()
 									}
 								}
 							}
-							else if(numberCollect.length<=4 && numberCollect.length!>2)
+							else if(numberCollect.length<=4 && numberCollect.length>2)
 							{
 								if(numberCollect[i]=="+")
 								{
