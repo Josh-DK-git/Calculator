@@ -1197,16 +1197,19 @@ function calculatorButtons()
 									if(numberCollect[i-1]==undefined && numberCollect[i+2]!="x" && numberCollect[i+2]!="/" && numberCollect[i+2]!="%")
 									{
 										sum4=ops*(numberCollect[i+1]);
-										console.log("HHHHH")
+										//console.log("HHHHH")
+										// -1+2+3 checks for - infront if !=-1x2
 									}
 									if(numberCollect[i-2]=="+" && numberCollect[i+2]==undefined)
 									{
 										sum4=ops*(numberCollect[i+1]);
-										console.log("VVVVVVVV");
+										console.log("VVVVVVVV "+sum4);
+										// +1-1= 
+				//I dont know why i wrote this condition "+" to me should be "-" not sure if that is a error or intentional
 									}
 									if(numberCollect[i-2]!="-" && numberCollect[i]=="-" && numberCollect[i+2]==undefined)
 									{
-										numberCollect[i+1]=ops*(numberCollect[i+1]);
+										//numberCollect[i+1]=ops*(numberCollect[i+1]);
 										console.log(numberCollect[i+1]+" HELLO");
 									}
 									if(numberCollect[i+2]=="-" && numberCollect[i-1]!==undefined || numberCollect[i+2]=="+" && numberCollect[i-1]!=undefined)
@@ -1234,17 +1237,24 @@ function calculatorButtons()
 									}
 									else if(numberCollect[i+2]==undefined) //Testing to see if this works properly
 									{
+										console.log("TESTING");
 										if(sum2[1]!=false || numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
 										{
+											
 											sum2[0]=sum2[0]-numberCollect[i+1];
+											console.log("TESTING 1");
+											console.log(-numberCollect[i+1]);
+											console.log(sum2[0]);
 										}
 										else if(numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
 										{
 											sum2[0]=numberCollect[i-1]-numberCollect[i+1];
 											sum2[1]=true;
+											console.log("Testing 2");
 										}
 										else if(numberCollect[i-2]!="-" || numberCollect[i-2]!="+")
 										{
+											console.log("Testing 3")
 											if(sum2[0]==0)
 											{
 												sum2[0]=numberCollect[i+1];
