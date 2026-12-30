@@ -1357,11 +1357,11 @@ function calculatorButtons()
 									//console.log(numberCollect[i+1]+"  i-1");
 									if(numberCollect[i-1]==undefined && numberCollect[i+2]!="x" && numberCollect[i+2]!="/" && numberCollect[i+2]!="%")
 									{
-										numberCollect[i+1]=ops*(numberCollect[i+1]);
+										sum4=ops*(numberCollect[i+1]);
 										console.log("HHHHH")
 										// -1+2+3 checks for - infront if !=-1x2
 									}
-									if(numberCollect[i-2]=="+" && numberCollect[i+2]==undefined)
+									if(numberCollect[i-2]=="-" && numberCollect[i+2]==undefined)
 									{
 										//sum4=ops*(numberCollect[i+1]);
 										console.log("VVVVVVVV "+sum4);
