@@ -1197,11 +1197,17 @@ function calculatorButtons()
 									if(numberCollect[i-1]==undefined && numberCollect[i+2]!="x" && numberCollect[i+2]!="/" && numberCollect[i+2]!="%")
 									{
 										sum4=ops*(numberCollect[i+1]);
+										console.log("HHHHH")
+									}
+									if(numberCollect[i-2]=="+" && numberCollect[i+2]==undefined)
+									{
+										sum4=ops*(numberCollect[i+1]);
+										console.log("VVVVVVVV");
 									}
 									if(numberCollect[i-2]!="-" && numberCollect[i]=="-" && numberCollect[i+2]==undefined)
 									{
 										numberCollect[i+1]=ops*(numberCollect[i+1]);
-										//console.log(numberCollect[i+1]+" HELLO");
+										console.log(numberCollect[i+1]+" HELLO");
 									}
 									if(numberCollect[i+2]=="-" && numberCollect[i-1]!==undefined || numberCollect[i+2]=="+" && numberCollect[i-1]!=undefined)
 									{
