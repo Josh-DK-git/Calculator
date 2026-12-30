@@ -1202,13 +1202,13 @@ function calculatorButtons()
 											else
 											{
 												sum2[0]=numberCollect[i-1]-numberCollect[i+1];
-												console.log("Calculated 1st instance "+sum2);
+												console.log("Calculated 1st instance "+sum2[0]);
 											}
 										}
 										else if(sum2[1]!=false)
 										{
 											sum2[0]=sum2[0]-numberCollect[i+1];
-											console.log("Calculated other instances "+sum2);
+											console.log("Calculated other instances "+sum2[0]);
 										}
 									}
 									else if(numberCollect[i+2]==undefined) //Testing to see if this works properly
@@ -1243,6 +1243,13 @@ function calculatorButtons()
 								if(numberCollect[i]=="+")
 								{
 									ops=1;
+									if(numberCollect[i-2]==undefined)
+									{
+										if(numberCollect[i+2]=="x" || numberCollect[i+2]=="/" || numberCollect[i+2]=="%")
+										{
+											sum3[0]=numberCollect[i-1];
+										}
+									}
 									//console.log(numberCollect[i+1]+"  i-1");
 									if(numberCollect[i+2]=="+" || numberCollect[i+2]=="-")
 									{
@@ -1346,7 +1353,7 @@ function calculatorButtons()
 						}
 						console.log(sum2[0]+"  This is the minus");
 						//console.log(sum3[0]+" This is the plus");
-						let final=Number(sum2[0])+reduced;
+						let final=Number(sum2[0])+reduced+Number(sum3[0]);
 						mainOut.textContent=final.toString();
 					}
 					if(numC>0)
