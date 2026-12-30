@@ -931,7 +931,8 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
-						console.log("PRESSED")
+						console.log(mainOut.textContent+" mainOut.textContent");
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -949,6 +950,7 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -965,6 +967,7 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -981,6 +984,7 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -997,6 +1001,7 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1013,6 +1018,7 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1029,6 +1035,7 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1045,6 +1052,7 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1061,6 +1069,7 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1077,6 +1086,7 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
