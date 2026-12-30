@@ -1187,7 +1187,7 @@ function calculatorButtons()
 					let numbs="1234567890";
 					numbs.split("");
 					let ops=1;
-					numberCollect=numberCollect.filter((val)=>{return val!=undefined});
+					let numberCopy=numberCollect.filter((val)=>{return val!=undefined});
 					if(typeof numberCollect[nc]!="number")
 					{
 						//1+2+3x4-1x2=
@@ -1203,7 +1203,7 @@ function calculatorButtons()
 						let collected=false;
 						let copy=numberCollect;
 						let loopEnter=true;
-						if(numberCollect.length<=3)
+						if(numberCopy.length<=3)
 						{
 							loopEnter=false;
 						}
@@ -1397,38 +1397,40 @@ function calculatorButtons()
 									}
 								}
 							}
-							else if(numberCollect.length<=4 && numberCollect.length>2)
+							//console.log(numberCollect.length+" JJJJJJJJJJJJJJJ");
+							//console.log(numberCollect);
+						}
+						if(loopEnter==false)
+						{
+							for(let i=0;i<numberCopy.length;i++)
 							{
-								if(numberCollect[i]=="+")
+								if(numberCopy[0]=="-" && i==0)
 								{
-									if(numberCollect[0]!="-")
-										sum2[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
-									else
-										sum2[0]=-1*(NumberCollect[i-1])+Number(numberCollect[i+1]);
+									sum2[0]=-1*(Number(numberCopy[i+1]));
 								}
-								else
+								else if(numberCopy[i]=="+" && i!=0 && numberCopy[0]=="-")
 								{
-									if(numberCollect[0]!="-")
+									if(numberCopy[0]!="-")
 									{
-										sum2[0]=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
+										sum2[0]=Number(numberCopy[i-1])+Number(numberCopy[i+1]);
 									}
-									else
+									else if(i>2)
 									{
-										sum2[0]=-1*(Number(numberCollect[i-1])-Number(numberCollect[i+1]));
+										sum2[0]=sum2[0]+Number(numberCopy[i+1])
+									}
+								}
+								else if(numberCopy[i]=="-" && i!=0)
+								{
+									if(numberCopy[0]!="-")
+									{
+										sum2[0]=Number(numberCopy[i-1])-Number(numberCopy[i+1])
+									}
+									else if(i>2)
+									{
+										sum2[0]=sum2[0]+Number(numberCopy[i+1])
 									}
 								}
 							}
-							else if(numberCollect.length<=2)
-							{
-								if(numberCollect[0]=="-")
-									sum2[0]=-1*(Number(numberCollect[i+1]));
-								else
-									sum2[0]=Number(numberCollect[i]);
-								console.log(numberCollect[i]);
-								console.log(sum2[0]+" SSSSSSSSSSSSSSSSSSSSSSSSS");
-							}
-							console.log(numberCollect.length+" JJJJJJJJJJJJJJJ");
-							console.log(numberCollect);
 						}
 						secondOut.textContent=secondOut.textContent+" "+mainOut.textContent;
 						let cleanedSums=new Array(); 
