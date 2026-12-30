@@ -932,6 +932,7 @@ function calculatorButtons()
 					numberCollect[nc]=`9`;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}9`;
+					console.log(numberCollect[nc]);
 				}break;
 				case "8":
 				{
@@ -1042,6 +1043,7 @@ function calculatorButtons()
 						text=text.concat(".");
 						mainOut.textContent=text;
 						numberCollect[nc]=`${numberCollect[nc]}.`
+						console.log(numberCollect[nc]);
 					}
 				}
 			}
