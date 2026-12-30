@@ -18,6 +18,8 @@ let nc=0;
 let equation=new Array();
 let outputSwi=false;
 let operatorSwi=0;
+let mainArray=new Array();
+let next=0;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -1403,34 +1405,44 @@ function calculatorButtons()
 						if(loopEnter==false)
 						{
 							//console.log("Entered the loopEnter condition");
-							for(let i=0;i<numberCopy.length;i++)
+							if(numberCopy.length<=2)
 							{
-								if(numberCopy[0]=="-" && i==0)
+								if(numberCopy[0]=="-")
+									sum2[0]=-1*(Number(numberCopy[1]));
+								else
+									sum2[0]=Number(numberCopy[0]);
+							}
+							else
+							{
+								for(let i=0;i<numberCopy.length;i++)
 								{
-									sum2[0]=-1*(Number(numberCopy[i+1]));
-								}
-								else if(numberCopy[i]=="+" && i!=0)
-								{
-									console.log("Entered the + condition");
-									if(numberCopy[0]!="-")
+									if(numberCopy[0]=="-" && i==0)
 									{
-										sum2[0]=Number(numberCopy[i-1])+Number(numberCopy[i+1]);
+										sum2[0]=-1*(Number(numberCopy[i+1]));
 									}
-									else
+									else if(numberCopy[i]=="+" && i!=0)
 									{
-										sum2[0]=sum2[0]+Number(numberCopy[i+1])
+										console.log("Entered the + condition");
+										if(numberCopy[0]!="-")
+										{
+											sum2[0]=Number(numberCopy[i-1])+Number(numberCopy[i+1]);
+										}
+										else
+										{
+											sum2[0]=sum2[0]+Number(numberCopy[i+1])
+										}
 									}
-								}
-								else if(numberCopy[i]=="-" && i!=0)
-								{
-									console.log("Entered the minus loop");
-									if(numberCopy[0]!="-")
+									else if(numberCopy[i]=="-" && i!=0)
 									{
-										sum2[0]=Number(numberCopy[i-1])-Number(numberCopy[i+1])
-									}
-									else
-									{
-										sum2[0]=sum2[0]-Number(numberCopy[i+1])
+										console.log("Entered the minus loop");
+										if(numberCopy[0]!="-")
+										{
+											sum2[0]=Number(numberCopy[i-1])-Number(numberCopy[i+1])
+										}
+										else
+										{
+											sum2[0]=sum2[0]-Number(numberCopy[i+1])
+										}
 									}
 								}
 							}
@@ -1452,11 +1464,20 @@ function calculatorButtons()
 						console.log(sum3[0]+" SUM3");
 						console.log(sum2[0]+" SUM2");
 						let final=Number(sum2[0])+reduced+Number(sum3[0])+Number(sum4);
-						mainOut.textContent=final.toString();
+						//mainOut.textContent=final.toString();
+						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 					}
 					if(numC>0)
 					{
 					}
+					mainOut.textContent="";
+					mainArray[next]=numberCollect;
+					next++;
+					nc=0;
+					for(let i=0;i<numberCollect.length;i++)
+					{
+						numberCollect[i]="";
+					} //The great reset
 				}
 			}
 	});
