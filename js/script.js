@@ -16,7 +16,7 @@ let numberArray=new Array();
 let numC=0;
 let nc=0;
 let equation=new Array();
-
+let outputSwi=false;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -923,6 +923,7 @@ function calculatorButtons()
 			{
 				case "9":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("9");
 					mainOut.textContent=text;
@@ -933,6 +934,7 @@ function calculatorButtons()
 				}break;
 				case "8":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("8");
 					mainOut.textContent=text;
@@ -943,6 +945,7 @@ function calculatorButtons()
 				}break;
 				case "7":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("7");
 					mainOut.textContent=text;
@@ -953,6 +956,7 @@ function calculatorButtons()
 				}break;
 				case "6":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("6");
 					mainOut.textContent=text;
@@ -963,6 +967,7 @@ function calculatorButtons()
 				}break;
 				case "5":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("5");
 					mainOut.textContent=text;
@@ -973,6 +978,7 @@ function calculatorButtons()
 				}break;
 				case "4":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("4");
 					mainOut.textContent=text;
@@ -983,6 +989,7 @@ function calculatorButtons()
 				}break;
 				case "3":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("3");
 					mainOut.textContent=text;
@@ -993,6 +1000,7 @@ function calculatorButtons()
 				}break;
 				case "2":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("2");
 					mainOut.textContent=text;
@@ -1003,6 +1011,7 @@ function calculatorButtons()
 				}break;
 				case "1":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("1");
 					mainOut.textContent=text;
@@ -1013,6 +1022,7 @@ function calculatorButtons()
 				}break;
 				case "0":
 				{
+					outputSwi=true;
 					numberPress++;
 					text=text.concat("0");
 					mainOut.textContent=text;
@@ -1133,7 +1143,7 @@ function calculatorButtons()
 					if(mainOut.textContent=="")
 					{
 					}
-					else
+					else if(outputSwi==false)
 					{
 						nc++;
 						numberCollect[nc]="%";
