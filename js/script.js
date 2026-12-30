@@ -1170,6 +1170,8 @@ function calculatorButtons()
 						let sum2=[0,false];
 						let sum3=[0,false];
 						let collected=false;
+						let copy=numberCollect;
+
 						for(let i=1;i<=numberCollect.length-1;i+=2)
 						{
 							a++;
@@ -1177,7 +1179,6 @@ function calculatorButtons()
 							{
 								a=0;
 								b++;
-								console.log("+ -")							
 								if(numberCollect[i]=="-")
 								{
 									ops=-1;
@@ -1205,22 +1206,34 @@ function calculatorButtons()
 											console.log("Calculated other instances "+sum2);
 										}
 									}
-									else if(numberCollect[i+2]==undefined)
+									else if(numberCollect[i+2]==undefined) //Testing to see if this works properly
 									{
-										//if(sum2[1]!=false)
-										//{
+										if(sum2[1]!=false || numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
+										{
 											sum2[0]=sum2[0]-numberCollect[i+1];
-										//}
-										//else
-										//{
-										//	sum2[0]=numberCollect[i-1]-numberCollect[i+1];
-										//	sum2[1]=true;
-										//}
+										}
+										else if(numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
+										{
+											sum2[0]=numberCollect[i-1]-numberCollect[i+1];
+											sum2[1]=true;
+										}
+										else if(numberCollect[i-2]!="-" || numberCollect[i-2]!="+")
+										{
+											if(sum2[0]==0)
+											{
+												sum2[0]=numberCollect[i+1];
+											}
+											else
+											{
+												sum2[0]=sum2[0]-numberCollect[i+1];
+											}
+										}
 									}
 									else if(numberCollect.length<=3)
 									{
 										//sum2=numberCollect[i-1]-numberCollect[i+1];
 									}
+									i=i;
 								}
 								if(numberCollect[i]=="+")
 								{
@@ -1229,37 +1242,48 @@ function calculatorButtons()
 									if(numberCollect[i+2]=="+" || numberCollect[i+2]=="-")
 									{
 										//console.log(sum2+" SUM2");
-										if(sum3[1]==false)
+										if(sum2[1]==false)
 										{
-											sum3[1]=true;
+											sum2[1]=true;
 											if(numberCollect[0]=="+" && collected==false)
 											{
-												sum3[0]=ops*(Number(numberCollect[i+1])-Number(numberCollect[i+1]))
+												sum2[0]=ops*(Number(numberCollect[i+1])-Number(numberCollect[i+1]))
 												collected=true;
 											}
 											else
 											{
-												sum3[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
+												sum2[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
 												//console.log("Calculated 1st instance "+sum2);
 											}
 										}
-										else if(sum3[0]!=false)
+										else if(sum2[0]!=false)
 										{
-											sum3[0]=sum3[0]+Number(numberCollect[i+1]);
+											sum2[0]=sum2[0]+Number(numberCollect[i+1]);
 											//console.log("Calculated other instances "+sum2);
 										}
 									}
-									else if(numberCollect[i+2]==undefined)
+									else if(numberCollect[i+2]==undefined) //Testing to see if this works properly
 									{
-									//	if(sum3[1]!=false)
-									//	{
-											sum3[0]=sum3[0]+Number(numberCollect[i+1]);
-									//	}
-									//	else
-									//	{
-									//		sum3[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
-									//		sum3[1]=true;
-									//	}
+										if(sum2[1]!=false || numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
+										{
+											sum2[0]=sum2[0]+numberCollect[i+1];
+										}
+										else if(numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
+										{
+											sum2[0]=numberCollect[i-1]+numberCollect[i+1];
+											sum2[1]=true;
+										}
+										else if(numberCollect[i-2]!="-" || numberCollect[i-2]!="+")
+										{
+											if(sum2[0]==0)
+											{
+												sum2[0]=numberCollect[i+1];
+											}
+											else
+											{
+												sum2[0]=sum2[0]-numberCollect[i+1];
+											}
+										}
 									}
 									else
 									{
@@ -1316,8 +1340,8 @@ function calculatorButtons()
 						{
 						}
 						console.log(sum2[0]+"  This is the minus");
-						console.log(sum3[0]+" This is the plus");
-						let final=sum2[0]+sum3[0]+reduced;
+						//console.log(sum3[0]+" This is the plus");
+						let final=Number(sum2[0])+reduced;
 						mainOut.textContent=final.toString();
 					}
 					if(numC>0)
