@@ -1196,20 +1196,20 @@ function calculatorButtons()
 									//console.log(numberCollect[i+1]+"  i-1");
 									if(numberCollect[i-1]==undefined && numberCollect[i+2]!="x" && numberCollect[i+2]!="/" && numberCollect[i+2]!="%")
 									{
-										sum4=ops*(numberCollect[i+1]);
-										//console.log("HHHHH")
+										numberCollect[i+1]=ops*(numberCollect[i+1]);
+										console.log("HHHHH")
 										// -1+2+3 checks for - infront if !=-1x2
 									}
 									if(numberCollect[i-2]=="+" && numberCollect[i+2]==undefined)
 									{
-										sum4=ops*(numberCollect[i+1]);
+										//sum4=ops*(numberCollect[i+1]);
 										console.log("VVVVVVVV "+sum4);
 										// +1-1= 
 				//I dont know why i wrote this condition "+" to me should be "-" not sure if that is a error or intentional
 									}
 									if(numberCollect[i-2]!="-" && numberCollect[i]=="-" && numberCollect[i+2]==undefined)
 									{
-										//numberCollect[i+1]=ops*(numberCollect[i+1]);
+										numberCollect[i+1]=ops*(numberCollect[i+1]);
 										console.log(numberCollect[i+1]+" HELLO");
 									}
 									if(numberCollect[i+2]=="-" && numberCollect[i-1]!==undefined || numberCollect[i+2]=="+" && numberCollect[i-1]!=undefined)
@@ -1384,6 +1384,9 @@ function calculatorButtons()
 						}
 						console.log(sum2[0]+"  This is the minus");
 						//console.log(sum3[0]+" This is the plus");
+						console.log(sum4+" SUM4");
+						console.log(sum3[0]+" SUM3");
+						console.log(sum2[0]+" SUM2");
 						let final=Number(sum2[0])+reduced+Number(sum3[0])+Number(sum4);
 						mainOut.textContent=final.toString();
 					}
