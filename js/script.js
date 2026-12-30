@@ -1285,7 +1285,7 @@ function calculatorButtons()
 									if(numberCollect[i+2]=="+" || numberCollect[i+2]=="-")
 									{
 										//console.log(sum2+" SUM2");
-										if(sum2[1]==false)
+										if(sum2[1]==false) //the error could be here
 										{
 											sum2[1]=true;
 											if(numberCollect[0]=="+" && collected==false)
@@ -1309,7 +1309,7 @@ function calculatorButtons()
 									{
 										if(sum2[1]!=false || numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
 										{
-											sum2[0]=sum2[0]+numberCollect[i+1];
+											sum2[0]=sum2[0]+Number(numberCollect[i+1]);
 										}
 										else if(numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
 										{
