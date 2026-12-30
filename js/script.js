@@ -1424,6 +1424,7 @@ function calculatorButtons()
 									sum2[0]=-1*(Number(numberCollect[i+1]));
 								else
 									sum2[0]=Number(numberCollect[i]);
+								console.log(sum2[0]);
 							}
 						}
 						secondOut.textContent=secondOut.textContent+" "+mainOut.textContent;
