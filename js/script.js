@@ -1034,7 +1034,7 @@ function calculatorButtons()
 				}break;
 				case ".":
 				{
-					if(ouputSwi==true && operatorSwi<1)
+					if(outputSwi==true && operatorSwi<1)
 					{
 						operatorSwi++;
 						outputSwi=false;
