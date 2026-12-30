@@ -1187,7 +1187,7 @@ function calculatorButtons()
 					let numbs="1234567890";
 					numbs.split("");
 					let ops=1;
-					
+					numberCollect=numberCollect.filter((val)=>{return val!=undefined});
 					if(typeof numberCollect[nc]!="number")
 					{
 						//1+2+3x4-1x2=
@@ -1424,8 +1424,11 @@ function calculatorButtons()
 									sum2[0]=-1*(Number(numberCollect[i+1]));
 								else
 									sum2[0]=Number(numberCollect[i]);
-								console.log(sum2[0]);
+								console.log(numberCollect[i]);
+								console.log(sum2[0]+" SSSSSSSSSSSSSSSSSSSSSSSSS");
 							}
+							console.log(numberCollect.length+" JJJJJJJJJJJJJJJ");
+							console.log(numberCollect);
 						}
 						secondOut.textContent=secondOut.textContent+" "+mainOut.textContent;
 						let cleanedSums=new Array(); 
