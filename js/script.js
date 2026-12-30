@@ -1183,6 +1183,11 @@ function calculatorButtons()
 								{
 									ops=-1;
 									//console.log(numberCollect[i+1]+"  i-1");
+									if(numberCollect[i-2]!="-" && numberCollect[i]=="-" && numberCollect[i+2]==undefined)
+									{
+										numberCollect[i+1]=ops*(numberCollect[i+1]);
+										console.log(numberCollect[i+1]+" HELLO");
+									}
 									if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 									{
 										//console.log(sum2+" SUM2");
@@ -1191,7 +1196,7 @@ function calculatorButtons()
 											sum2[1]=true;
 											if(numberCollect[0]=="-" && collected==false)
 											{
-												sum2[0]=ops*(numberCollect[i+1]-numberCollect[i+1])
+												sum2[0]=ops*(numberCollect[i-1]-numberCollect[i+1])
 												collected=true;
 											}
 											else
