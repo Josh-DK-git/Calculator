@@ -1081,12 +1081,12 @@ function calculatorButtons()
 				}break;
 				case "times":
 				{
-					
 					if(mainOut.textContent=="")
 					{
 					}
-					else
+					else if(outputSwi==true)
 					{
+						
 						nc++;
 						numberCollect[nc]="x";
 						nc++;
@@ -1109,7 +1109,7 @@ function calculatorButtons()
 					if(mainOut.textContent=="")
 					{
 					}
-					else
+					else if(outputSwi==true)
 					{
 						nc++;
 						numberCollect[nc]="/";
@@ -1184,14 +1184,14 @@ function calculatorButtons()
 								{
 									ops=-1;
 									//console.log(numberCollect[i+1]+"  i-1");
-									if(numberCollect[i-1]==undefined)
+									if(numberCollect[i-1]==undefined && numberCollect[i+2]!="x" && numberCollect[i+2]!="/" && numberCollect[i+2]!="%")
 									{
 										sum4=ops*(numberCollect[i+1]);
 									}
 									if(numberCollect[i-2]!="-" && numberCollect[i]=="-" && numberCollect[i+2]==undefined)
 									{
 										numberCollect[i+1]=ops*(numberCollect[i+1]);
-										console.log(numberCollect[i+1]+" HELLO");
+										//console.log(numberCollect[i+1]+" HELLO");
 									}
 									if(numberCollect[i+2]=="-" && numberCollect[i-1]!==undefined || numberCollect[i+2]=="+" && numberCollect[i-1]!=undefined)
 									{
@@ -1207,13 +1207,13 @@ function calculatorButtons()
 											else
 											{
 												sum2[0]=numberCollect[i-1]-numberCollect[i+1];
-												console.log("Calculated 1st instance "+sum2[0]);
+												//console.log("Calculated 1st instance "+sum2[0]);
 											}
 										}
 										else if(sum2[1]!=false)
 										{
 											sum2[0]=sum2[0]-numberCollect[i+1];
-											console.log("Calculated other instances "+sum2[0]);
+											//console.log("Calculated other instances "+sum2[0]);
 										}
 									}
 									else if(numberCollect[i+2]==undefined) //Testing to see if this works properly
