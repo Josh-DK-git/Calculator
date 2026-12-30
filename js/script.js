@@ -17,6 +17,7 @@ let numC=0;
 let nc=0;
 let equation=new Array();
 let outputSwi=false;
+let operatorSwi=0;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -1031,6 +1032,18 @@ function calculatorButtons()
 					else
 					numberCollect[nc]=`${numberCollect[nc]}0`;
 				}break;
+				case ".":
+				{
+					if(ouputSwi==true && operatorSwi<1)
+					{
+						operatorSwi++;
+						outputSwi=false;
+						numberPress++;
+						text=text.concat(".");
+						mainOut.textContent=text;
+						numberCollect[nc]=`${numberCollect[nc]}.`
+					}
+				}
 			}
 		}
 		//console.log(e.target.id+" IIIIIIIIIIIIIIIIIIIDDDDDDDDDDDDDDD");	
@@ -1040,6 +1053,7 @@ function calculatorButtons()
 				{
 					//console.log(text.textContent+"         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII")
 					//console.log(numberCollect);
+					operatorSwi=0;
 					if(mainOut.textContent=="")
 					{
 					}
@@ -1067,6 +1081,7 @@ function calculatorButtons()
 				}break;
 				case "minus":
 				{
+					operatorSwi=0;
 					if(mainOut.textContent=="")
 					{
 					}
@@ -1091,6 +1106,7 @@ function calculatorButtons()
 				}break;
 				case "times":
 				{
+					operatorSwi=0;
 					if(mainOut.textContent=="")
 					{
 					}
@@ -1116,6 +1132,7 @@ function calculatorButtons()
 				}break;
 				case "divide":
 				{
+					operatorSwi=0;
 					if(mainOut.textContent=="")
 					{
 					}
@@ -1140,6 +1157,7 @@ function calculatorButtons()
 				}break;
 				case "remainder":
 				{
+					operatorSwi=0;
 					if(mainOut.textContent=="")
 					{
 					}
