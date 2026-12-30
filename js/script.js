@@ -933,6 +933,7 @@ function calculatorButtons()
 						equalsPressed=false;
 						console.log(mainOut.textContent+" mainOut.textContent");
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -951,6 +952,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -968,6 +970,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -985,6 +988,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1002,6 +1006,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1019,6 +1024,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1036,6 +1042,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1053,6 +1060,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1070,6 +1078,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1087,6 +1096,7 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
