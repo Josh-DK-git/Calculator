@@ -1412,6 +1412,7 @@ function calculatorButtons()
 				}break;
 				case "=":
 				{
+					
 					equalsPressed=true;
 					swapOut=true;
 					let numbs="1234567890";
@@ -1660,7 +1661,7 @@ function calculatorButtons()
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 						mainArray[next]=numberCollect;
 						ansArray[ansC]=final;
-					
+						
 						let negs=[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10];
 						for(let i=0;i<mainArray[next].length;i++)
 						{
@@ -1672,8 +1673,8 @@ function calculatorButtons()
 						ansC++;
 						next++;
 						// point1
-						//console.log(mainArray[next]);
-						//console.log(ansArray[ansC]);
+						console.log(mainArray+" mainArray");
+						console.log(ansArray+" ansArray");
 					}
 					if(numC>0)
 					{
