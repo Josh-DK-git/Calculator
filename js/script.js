@@ -1174,7 +1174,7 @@ function calculatorButtons()
 						nc++;
 						numberCollect[nc]="+";
 						nc++;
-						secondOut.textContent=ansArray.concat(" +");
+						secondOut.textContent=ansArray[ansC].concat(" +");
 						numC++;
 						numberPress=0;
 					}
