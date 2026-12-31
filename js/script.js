@@ -930,6 +930,7 @@ function calculatorButtons()
 			{
 				case "9":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -950,6 +951,7 @@ function calculatorButtons()
 				}break;
 				case "8":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -968,6 +970,7 @@ function calculatorButtons()
 				}break;
 				case "7":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -986,6 +989,7 @@ function calculatorButtons()
 				}break;
 				case "6":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1004,6 +1008,7 @@ function calculatorButtons()
 				}break;
 				case "5":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1022,6 +1027,7 @@ function calculatorButtons()
 				}break;
 				case "4":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1040,6 +1046,7 @@ function calculatorButtons()
 				}break;
 				case "3":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1058,6 +1065,7 @@ function calculatorButtons()
 				}break;
 				case "2":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1076,6 +1084,7 @@ function calculatorButtons()
 				}break;
 				case "1":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1160,22 +1169,12 @@ function calculatorButtons()
 					}
 					else if(swapOut==true)
 					{
+						numC=0;
+						numberCollect[nc]=ansArray[ansC];
 						nc++;
 						numberCollect[nc]="+";
 						nc++;
-						numberArray[numC]=mainOut.textContent;
-						console.log(numberArray[numC]+" YYYYYYYYYYYYYYYY");
-						if(numC==0)
-						{
-							secondOut.textContent=ansArray.concat(" +");
-							//console.log("SECOND "+secondOut.textContent.length);
-						}
-						else
-						{
-							secondOut.textContent=secondOut.textContent+" "+numberArray[numC]+" +";
-							//console.log("SECOND "+secondOut.textContent.length);
-						}
-						mainOut.textContent="";
+						secondOut.textContent=ansArray.concat(" +");
 						numC++;
 						numberPress=0;
 					}
@@ -1559,6 +1558,8 @@ function calculatorButtons()
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 						mainArray[next]=numberCollect;
 						ansArray[ansC]=final;
+						ansC++;
+						next++;
 						let negs=[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10];
 						for(let i=0;i<mainArray[next].length;i++)
 						{
@@ -1570,8 +1571,6 @@ function calculatorButtons()
 						// point1
 						//console.log(mainArray[next]);
 						//console.log(ansArray[ansC]);
-						ansC++;
-						next++;
 					}
 					if(numC>0)
 					{
