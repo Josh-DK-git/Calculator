@@ -1143,6 +1143,7 @@ function calculatorButtons()
 					//console.log(text.textContent+"         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII")
 					//console.log(numberCollect);
 					operatorSwi=0;
+					console.log(swapOut+" SWAPOUT Value");
 					if(mainOut.textContent=="")
 					{
 					}
@@ -1170,11 +1171,13 @@ function calculatorButtons()
 					else if(swapOut==true)
 					{
 						numC=0;
-						numberCollect[nc]=ansArray[ansC];
+						numberCollect[nc]=ansArray[ansC-1];
 						nc++;
 						numberCollect[nc]="+";
 						nc++;
-						secondOut.textContent=ansArray[ansC].concat(" +");
+						let val=ansArray[ansC-1];
+						console.log(val);
+						secondOut.textContent=val.toString().concat(" +");
 						numC++;
 						numberPress=0;
 					}
