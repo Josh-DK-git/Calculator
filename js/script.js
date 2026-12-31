@@ -1558,8 +1558,7 @@ function calculatorButtons()
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 						mainArray[next]=numberCollect;
 						ansArray[ansC]=final;
-						ansC++;
-						next++;
+					
 						let negs=[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10];
 						for(let i=0;i<mainArray[next].length;i++)
 						{
@@ -1568,6 +1567,8 @@ function calculatorButtons()
 								mainArray[next][i]=(-1*(mainArray[next][i])).toString();
 							}
 						}
+						ansC++;
+						next++;
 						// point1
 						//console.log(mainArray[next]);
 						//console.log(ansArray[ansC]);
