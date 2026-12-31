@@ -22,6 +22,7 @@ let mainArray=new Array();
 let next=0;
 let equalsPressed=false;
 let ansArray=new Array();
+let ansC=0;
 let swapOut=0;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
@@ -1546,22 +1547,34 @@ function calculatorButtons()
 						catch(err)
 						{
 						}
-						console.log(sum2[0]+"  This is the minus");
+						//console.log(sum2[0]+"  This is the minus");
 						//console.log(sum3[0]+" This is the plus");
-						console.log(sum4+" SUM4");
-						console.log(sum3[0]+" SUM3");
-						console.log(sum2[0]+" SUM2");
-						console.log(reduced+" ggggggg");
+						//console.log(sum4+" SUM4");
+						//console.log(sum3[0]+" SUM3");
+						//console.log(sum2[0]+" SUM2");
+						//console.log(reduced+" ggggggg");
 						let final=Number(sum2[0])+reduced+Number(sum3[0])+Number(sum4);
 						mainOut.textContent=final.toString();
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
+						mainArray[next]=numberCollect;
+						ansArray[ansC]=final;
+						let negs=[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10];
+						for(let i=0;i<mainArray[next].length;i++)
+						{
+							if(mainArray[next][i]<0)
+							{
+								mainArray[next][i]=(-1*(mainArray[next][i])).toString();
+							}
+						}
+						console.log(mainArray[next]);
+						console.log(ansArray[ansC]);
+						ansC++;
+						next++;
 					}
 					if(numC>0)
 					{
 					}
 					//mainOut.textContent="";
-					mainArray[next]=numberCollect;
-					next++;
 					nc=0;
 					for(let i=0;i<numberCollect.length;i++)
 					{
