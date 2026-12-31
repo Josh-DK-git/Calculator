@@ -1281,7 +1281,7 @@ function calculatorButtons()
 						numberCollect[nc]="-";
 						nc++;
 						let val=ansArray[ansC-1];
-						console.log(val);
+						console.log(val+"  MINUSVAL");
 						secondOut.textContent=val.toString().concat(" -");
 						numC++;
 						numberPress=0;
@@ -1319,7 +1319,7 @@ function calculatorButtons()
 						numC=0;
 						numberCollect[nc]=ansArray[ansC-1];
 						nc++;
-						numberCollect[nc]="+";
+						numberCollect[nc]="x";
 						nc++;
 						let val=ansArray[ansC-1];
 						console.log(val);
