@@ -1094,6 +1094,7 @@ function calculatorButtons()
 				}break;
 				case "0":
 				{
+					swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1566,8 +1567,9 @@ function calculatorButtons()
 								mainArray[next][i]=(-1*(mainArray[next][i])).toString();
 							}
 						}
-						console.log(mainArray[next]);
-						console.log(ansArray[ansC]);
+						// point1
+						//console.log(mainArray[next]);
+						//console.log(ansArray[ansC]);
 						ansC++;
 						next++;
 					}
