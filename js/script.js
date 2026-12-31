@@ -1211,6 +1211,7 @@ function calculatorButtons()
 					}
 					else if(swapOut==false)
 					{
+						if(numberPress!=0)
 						nc++;
 						numberCollect[nc]="+";
 						nc++;
@@ -1253,6 +1254,7 @@ function calculatorButtons()
 					}
 					else if(swapOut==false)
 					{
+						if(numberPress!=0)
 						nc++;
 						numberCollect[nc]="-";
 						nc++;
@@ -1445,7 +1447,7 @@ function calculatorButtons()
 								{
 									ops=-1;
 									//console.log(numberCollect[i+1]+"  i-1");
-									if(numberCollect[i-1]==undefined && numberCollect[i+2]=="x" && numberCollect[i+2]=="/" && numberCollect[i+2]=="%")
+									if(numberCollect[0]=="-" && numberCollect[i+2]=="x" && numberCollect[i+2]=="/" && numberCollect[i+2]=="%")
 									{
 										sum4=sum4+ops*(numberCollect[i+1]);
 										console.log("HHHHH")
