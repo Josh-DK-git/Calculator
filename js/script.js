@@ -935,9 +935,15 @@ function calculatorButtons()
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
-						console.log(mainOut.textContent+" mainOut.textContent");
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapout=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -957,7 +963,14 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapout=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -976,7 +989,14 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapout=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -995,7 +1015,14 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapout=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1014,7 +1041,14 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapout=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1033,7 +1067,14 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapout=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1052,7 +1093,14 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapout=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1071,7 +1119,14 @@ function calculatorButtons()
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapout=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1084,13 +1139,20 @@ function calculatorButtons()
 				}break;
 				case "1":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapout=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1185,45 +1247,42 @@ function calculatorButtons()
 				case "minus":
 				{
 					operatorSwi=0;
+					console.log(swapOut+" sssssssssssssaaaaaaaaaaaaaaaa");
 					if(mainOut.textContent=="")
 					{
 					}
-					else if(outputSwi=true)
+					else if(swapOut==false)
 					{
 						nc++;
 						numberCollect[nc]="-";
 						nc++;
 						numberArray[numC]=mainOut.textContent;
+						console.log(numberArray[numC]+" YYYYYYYYYYYYYYYY");
 						if(numC==0)
 						{
-							secondOut.textContent=`${numberArray[numC]} - `
+							secondOut.textContent=numberArray[numC].concat(" -");
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						else
 						{
-							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} - `;
+							secondOut.textContent=secondOut.textContent+" "+numberArray[numC]+" -";
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						mainOut.textContent="";
 						numC++;
 						numberPress=0;
 					}
-					if(swapOut==true)
+					else if(swapOut==true)
 					{
+						console.log("SWAAAAAPOUT");
+						numC=0;
+						numberCollect[nc]=ansArray[ansC-1];
 						nc++;
-						numberCollect[nc]="+";
+						numberCollect[nc]="-";
 						nc++;
-						numberArray[numC]=mainOut.textContent;
-						console.log(numberArray[numC]+" YYYYYYYYYYYYYYYY");
-						if(numC==0)
-						{
-							secondOut.textContent=ansArray.concat(" +");
-							//console.log("SECOND "+secondOut.textContent.length);
-						}
-						else
-						{
-							secondOut.textContent=secondOut.textContent+" "+numberArray[numC]+" +";
-							//console.log("SECOND "+secondOut.textContent.length);
-						}
-						mainOut.textContent="";
+						let val=ansArray[ansC-1];
+						console.log(val);
+						secondOut.textContent=val.toString().concat(" -");
 						numC++;
 						numberPress=0;
 					}
@@ -1234,20 +1293,22 @@ function calculatorButtons()
 					if(mainOut.textContent=="")
 					{
 					}
-					else if(outputSwi==true)
+					else if(swapOut==false)
 					{
-						
 						nc++;
 						numberCollect[nc]="x";
 						nc++;
 						numberArray[numC]=mainOut.textContent;
+						console.log(numberArray[numC]+" YYYYYYYYYYYYYYYY");
 						if(numC==0)
 						{
-							secondOut.textContent=`${numberArray[numC]} x `
+							secondOut.textContent=numberArray[numC].concat(" x");
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						else
 						{
-							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} x `;
+							secondOut.textContent=secondOut.textContent+" "+numberArray[numC]+" x";
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						mainOut.textContent="";
 						numC++;
@@ -1255,22 +1316,14 @@ function calculatorButtons()
 					}
 					else if(swapOut==true)
 					{
+						numC=0;
+						numberCollect[nc]=ansArray[ansC-1];
 						nc++;
 						numberCollect[nc]="+";
 						nc++;
-						numberArray[numC]=mainOut.textContent;
-						console.log(numberArray[numC]+" YYYYYYYYYYYYYYYY");
-						if(numC==0)
-						{
-							secondOut.textContent=ansArray.concat(" +");
-							//console.log("SECOND "+secondOut.textContent.length);
-						}
-						else
-						{
-							secondOut.textContent=secondOut.textContent+" "+numberArray[numC]+" +";
-							//console.log("SECOND "+secondOut.textContent.length);
-						}
-						mainOut.textContent="";
+						let val=ansArray[ansC-1];
+						console.log(val);
+						secondOut.textContent=val.toString().concat(" x");
 						numC++;
 						numberPress=0;
 					}
@@ -1281,21 +1334,37 @@ function calculatorButtons()
 					if(mainOut.textContent=="")
 					{
 					}
-					else if(outputSwi==true)
+					else if(swapOut==false)
 					{
 						nc++;
 						numberCollect[nc]="/";
 						nc++;
 						numberArray[numC]=mainOut.textContent;
+						console.log(numberArray[numC]+" YYYYYYYYYYYYYYYY");
 						if(numC==0)
 						{
-							secondOut.textContent=`${numberArray[numC]} / `
+							secondOut.textContent=numberArray[numC].concat(" /");
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						else
 						{
-							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} / `;
+							secondOut.textContent=secondOut.textContent+" "+numberArray[numC]+" /";
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						mainOut.textContent="";
+						numC++;
+						numberPress=0;
+					}
+					else if(swapOut==true)
+					{
+						numC=0;
+						numberCollect[nc]=ansArray[ansC-1];
+						nc++;
+						numberCollect[nc]="/";
+						nc++;
+						let val=ansArray[ansC-1];
+						console.log(val);
+						secondOut.textContent=val.toString().concat(" /");
 						numC++;
 						numberPress=0;
 					}
@@ -1306,21 +1375,37 @@ function calculatorButtons()
 					if(mainOut.textContent=="")
 					{
 					}
-					else if(outputSwi==false)
+					else if(swapOut==false)
 					{
 						nc++;
 						numberCollect[nc]="%";
 						nc++;
 						numberArray[numC]=mainOut.textContent;
+						console.log(numberArray[numC]+" YYYYYYYYYYYYYYYY");
 						if(numC==0)
 						{
-							secondOut.textContent=`${numberArray[numC]} % `
+							secondOut.textContent=numberArray[numC].concat(" %");
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						else
 						{
-							secondOut.textContent=`${secondOut.textContent}  ${numberArray[numC]} % `;
+							secondOut.textContent=secondOut.textContent+" "+numberArray[numC]+" %";
+							//console.log("SECOND "+secondOut.textContent.length);
 						}
 						mainOut.textContent="";
+						numC++;
+						numberPress=0;
+					}
+					else if(swapOut==true)
+					{
+						numC=0;
+						numberCollect[nc]=ansArray[ansC-1];
+						nc++;
+						numberCollect[nc]="%";
+						nc++;
+						let val=ansArray[ansC-1];
+						console.log(val);
+						secondOut.textContent=val.toString().concat(" %");
 						numC++;
 						numberPress=0;
 					}
