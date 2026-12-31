@@ -930,7 +930,7 @@ function calculatorButtons()
 			{
 				case "9":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -938,11 +938,11 @@ function calculatorButtons()
 						text="";
 						if(swapOut==true)
 						{
-							swapout=false;
+							swapOut=false;
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
 					}
 					outputSwi=true;
@@ -957,7 +957,7 @@ function calculatorButtons()
 				}break;
 				case "8":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -965,11 +965,11 @@ function calculatorButtons()
 						text="";
 						if(swapOut==true)
 						{
-							swapout=false;
+							swapOut=false;
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
 					}
 					outputSwi=true;
@@ -983,7 +983,7 @@ function calculatorButtons()
 				}break;
 				case "7":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -991,11 +991,11 @@ function calculatorButtons()
 						text="";
 						if(swapOut==true)
 						{
-							swapout=false;
+							swapOut=false;
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
 					}
 					outputSwi=true;
@@ -1009,7 +1009,7 @@ function calculatorButtons()
 				}break;
 				case "6":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1017,11 +1017,11 @@ function calculatorButtons()
 						text="";
 						if(swapOut==true)
 						{
-							swapout=false;
+							swapOut=false;
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
 					}
 					outputSwi=true;
@@ -1035,7 +1035,7 @@ function calculatorButtons()
 				}break;
 				case "5":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1043,11 +1043,11 @@ function calculatorButtons()
 						text="";
 						if(swapOut==true)
 						{
-							swapout=false;
+							swapOut=false;
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
 					}
 					outputSwi=true;
@@ -1061,7 +1061,7 @@ function calculatorButtons()
 				}break;
 				case "4":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1069,11 +1069,11 @@ function calculatorButtons()
 						text="";
 						if(swapOut==true)
 						{
-							swapout=false;
+							swapOut=false;
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
 					}
 					outputSwi=true;
@@ -1087,7 +1087,7 @@ function calculatorButtons()
 				}break;
 				case "3":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1095,11 +1095,11 @@ function calculatorButtons()
 						text="";
 						if(swapOut==true)
 						{
-							swapout=false;
+							swapOut=false;
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
 					}
 					outputSwi=true;
@@ -1113,7 +1113,7 @@ function calculatorButtons()
 				}break;
 				case "2":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
@@ -1121,11 +1121,11 @@ function calculatorButtons()
 						text="";
 						if(swapOut==true)
 						{
-							swapout=false;
+							swapOut=false;
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
 					}
 					outputSwi=true;
@@ -1147,12 +1147,16 @@ function calculatorButtons()
 						text="";
 						if(swapOut==true)
 						{
-							swapout=false;
+							swapOut=false;
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
+					}
+					else
+					{
+						//swapout=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1165,13 +1169,20 @@ function calculatorButtons()
 				}break;
 				case "0":
 				{
-					swapOut=false;
+					//swapOut=false;
 					if(equalsPressed==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
 						text="";
-						secondOut.textContent="";
+						if(swapOut==true)
+						{
+							swapOut=false;
+						}
+						else
+						{
+							secondOut.textContent="";
+						}
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1254,7 +1265,7 @@ function calculatorButtons()
 					}
 					else if(swapOut==false)
 					{
-						if(numberPress!=0)
+						//if(numberPress!=0)
 						nc++;
 						numberCollect[nc]="-";
 						nc++;
@@ -1292,11 +1303,13 @@ function calculatorButtons()
 				case "times":
 				{
 					operatorSwi=0;
+					console.log(swapOut+" sssssssssssssaaaaaaaaaaaaaaaa");
 					if(mainOut.textContent=="")
 					{
 					}
 					else if(swapOut==false)
 					{
+						//if(numberPress!=0)
 						nc++;
 						numberCollect[nc]="x";
 						nc++;
@@ -1318,13 +1331,14 @@ function calculatorButtons()
 					}
 					else if(swapOut==true)
 					{
+						console.log("SWAAAAAPOUT");
 						numC=0;
 						numberCollect[nc]=ansArray[ansC-1];
 						nc++;
 						numberCollect[nc]="x";
 						nc++;
 						let val=ansArray[ansC-1];
-						console.log(val);
+						console.log(val+"  MINUSVAL");
 						secondOut.textContent=val.toString().concat(" x");
 						numC++;
 						numberPress=0;
@@ -1414,6 +1428,7 @@ function calculatorButtons()
 				}break;
 				case "=":
 				{
+					//if(equalsPressed==true && swapOut==true)
 					
 					equalsPressed=true;
 					swapOut=true;
@@ -1447,7 +1462,7 @@ function calculatorButtons()
 								{
 									ops=-1;
 									//console.log(numberCollect[i+1]+"  i-1");
-									if(numberCollect[0]=="-" && numberCollect[i+2]=="x" && numberCollect[i+2]=="/" && numberCollect[i+2]=="%")
+									if(numberCollect[i-1]==undefined && numberCollect[i+2]=="x" && numberCollect[i+2]=="/" && numberCollect[i+2]=="%")
 									{
 										sum4=sum4+ops*(numberCollect[i+1]);
 										console.log("HHHHH")
