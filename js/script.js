@@ -931,6 +931,8 @@ function calculatorButtons()
 	left.addEventListener("click",()=>
 	{
 		mainOut.textContent=mainArray;
+		console.log(mainArray);
+		console.log(next+" next");
 	});
 	right.addEventListener("click",()=>
 	{
@@ -1775,7 +1777,7 @@ function calculatorButtons()
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 						mainArray[next]=numberCollect;
 						ansArray[ansC]=final;
-						
+						console.log("MAINARRAY "+mainArray[next]);
 						let negs=[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10];
 						for(let i=0;i<mainArray[next].length;i++)
 						{
