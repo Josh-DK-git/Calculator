@@ -1219,6 +1219,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
