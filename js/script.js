@@ -24,6 +24,7 @@ let equalsPressed=false;
 let ansArray=new Array();
 let ansC=0;
 let swapOut=false;
+let resetBttn=false;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -949,6 +950,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -981,6 +983,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1012,6 +1015,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1043,6 +1047,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1074,6 +1079,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1105,6 +1111,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1136,6 +1143,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1167,6 +1175,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1198,6 +1207,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1229,6 +1239,7 @@ function calculatorButtons()
 					{
 						secondOut.textContent="";
 						text="";
+						equalsPressed=false;
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1576,6 +1587,7 @@ function calculatorButtons()
 												else if(numberCollect[i-2]=="x" || numberCollect[i-2]=="/" || numberCollect[i-2]=="%")
 												{
 													sum4=-1*(Number(numberCollect[i+1]));
+													consol.log("IM SO TIRED OF THIS CALCULATOR");
 												}
 											}
 											else
@@ -1585,9 +1597,14 @@ function calculatorButtons()
 													sum4=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
 													console.log("HIDING OVER HERE");
 												}
-												else if(numberCollect[i-2]=="x" || numberCollect[i-2]=="/" || numberCollect[i-2]=="%")
+												else if(numberCollect[i-2]=="x"  || numberCollect[i-2]=="/" || numberCollect[i-2]=="%")
 												{
-													sum4=-1*(Number(numberCollect[i+1]));
+													if(numberCollect[i+2]!="x" && numberCollect[i+2]!="/" && numberCollect[i+2]!="%")
+													{
+														sum4=-1*(Number(numberCollect[i+1]));
+														console.log(numberCollect[i+2]);
+														console.log("HOPEFULLY THIS WILL BE THE END");
+													}
 												}
 											}
 										}
@@ -1614,7 +1631,10 @@ function calculatorButtons()
 												}
 												else if(numberCollect[i-2]=="x" || numberCollect[i-2]=="/" || numberCollect[i-2]=="%")
 												{
-													sum4=(Number(numberCollect[i+1]));
+													if(numberCollect[i+2]!="x" && numberCollect[i+2]!="/" && numberCollect[i+2]!="%")
+													{
+														sum4=(Number(numberCollect[i+1]));
+													}
 												}
 											}
 											console.log(sum4+" test3");
@@ -1754,7 +1774,28 @@ function calculatorButtons()
 					{
 						numberCollect[i]="";
 					} //The great reset
-				}
+				}break;
+				case "Reset":
+				{
+					if(resetBttn==false && mainOut.textContent!="")
+					{
+						resetBttn=true;
+						mainOut.textContent="";
+					}
+					else if(mainOut.textContent=="")
+					{
+						secondOut.textContent="";
+						resetBttn=false;
+					}
+				}break;
+				case "M+":
+				{
+				
+				}break;
+				case "M-":
+				{
+				
+				}break;
 			}
 	});
 }
