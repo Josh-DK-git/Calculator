@@ -945,6 +945,10 @@ function calculatorButtons()
 							//secondOut.textContent="";
 						}
 					}
+					if(equalsPressed==true && swapOut==false)
+					{
+						secondOut.textContent="";
+					}
 					outputSwi=true;
 					numberPress++;
 					text=text.concat("9");
@@ -1430,16 +1434,16 @@ function calculatorButtons()
 				{
 					//if(equalsPressed==true && swapOut==true)
 					
-					equalsPressed=true;
+					//equalsPressed=true;
 					swapOut=true;
 					let numbs="1234567890";
 					numbs.split("");
 					let ops=1;
 					let numberCopy=numberCollect.filter((val)=>{return val!=undefined});
-					if(typeof numberCollect[nc]!="number")
+					if(typeof numberCollect[nc]!="number" && equalsPressed==false)
 					{
 						//1+2+3x4-1x2=
-
+						equalsPressed=true;
 						//The operators will be in cells 1 3 5 7 9 so forth the array will alway be even
 						let a=0;
 						let b=0;
