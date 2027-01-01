@@ -1600,6 +1600,10 @@ function calculatorButtons()
 													sum4=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
 													console.log("OVER HERE");
 												}
+												else if(numberCollect[i-2]=="x" || numberCollect[i-2]=="/" || numberCollect[i-2]=="%")
+												{
+													sum4=(Number(numberCollect[i+1]));
+												}
 											}
 											else
 											{
@@ -1607,6 +1611,10 @@ function calculatorButtons()
 												{
 													sum4=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
 													console.log("OR OVER HERE");
+												}
+												else if(numberCollect[i-2]=="x" || numberCollect[i-2]=="/" || numberCollect[i-2]=="%")
+												{
+													sum4=(Number(numberCollect[i+1]));
 												}
 											}
 											console.log(sum4+" test3");
