@@ -1686,7 +1686,7 @@ function calculatorButtons()
 						//console.log(reduced+" ggggggg");
 						console.log("SUM4 - "+sum4);
 						console.log("SUM5 + "+sum5);
-						let final=reduced+Number(sum4)+lastNumber+firstNumber+Number(sum5);
+						let final=reduced+Number(sum4)
 						mainOut.textContent=final.toString();
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 						mainArray[next]=numberCollect;
