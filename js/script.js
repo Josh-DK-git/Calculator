@@ -948,6 +948,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -979,6 +980,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1009,6 +1011,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1039,6 +1042,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1069,6 +1073,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1099,6 +1104,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1129,6 +1135,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1159,6 +1166,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1189,6 +1197,7 @@ function calculatorButtons()
 					if(equalsPressed==true && swapOut==false)
 					{
 						secondOut.textContent="";
+						text="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1522,6 +1531,7 @@ function calculatorButtons()
 						let sum2=[0,false];
 						let sum3=[0,false];
 						let sum4=0;
+						let sum5=0;
 						let collected=false;
 						let copy=numberCollect;
 						let loopEnter=false;
@@ -1551,7 +1561,7 @@ function calculatorButtons()
 									}
 									if(numberCollect[i-2]!="-" && numberCollect[i]=="-" && numberCollect[i+2]==undefined)
 									{
-										numberCollect[i+1]=ops*(numberCollect[i+1]);
+										//sum5=ops*(numberCollect[i+1]);
 										console.log(numberCollect[i+1]+" HELLO");
 									}
 									if(numberCollect[i+2]=="-" && numberCollect[i-1]!==undefined || numberCollect[i+2]=="+" && numberCollect[i-1]!=undefined)
@@ -1594,25 +1604,26 @@ function calculatorButtons()
 											sum2[1]=true;
 											console.log("Testing 2");
 										}
-										else if(numberCollect[i-2]!="-" || numberCollect[i-2]!="+")
-										{
-											console.log("Testing 3")
-											if(sum2[0]==0)
-											{
-												if(numberCollect.length<=3)
-												{
-													sum2[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
-												}
-												else
-												{
-													sum2[0]=numberCollect[i+1];
-												}
-											}
-											else
-											{
-												sum2[0]=sum2[0]-numberCollect[i+1];
-											}
-										}
+										//else if(numberCollect[i-2]!="-" || numberCollect[i-2]!="+")
+										//{
+										//	console.log("Testing 3 "+numberCollect[i+1]);
+										//	if(sum2[0]==0)
+										//	{
+										//		if(numberCollect.length<=3)
+										//		{
+										//			sum2[0]=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
+										//		}
+										//		else
+										//		{
+										//			sum2[0]=-1*(Number(numberCollect[i+1]));
+										//		}
+										//	}
+										//	else
+										//	{
+										//		sum2[0]=sum2[0]-numberCollect[i+1];
+										//	}
+										//	console.log(sum2[0]+" SUM2");
+										//}
 									}
 									else if(numberCollect.length<=3)
 									{
@@ -1747,7 +1758,11 @@ function calculatorButtons()
 						//console.log(sum3[0]+" SUM3");
 						//console.log(sum2[0]+" SUM2");
 						//console.log(reduced+" ggggggg");
-						let final=Number(sum2[0])+reduced+Number(sum3[0])+Number(sum4);
+						console.log(sum5);
+						console.log(sum4);
+						console.log(sum3[0]);
+						console.log(sum2[0]);
+						let final=Number(sum2[0])+reduced+Number(sum3[0])+Number(sum4)+Number(sum5);
 						mainOut.textContent=final.toString();
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 						mainArray[next]=numberCollect;
