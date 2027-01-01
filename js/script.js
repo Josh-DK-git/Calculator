@@ -1549,11 +1549,12 @@ function calculatorButtons()
 								b++;
 								if(numberCollect[i]=="-")
 								{
+									ops=-1;
 									if(numberCollect[i+2]=="-")
 									{
 										if(sum4==0)
 										{
-											if(i==1 && numberCollect[i+2]!="x" && numberCollect[i+2]!="/" && numberCollect[i+2]!="%")
+											if(i==1)
 											{
 												sum4=-1*(Number(numberCollect[i-1]))-Number(numberCollect[i+1]);
 											}
@@ -1564,15 +1565,32 @@ function calculatorButtons()
 										}
 										else
 										{
-											
+											sum4=sum4-Number(numberCollect[i+1])
+										}
+									}
+									if(numberCollect[i+2]!="-" && numberCollect[i+2]!=undefined)
+									{
+										if(sum4==0)
+										{
+											if(i==1)
+											{
+												sum4=-1*(Number(numberCollect[i+1]))
+											}
+											else
+											{
+												sum4=Number(numberCollect[i+1]);
+											}
+										}
+										else
+										{
+											sum4=Number(numberCollect[i+1]);
 										}
 									}
 								}
 								if(numberCollect[i]=="+")
 								{
-									//if()
-									//{
-									//}
+									ops=1;
+									
 								}
 							}
 							else if(a==1)
@@ -1636,7 +1654,7 @@ function calculatorButtons()
 						console.log(sum4);
 						console.log(sum3[0]);
 						console.log(sum2[0]);
-						let final=Number(sum2[0])+reduced+Number(sum3[0])+Number(sum4)+Number(sum5);
+						let final=reduced+Number(sum4);
 						mainOut.textContent=final.toString();
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 						mainArray[next]=numberCollect;
