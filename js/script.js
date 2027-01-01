@@ -921,6 +921,29 @@ function calculatorButtons()
 	let mainOut=document.querySelector(".mainOut");
 	let secondOut=document.querySelector(".secondOut");
 	let history=document.querySelector(".history");
+
+
+	let left=document.getElementById("left");
+	let right=document.getElementById("right");
+	let up=document.getElementById("up");
+	let down=document.getElementById("down");
+
+	left.addEventListener("click",()=>
+	{
+		mainOut.textContent=mainArray;
+	});
+	right.addEventListener("click",()=>
+	{
+	
+	});
+	up.addEventListener("click",()=>
+	{
+	
+	});
+	down.addEventListener("click",()=>
+	{
+	
+	});
 	secondOut.textContent="";
 	numbers.addEventListener("click",(e)=>
 	{
@@ -1247,7 +1270,7 @@ function calculatorButtons()
 					text=text.concat("0");
 					mainOut.textContent=text;
 					if(!numberCollect[nc])
-					numberCollect[nc]=`0`;
+					numberCollect[nc]=0;
 					else
 					numberCollect[nc]=`${numberCollect[nc]}0`;
 				}break;
@@ -1531,7 +1554,7 @@ function calculatorButtons()
 					numbs.split("");
 					let ops=1;
 					let numberCopy=numberCollect.filter((val)=>{return val!=undefined});
-					if(typeof numberCollect[nc]!="number" && equalsPressed==false)
+					if(numberCollect[nc]!="/" && numberCollect[nc]!="x" && numberCollect!="%" && numberCollect!="-" && numberCollect!="+")
 					{
 						//1+2+3x4-1x2=
 						//swapOut=true;
