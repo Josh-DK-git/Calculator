@@ -1568,13 +1568,18 @@ function calculatorButtons()
 											console.log(sum4+" test2");
 											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 											{
-												sum4=(Number(numberCollect[i-1]))-Number(numberCollect[i+2]);
+												if(numberCollect[i-2]!="x" || numberCollect[i-2]!="/" || numberCollect[i-2]!="%")
+												{
+													sum4=(Number(numberCollect[i-1]))-Number(numberCollect[i+2]);
+												}
 											}
 											else
 											{
-												sum4=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
+												if(numberCollect[i-2]!="x" || numberCollect[i-2]!="/" || numberCollect[i-2]!="%")
+												{
+													sum4=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
+												}
 											}
-										
 										}
 										else if(numberCollect[i]=="+" && numberCollect[0]!=false)
 										{
