@@ -1613,11 +1613,11 @@ function calculatorButtons()
 											console.log(sum4+" test6");
 											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 											{
-												sum4=sum4-numberCollect[i+1];
+												sum4=sum4-Number(numberCollect[i+1]);
 											}
 											if(numberCollect[i+2]==undefined)
 											{
-												sum4=sum4-numberCollect[i+1];
+												sum4=sum4-Number(numberCollect[i+1]);
 											}
 										}
 										if(numberCollect[i]=="+")
@@ -1625,11 +1625,11 @@ function calculatorButtons()
 											console.log(sum4+" test7");
 											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 											{
-												sum4=sum4+numberCollect[i+1];
+												sum4=sum4+Number(numberCollect[i+1]);
 											}
 											if(numberCollect[i+2]==undefined)
 											{
-												sum4=sum4+numberCollect[i+1];
+												sum4=sum4+Number(numberCollect[i+1]);
 											}
 										}
 									}
