@@ -23,7 +23,7 @@ let next=0;
 let equalsPressed=false;
 let ansArray=new Array();
 let ansC=0;
-let swapOut=0;
+let swapOut=false;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -931,7 +931,7 @@ function calculatorButtons()
 				case "9":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -962,7 +962,7 @@ function calculatorButtons()
 				case "8":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -975,6 +975,10 @@ function calculatorButtons()
 						{
 							//secondOut.textContent="";
 						}
+					}
+					if(equalsPressed==true && swapOut==false)
+					{
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -988,7 +992,7 @@ function calculatorButtons()
 				case "7":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -1001,6 +1005,10 @@ function calculatorButtons()
 						{
 							//secondOut.textContent="";
 						}
+					}
+					if(equalsPressed==true && swapOut==false)
+					{
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1014,7 +1022,7 @@ function calculatorButtons()
 				case "6":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -1027,6 +1035,10 @@ function calculatorButtons()
 						{
 							//secondOut.textContent="";
 						}
+					}
+					if(equalsPressed==true && swapOut==false)
+					{
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1040,7 +1052,7 @@ function calculatorButtons()
 				case "5":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -1053,6 +1065,10 @@ function calculatorButtons()
 						{
 							//secondOut.textContent="";
 						}
+					}
+					if(equalsPressed==true && swapOut==false)
+					{
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1066,7 +1082,7 @@ function calculatorButtons()
 				case "4":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -1079,6 +1095,10 @@ function calculatorButtons()
 						{
 							//secondOut.textContent="";
 						}
+					}
+					if(equalsPressed==true && swapOut==false)
+					{
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1092,7 +1112,7 @@ function calculatorButtons()
 				case "3":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -1105,6 +1125,10 @@ function calculatorButtons()
 						{
 							//secondOut.textContent="";
 						}
+					}
+					if(equalsPressed==true && swapOut==false)
+					{
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1118,7 +1142,7 @@ function calculatorButtons()
 				case "2":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -1131,6 +1155,10 @@ function calculatorButtons()
 						{
 							//secondOut.textContent="";
 						}
+					}
+					if(equalsPressed==true && swapOut==false)
+					{
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1144,7 +1172,7 @@ function calculatorButtons()
 				case "1":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -1158,9 +1186,9 @@ function calculatorButtons()
 							//secondOut.textContent="";
 						}
 					}
-					else
+					if(equalsPressed==true && swapOut==false)
 					{
-						//swapout=false;
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1174,7 +1202,7 @@ function calculatorButtons()
 				case "0":
 				{
 					//swapOut=false;
-					if(equalsPressed==true)
+					if(equalsPressed==true && swapOut==true)
 					{
 						mainOut.textContent="";
 						equalsPressed=false;
@@ -1185,8 +1213,12 @@ function calculatorButtons()
 						}
 						else
 						{
-							secondOut.textContent="";
+							//secondOut.textContent="";
 						}
+					}
+					if(equalsPressed==true && swapOut==false)
+					{
+						secondOut.textContent="";
 					}
 					outputSwi=true;
 					numberPress++;
@@ -1224,7 +1256,7 @@ function calculatorButtons()
 					if(equalsPressed==true)
 					{
 						swapOut=true;
-						equalsPressed=false
+						//equalsPressed=false
 					}
 					else
 					{
@@ -1273,7 +1305,7 @@ function calculatorButtons()
 					if(equalsPressed==true)
 					{
 						swapOut=true;
-						equalsPressed=false
+						//equalsPressed=false
 					}
 					else
 					{
@@ -1324,7 +1356,7 @@ function calculatorButtons()
 					if(equalsPressed==true)
 					{
 						swapOut=true;
-						equalsPressed=false
+						//equalsPressed=false
 					}
 					else
 					{
@@ -1375,7 +1407,7 @@ function calculatorButtons()
 					if(equalsPressed==true)
 					{
 						swapOut=true;
-						equalsPressed=false
+						//equalsPressed=false
 					}
 					else
 					{
@@ -1424,7 +1456,7 @@ function calculatorButtons()
 					if(equalsPressed==true)
 					{
 						swapOut=true;
-						equalsPressed=false
+						//equalsPressed=false
 					}
 					else
 					{
