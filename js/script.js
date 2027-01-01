@@ -1558,6 +1558,73 @@ function calculatorButtons()
 								{
 									ops=1;
 								}
+								if(numberCollect[i]=="+" || numberCollect[i]=="-")
+								{
+									if(sum4==0)
+									{
+										if(numberCollect[i]=="-" && numberCollect[0]!=false)
+										{
+											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
+											{
+												sum4=(Number(numberCollect[i-1]))-Number(numberCollect[i+2]);
+											}
+											else
+											{
+												sum4=Number(numberCollect[i-1]);
+											}
+										}
+										else if(numberCollect[i]=="+" && numberCollect[0]!=false)
+										{
+											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
+											{
+												sum4=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
+											}
+											else
+											{
+												sum4=Number(numberCollect[i-1]);
+											}
+										}
+										else if(numberCollect[0]==false)
+										{
+											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
+											{
+												if(numberCollect[i]=="-")
+												{
+													sum4=-1*(Number(numberCollect[i-1])-Number(numberCollect[i+1]);
+												}
+												if(numberCollect[i]=="+")
+												{
+													sum4=-1*(Number(numberCollect[i-1]))+Number(numberCollect[i+1]);
+												}
+											}
+										}
+									}
+									else
+									{
+										if(numberCollect[i]=="-")
+										{
+											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
+											{
+												sum4=sum4-numberCollect[i+1];
+											}
+											if(numberCollect[i+2]==undefined)
+											{
+												sum4=sum4-numberCollect[i+1];
+											}
+										}
+										if(numberCollect[i]=="+")
+										{
+											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
+											{
+												sum4=sum4+numberCollect[i+1];
+											}
+											if(numberCollect[i+2]==undefined)
+											{
+												sum4=sum4+numberCollect[i+1];
+											}
+										}
+									}
+								}
 
 							}
 							else if(a==1)
