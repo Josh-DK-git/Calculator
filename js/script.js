@@ -1568,16 +1568,26 @@ function calculatorButtons()
 											console.log(sum4+" test2");
 											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 											{
-												if(numberCollect[i-2]!="x" || numberCollect[i-2]!="/" || numberCollect[i-2]!="%")
+												if(numberCollect[i-2]!="x" && numberCollect[i-2]!="/" && numberCollect[i-2]!="%")
 												{
-													sum4=(Number(numberCollect[i-1]))-Number(numberCollect[i+2]);
+													sum4=(Number(numberCollect[i-1]))-Number(numberCollect[i+1]);
+													console.log("HIDING HERE");
+												}
+												else if(numberCollect[i-2]=="x" || numberCollect[i-2]=="/" || numberCollect[i-2]=="%")
+												{
+													sum4=-1*(Number(numberCollect[i+1]));
 												}
 											}
 											else
 											{
-												if(numberCollect[i-2]!="x" || numberCollect[i-2]!="/" || numberCollect[i-2]!="%")
+												if(numberCollect[i-2]!="x" && numberCollect[i-2]!="/" && numberCollect[i-2]!="%")
 												{
 													sum4=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
+													console.log("HIDING OVER HERE");
+												}
+												else if(numberCollect[i-2]=="x" || numberCollect[i-2]=="/" || numberCollect[i-2]=="%")
+												{
+													sum4=-1*(Number(numberCollect[i+1]));
 												}
 											}
 										}
@@ -1585,12 +1595,19 @@ function calculatorButtons()
 										{
 											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 											{
-												sum4=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
+												if(numberCollect[i-2]!="x" && numberCollect[i-2]!="/" && numberCollect[i-2]!="%")
+												{
+													sum4=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
+													console.log("OVER HERE");
+												}
 											}
 											else
 											{
-												sum4=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
-												console.log("INSIDE HERE");
+												if(numberCollect[i-2]!="x" && numberCollect[i-2]!="/" && numberCollect[i-2]!="%")
+												{
+													sum4=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
+													console.log("OR OVER HERE");
+												}
 											}
 											console.log(sum4+" test3");
 										}
