@@ -1590,7 +1590,7 @@ function calculatorButtons()
 											{
 												if(numberCollect[i]=="-")
 												{
-													sum4=-1*(Number(numberCollect[i-1])-Number(numberCollect[i+1]);
+													sum4=-1*(Number(numberCollect[i-1]))-Number(numberCollect[i+1]);
 												}
 												if(numberCollect[i]=="+")
 												{
