@@ -1221,12 +1221,20 @@ function calculatorButtons()
 					//console.log(numberCollect);
 					operatorSwi=0;
 					console.log(swapOut+" SWAPOUT Value");
+					if(equalsPressed==true)
+					{
+						swapOut=true;
+						equalsPressed=false
+					}
+					else
+					{
+						swapOut=false;
+					}
 					if(mainOut.textContent=="")
 					{
 					}
 					else if(swapOut==false)
 					{
-						if(numberPress!=0)
 						nc++;
 						numberCollect[nc]="+";
 						nc++;
@@ -1262,8 +1270,15 @@ function calculatorButtons()
 				}break;
 				case "minus":
 				{
-					operatorSwi=0;
-					console.log(swapOut+" sssssssssssssaaaaaaaaaaaaaaaa");
+					if(equalsPressed==true)
+					{
+						swapOut=true;
+						equalsPressed=false
+					}
+					else
+					{
+						swapOut=false;
+					}
 					if(mainOut.textContent=="")
 					{
 					}
@@ -1306,8 +1321,15 @@ function calculatorButtons()
 				}break;
 				case "times":
 				{
-					operatorSwi=0;
-					console.log(swapOut+" sssssssssssssaaaaaaaaaaaaaaaa");
+					if(equalsPressed==true)
+					{
+						swapOut=true;
+						equalsPressed=false
+					}
+					else
+					{
+						swapOut=false;
+					}
 					if(mainOut.textContent=="")
 					{
 					}
@@ -1350,7 +1372,15 @@ function calculatorButtons()
 				}break;
 				case "divide":
 				{
-					operatorSwi=0;
+					if(equalsPressed==true)
+					{
+						swapOut=true;
+						equalsPressed=false
+					}
+					else
+					{
+						swapOut=false;
+					}
 					if(mainOut.textContent=="")
 					{
 					}
@@ -1391,7 +1421,15 @@ function calculatorButtons()
 				}break;
 				case "remainder":
 				{
-					operatorSwi=0;
+					if(equalsPressed==true)
+					{
+						swapOut=true;
+						equalsPressed=false
+					}
+					else
+					{
+						swapOut=false;
+					}
 					if(mainOut.textContent=="")
 					{
 					}
@@ -1433,9 +1471,7 @@ function calculatorButtons()
 				case "=":
 				{
 					//if(equalsPressed==true && swapOut==true)
-					
 					//equalsPressed=true;
-					swapOut=true;
 					let numbs="1234567890";
 					numbs.split("");
 					let ops=1;
@@ -1443,6 +1479,7 @@ function calculatorButtons()
 					if(typeof numberCollect[nc]!="number" && equalsPressed==false)
 					{
 						//1+2+3x4-1x2=
+						//swapOut=true;
 						equalsPressed=true;
 						//The operators will be in cells 1 3 5 7 9 so forth the array will alway be even
 						let a=0;
