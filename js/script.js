@@ -1535,6 +1535,11 @@ function calculatorButtons()
 						let collected=false;
 						let copy=numberCollect;
 						let loopEnter=false;
+						console.log(numberCollect);
+						if(numberCollect[0]==undefined)
+						{
+							numberCollect[0]=Number(0).toString();
+						}
 						for(let i=1;i<=numberCollect.length-1;i+=2)
 						{
 							a++;
@@ -1544,161 +1549,30 @@ function calculatorButtons()
 								b++;
 								if(numberCollect[i]=="-")
 								{
-									ops=-1;
-									//console.log(numberCollect[i+1]+"  i-1");
-									if(numberCollect[i-1]==undefined && numberCollect[i+2]=="x" && numberCollect[i+2]=="/" && numberCollect[i+2]=="%")
+									if(numberCollect[i+2]=="-")
 									{
-										sum4=sum4+ops*(numberCollect[i+1]);
-										console.log("HHHHH")
-										// -1+2+3 checks for - infront if !=-1x2
-									}
-									if(numberCollect[i-2]=="-" && numberCollect[i+2]==undefined)
-									{
-										sum4=ops*(numberCollect[i+1]);
-										console.log("VVVVVVVV "+sum4);
-										// +1-1= 
-					//I dont know why i wrote this condition "+" to me should be "-" not sure if that is a error or intentional
-									}
-									if(numberCollect[i-2]!="-" && numberCollect[i]=="-" && numberCollect[i+2]==undefined)
-									{
-										//sum5=ops*(numberCollect[i+1]);
-										console.log(numberCollect[i+1]+" HELLO");
-									}
-									if(numberCollect[i+2]=="-" && numberCollect[i-1]!==undefined || numberCollect[i+2]=="+" && numberCollect[i-1]!=undefined)
-									{
-										//console.log(sum2+" SUM2");
-										if(sum2[1]==false)
+										if(sum4==0)
 										{
-											sum2[1]=true;
-											if(numberCollect[0]=="-" && collected==false)
+											if(i==1 && numberCollect[i+2]!="x" && numberCollect[i+2]!="/" && numberCollect[i+2]!="%")
 											{
-												sum2[0]=ops*(numberCollect[i-1]-numberCollect[i+1])
-												collected=true;
+												sum4=-1*(Number(numberCollect[i-1]))-Number(numberCollect[i+1]);
 											}
 											else
 											{
-												sum2[0]=numberCollect[i-1]-numberCollect[i+1];
-												//console.log("Calculated 1st instance "+sum2[0]);
+												sum4=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
 											}
 										}
-										else if(sum2[1]!=false)
-										{
-											sum2[0]=sum2[0]-numberCollect[i+1];
-											//console.log("Calculated other instances "+sum2[0]);
-										}
-									}
-									else if(numberCollect[i+2]==undefined) //Testing to see if this works properly
-									{
-										console.log("TESTING");
-										if(sum2[1]!=false || numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
+										else
 										{
 											
-											sum2[0]=sum2[0]-numberCollect[i+1];
-											console.log("TESTING 1");
-											console.log(-numberCollect[i+1]);
-											console.log(sum2[0]);
 										}
-										else if(numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
-										{
-											sum2[0]=numberCollect[i-1]-numberCollect[i+1];
-											sum2[1]=true;
-											console.log("Testing 2");
-										}
-										//else if(numberCollect[i-2]!="-" || numberCollect[i-2]!="+")
-										//{
-										//	console.log("Testing 3 "+numberCollect[i+1]);
-										//	if(sum2[0]==0)
-										//	{
-										//		if(numberCollect.length<=3)
-										//		{
-										//			sum2[0]=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
-										//		}
-										//		else
-										//		{
-										//			sum2[0]=-1*(Number(numberCollect[i+1]));
-										//		}
-										//	}
-										//	else
-										//	{
-										//		sum2[0]=sum2[0]-numberCollect[i+1];
-										//	}
-										//	console.log(sum2[0]+" SUM2");
-										//}
 									}
-									else if(numberCollect.length<=3)
-									{
-										//sum2=numberCollect[i-1]-numberCollect[i+1];
-									}
-									i=i;
 								}
 								if(numberCollect[i]=="+")
 								{
-									ops=1;
-									if(numberCollect[i-2]==undefined)
-									{
-										if(numberCollect[i+2]=="x" || numberCollect[i+2]=="/" || numberCollect[i+2]=="%")
-										{
-											sum3[0]=numberCollect[i-1];
-										}
-									}
-									//console.log(numberCollect[i+1]+"  i-1");
-									if(numberCollect[i+2]=="+" || numberCollect[i+2]=="-")
-									{
-										//console.log(sum2+" SUM2");
-										if(sum2[1]==false) //the error could be here
-										{
-											sum2[1]=true;
-											if(numberCollect[0]=="+" && collected==false)
-											{
-												sum2[0]=ops*(Number(numberCollect[i+1])-Number(numberCollect[i+1]))
-												collected=true;
-											}
-											else
-											{
-												sum2[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
-												//console.log("Calculated 1st instance "+sum2);
-											}
-										}
-										else if(sum2[0]!=false)
-										{
-											sum2[0]=sum2[0]+Number(numberCollect[i+1]);
-											//console.log("Calculated other instances "+sum2);
-										}
-									}
-									else if(numberCollect[i+2]==undefined) //Testing to see if this works properly
-									{
-										if(sum2[1]!=false || numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
-										{
-											sum2[0]=sum2[0]+Number(numberCollect[i+1]);
-										}
-										else if(numberCollect[i-2]=="-" || numberCollect[i-2]=="+")
-										{
-											sum2[0]=numberCollect[i-1]+numberCollect[i+1];
-											sum2[1]=true;
-										}
-										else if(numberCollect[i-2]!="-" || numberCollect[i-2]!="+")
-										{
-											if(sum2[0]==0)
-											{
-												if(numberCollect.length<=3)
-												{
-													sum2[0]=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
-												}
-												else
-												{
-													sum2[0]=numberCollect[i+1];
-												}
-											}
-											else
-											{
-												sum2[0]=sum2[0]-numberCollect[i+1];
-											}
-										}
-									}
-									else
-									{
-										//sum3[0]=numberCollect[i-1];
-									}
+									//if()
+									//{
+									//}
 								}
 							}
 							else if(a==1)
