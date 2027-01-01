@@ -1560,18 +1560,21 @@ function calculatorButtons()
 								}
 								if(numberCollect[i]=="+" || numberCollect[i]=="-")
 								{
+									console.log(sum4+" test1");
 									if(sum4==0)
 									{
 										if(numberCollect[i]=="-" && numberCollect[0]!=false)
 										{
+											console.log(sum4+" test2");
 											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 											{
 												sum4=(Number(numberCollect[i-1]))-Number(numberCollect[i+2]);
 											}
 											else
 											{
-												sum4=Number(numberCollect[i-1]);
+												sum4=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
 											}
+										
 										}
 										else if(numberCollect[i]=="+" && numberCollect[0]!=false)
 										{
@@ -1581,11 +1584,14 @@ function calculatorButtons()
 											}
 											else
 											{
-												sum4=Number(numberCollect[i-1]);
+												sum4=Number(numberCollect[i-1])+Number(numberCollect[i+1]);
+												console.log("INSIDE HERE");
 											}
+											console.log(sum4+" test3");
 										}
 										else if(numberCollect[0]==false)
 										{
+											console.log(sum4+" test4");
 											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 											{
 												if(numberCollect[i]=="-")
@@ -1601,8 +1607,10 @@ function calculatorButtons()
 									}
 									else
 									{
+										console.log(sum4+" test5");
 										if(numberCollect[i]=="-")
 										{
+											console.log(sum4+" test6");
 											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 											{
 												sum4=sum4-numberCollect[i+1];
@@ -1614,6 +1622,7 @@ function calculatorButtons()
 										}
 										if(numberCollect[i]=="+")
 										{
+											console.log(sum4+" test7");
 											if(numberCollect[i+2]=="-" || numberCollect[i+2]=="+")
 											{
 												sum4=sum4+numberCollect[i+1];
