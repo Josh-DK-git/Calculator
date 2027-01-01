@@ -1532,14 +1532,17 @@ function calculatorButtons()
 						let sum3=[0,false];
 						let sum4=0;
 						let sum5=0;
+						let firstNumber=0;
+						let lastNumber=0;
 						let collected=false;
 						let copy=numberCollect;
 						let loopEnter=false;
 						console.log(numberCollect);
 						if(numberCollect[0]==undefined)
 						{
-							numberCollect[0]=Number(0).toString();
+							numberCollect[0]=false;
 						}
+						let last=numberCollect.length-1;
 						for(let i=1;i<=numberCollect.length-1;i+=2)
 						{
 							a++;
@@ -1550,48 +1553,12 @@ function calculatorButtons()
 								if(numberCollect[i]=="-")
 								{
 									ops=-1;
-									if(numberCollect[i+2]=="-")
-									{
-										if(sum4==0)
-										{
-											if(i==1)
-											{
-												sum4=-1*(Number(numberCollect[i-1]))-Number(numberCollect[i+1]);
-											}
-											else
-											{
-												sum4=Number(numberCollect[i-1])-Number(numberCollect[i+1]);
-											}
-										}
-										else
-										{
-											sum4=sum4-Number(numberCollect[i+1])
-										}
-									}
-									if(numberCollect[i+2]!="-" && numberCollect[i+2]!=undefined)
-									{
-										if(sum4==0)
-										{
-											if(i==1)
-											{
-												sum4=-1*(Number(numberCollect[i+1]))
-											}
-											else
-											{
-												sum4=Number(numberCollect[i+1]);
-											}
-										}
-										else
-										{
-											sum4=Number(numberCollect[i+1]);
-										}
-									}
 								}
 								if(numberCollect[i]=="+")
 								{
 									ops=1;
-									
 								}
+
 							}
 							else if(a==1)
 							{
@@ -1650,11 +1617,9 @@ function calculatorButtons()
 						//console.log(sum3[0]+" SUM3");
 						//console.log(sum2[0]+" SUM2");
 						//console.log(reduced+" ggggggg");
-						console.log(sum5);
-						console.log(sum4);
-						console.log(sum3[0]);
-						console.log(sum2[0]);
-						let final=reduced+Number(sum4);
+						console.log("SUM4 - "+sum4);
+						console.log("SUM5 + "+sum5);
+						let final=reduced+Number(sum4)+lastNumber+firstNumber+Number(sum5);
 						mainOut.textContent=final.toString();
 						secondOut.textContent=`${secondOut.textContent} = ${final}`;
 						mainArray[next]=numberCollect;
