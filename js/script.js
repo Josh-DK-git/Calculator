@@ -25,6 +25,7 @@ let ansArray=new Array();
 let ansC=0;
 let swapOut=false;
 let resetBttn=false;
+let resetAll=false;
 function fader() //you pass in the .item for the rule you want to fade, (fadeIn or fadeOut or fadeInOut) and inline or class eg fader(robot,,fadeIn,inline)
 {
 	// fader("pClass","fadeInOut","class",40,"Sorry, you selected the wrong answer. Try again")
@@ -1337,6 +1338,7 @@ function calculatorButtons()
 					}
 					else if(swapOut==false)
 					{
+					
 						//if(numberPress!=0)
 						nc++;
 						numberCollect[nc]="-";
@@ -1782,10 +1784,25 @@ function calculatorButtons()
 						resetBttn=true;
 						mainOut.textContent="";
 					}
-					else if(mainOut.textContent=="")
+					else if(mainOut.textContent=="" && resetBttn==true)
 					{
 						secondOut.textContent="";
 						resetBttn=false;
+						numC=0;
+						nc=0;
+						numberArray=new Array();
+						numberCollect=new Array();
+						resetAll=true;	//numberArray[numC] nummberCollect[nc]
+					}
+					if(resetAll==true)
+					{
+						//mainArray[next]=numberCollect;
+						//ansArray[ansC]=final;
+						mainArray=new Array();
+						ansArray=new Array();
+						ansC=0;
+						next=0;
+						resetAll=false;
 					}
 				}break;
 				case "M+":
